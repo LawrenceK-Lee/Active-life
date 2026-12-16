@@ -7,7 +7,7 @@
 - `docs/design/mockups.html` — approved screen mockups (Sage theme)
 - `.gitignore` — ignores node_modules, .expo, env files, data/raw
 - `.gitattributes` — LF line endings in repo
-- `LICENSE` — AGPL-3.0
+- `LICENSE` — GPL-3.0
 
 <!-- Added by tasks as the project grows: -->
 - `app/` — expo-router screens (thin)
