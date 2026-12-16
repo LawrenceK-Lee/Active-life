@@ -1,0 +1,831 @@
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+
+export type Database = {
+  graphql_public: {
+    Tables: {
+      [_ in never]: never;
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      graphql: {
+        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+  public: {
+    Tables: {
+      cycle_days: {
+        Row: {
+          created_at: string;
+          date: string;
+          flow: string;
+          id: string;
+          moods: string[];
+          notes: string | null;
+          symptoms: string[];
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          date: string;
+          flow?: string;
+          id?: string;
+          moods?: string[];
+          notes?: string | null;
+          symptoms?: string[];
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          date?: string;
+          flow?: string;
+          id?: string;
+          moods?: string[];
+          notes?: string | null;
+          symptoms?: string[];
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      exercises: {
+        Row: {
+          category: string | null;
+          common_mistakes: string[];
+          created_at: string;
+          equipment: string | null;
+          force: string | null;
+          form_cues: string[];
+          id: string;
+          image_end: string | null;
+          image_start: string | null;
+          instructions: string[];
+          level: string | null;
+          mechanic: string | null;
+          name: string;
+          primary_muscles: string[];
+          secondary_muscles: string[];
+          slug: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category?: string | null;
+          common_mistakes?: string[];
+          created_at?: string;
+          equipment?: string | null;
+          force?: string | null;
+          form_cues?: string[];
+          id?: string;
+          image_end?: string | null;
+          image_start?: string | null;
+          instructions?: string[];
+          level?: string | null;
+          mechanic?: string | null;
+          name: string;
+          primary_muscles?: string[];
+          secondary_muscles?: string[];
+          slug: string;
+          updated_at?: string;
+        };
+        Update: {
+          category?: string | null;
+          common_mistakes?: string[];
+          created_at?: string;
+          equipment?: string | null;
+          force?: string | null;
+          form_cues?: string[];
+          id?: string;
+          image_end?: string | null;
+          image_start?: string | null;
+          instructions?: string[];
+          level?: string | null;
+          mechanic?: string | null;
+          name?: string;
+          primary_muscles?: string[];
+          secondary_muscles?: string[];
+          slug?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      foods_cache: {
+        Row: {
+          country: string | null;
+          created_at: string;
+          id: string;
+          name: string;
+          nutrients: NonNullable<Json>;
+          provider: string;
+          provider_food_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          country?: string | null;
+          created_at?: string;
+          id?: string;
+          name: string;
+          nutrients?: NonNullable<Json>;
+          provider: string;
+          provider_food_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          country?: string | null;
+          created_at?: string;
+          id?: string;
+          name?: string;
+          nutrients?: NonNullable<Json>;
+          provider?: string;
+          provider_food_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      meal_plan_items: {
+        Row: {
+          created_at: string;
+          custom_nutrients: Json | null;
+          custom_text: string | null;
+          id: string;
+          plan_id: string;
+          recipe_id: string | null;
+          servings: number;
+          slot: string;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          custom_nutrients?: Json | null;
+          custom_text?: string | null;
+          id?: string;
+          plan_id: string;
+          recipe_id?: string | null;
+          servings?: number;
+          slot: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          custom_nutrients?: Json | null;
+          custom_text?: string | null;
+          id?: string;
+          plan_id?: string;
+          recipe_id?: string | null;
+          servings?: number;
+          slot?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'meal_plan_items_plan_id_fkey';
+            columns: ['plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'meal_plans';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'meal_plan_items_recipe_id_fkey';
+            columns: ['recipe_id'];
+            isOneToOne: false;
+            referencedRelation: 'recipes';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      meal_plans: {
+        Row: {
+          created_at: string;
+          date: string;
+          finalised_at: string | null;
+          id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          date: string;
+          finalised_at?: string | null;
+          id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          date?: string;
+          finalised_at?: string | null;
+          id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      partner_links: {
+        Row: {
+          accepted_at: string | null;
+          created_at: string;
+          expires_at: string;
+          id: string;
+          invite_code: string;
+          invitee_id: string | null;
+          inviter_id: string;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          invite_code?: string;
+          invitee_id?: string | null;
+          inviter_id: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          invite_code?: string;
+          invitee_id?: string | null;
+          inviter_id?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      profiles: {
+        Row: {
+          activity_level: string | null;
+          birth_year: number | null;
+          country: string | null;
+          created_at: string;
+          cycle_tracking: boolean;
+          diet_flags: string[];
+          display_name: string | null;
+          goal: string | null;
+          height_cm: number | null;
+          id: string;
+          onboarded_at: string | null;
+          share_cycle: boolean;
+          share_recipes: boolean;
+          show_macros: boolean;
+          show_partner_cycle: boolean;
+          theme_id: string;
+          theme_mode: string;
+          training_days_per_week: number | null;
+          updated_at: string;
+          username: string | null;
+          weight_kg: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          activity_level?: string | null;
+          birth_year?: number | null;
+          country?: string | null;
+          created_at?: string;
+          cycle_tracking?: boolean;
+          diet_flags?: string[];
+          display_name?: string | null;
+          goal?: string | null;
+          height_cm?: number | null;
+          id: string;
+          onboarded_at?: string | null;
+          share_cycle?: boolean;
+          share_recipes?: boolean;
+          show_macros?: boolean;
+          show_partner_cycle?: boolean;
+          theme_id?: string;
+          theme_mode?: string;
+          training_days_per_week?: number | null;
+          updated_at?: string;
+          username?: string | null;
+          weight_kg?: number | null;
+        };
+        Update: {
+          activity_level?: string | null;
+          birth_year?: number | null;
+          country?: string | null;
+          created_at?: string;
+          cycle_tracking?: boolean;
+          diet_flags?: string[];
+          display_name?: string | null;
+          goal?: string | null;
+          height_cm?: number | null;
+          id?: string;
+          onboarded_at?: string | null;
+          share_cycle?: boolean;
+          share_recipes?: boolean;
+          show_macros?: boolean;
+          show_partner_cycle?: boolean;
+          theme_id?: string;
+          theme_mode?: string;
+          training_days_per_week?: number | null;
+          updated_at?: string;
+          username?: string | null;
+          weight_kg?: number | null;
+        };
+        Relationships: [];
+      };
+      recipe_ingredients: {
+        Row: {
+          created_at: string;
+          food_ref: string | null;
+          grams: number | null;
+          id: string;
+          name: string;
+          nutrients: Json | null;
+          position: number;
+          qty: number | null;
+          recipe_id: string;
+          unit: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          food_ref?: string | null;
+          grams?: number | null;
+          id?: string;
+          name: string;
+          nutrients?: Json | null;
+          position?: number;
+          qty?: number | null;
+          recipe_id: string;
+          unit?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          food_ref?: string | null;
+          grams?: number | null;
+          id?: string;
+          name?: string;
+          nutrients?: Json | null;
+          position?: number;
+          qty?: number | null;
+          recipe_id?: string;
+          unit?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'recipe_ingredients_recipe_id_fkey';
+            columns: ['recipe_id'];
+            isOneToOne: false;
+            referencedRelation: 'recipes';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      recipes: {
+        Row: {
+          cook_min: number | null;
+          created_at: string;
+          id: string;
+          image_url: string | null;
+          instructions: string | null;
+          manual_override: boolean;
+          meal_types: string[];
+          nutrients_per_serving: Json | null;
+          owner_id: string;
+          prep_min: number | null;
+          servings: number;
+          tags: string[];
+          title: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cook_min?: number | null;
+          created_at?: string;
+          id?: string;
+          image_url?: string | null;
+          instructions?: string | null;
+          manual_override?: boolean;
+          meal_types?: string[];
+          nutrients_per_serving?: Json | null;
+          owner_id?: string;
+          prep_min?: number | null;
+          servings?: number;
+          tags?: string[];
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          cook_min?: number | null;
+          created_at?: string;
+          id?: string;
+          image_url?: string | null;
+          instructions?: string | null;
+          manual_override?: boolean;
+          meal_types?: string[];
+          nutrients_per_serving?: Json | null;
+          owner_id?: string;
+          prep_min?: number | null;
+          servings?: number;
+          tags?: string[];
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      routine_exercises: {
+        Row: {
+          created_at: string;
+          exercise_id: string;
+          id: string;
+          position: number;
+          rest_seconds: number | null;
+          routine_id: string;
+          target_reps: number | null;
+          target_sets: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          exercise_id: string;
+          id?: string;
+          position?: number;
+          rest_seconds?: number | null;
+          routine_id: string;
+          target_reps?: number | null;
+          target_sets?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          exercise_id?: string;
+          id?: string;
+          position?: number;
+          rest_seconds?: number | null;
+          routine_id?: string;
+          target_reps?: number | null;
+          target_sets?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'routine_exercises_exercise_id_fkey';
+            columns: ['exercise_id'];
+            isOneToOne: false;
+            referencedRelation: 'exercises';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'routine_exercises_routine_id_fkey';
+            columns: ['routine_id'];
+            isOneToOne: false;
+            referencedRelation: 'routines';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      routines: {
+        Row: {
+          created_at: string;
+          day_label: string | null;
+          id: string;
+          name: string;
+          source: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          day_label?: string | null;
+          id?: string;
+          name: string;
+          source?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          day_label?: string | null;
+          id?: string;
+          name?: string;
+          source?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      tags: {
+        Row: {
+          created_at: string;
+          id: string;
+          kind: string;
+          name: string;
+          owner_id: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          name: string;
+          owner_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          name?: string;
+          owner_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      workout_sessions: {
+        Row: {
+          created_at: string;
+          date: string;
+          finished_at: string | null;
+          id: string;
+          notes: string | null;
+          routine_id: string | null;
+          started_at: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          date?: string;
+          finished_at?: string | null;
+          id?: string;
+          notes?: string | null;
+          routine_id?: string | null;
+          started_at?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          created_at?: string;
+          date?: string;
+          finished_at?: string | null;
+          id?: string;
+          notes?: string | null;
+          routine_id?: string | null;
+          started_at?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'workout_sessions_routine_id_fkey';
+            columns: ['routine_id'];
+            isOneToOne: false;
+            referencedRelation: 'routines';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      workout_sets: {
+        Row: {
+          completed: boolean;
+          created_at: string;
+          exercise_id: string;
+          id: string;
+          reps: number | null;
+          session_id: string;
+          set_index: number;
+          updated_at: string;
+          weight_kg: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          completed?: boolean;
+          created_at?: string;
+          exercise_id: string;
+          id?: string;
+          reps?: number | null;
+          session_id: string;
+          set_index: number;
+          updated_at?: string;
+          weight_kg?: number | null;
+        };
+        Update: {
+          completed?: boolean;
+          created_at?: string;
+          exercise_id?: string;
+          id?: string;
+          reps?: number | null;
+          session_id?: string;
+          set_index?: number;
+          updated_at?: string;
+          weight_kg?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'workout_sets_exercise_id_fkey';
+            columns: ['exercise_id'];
+            isOneToOne: false;
+            referencedRelation: 'exercises';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'workout_sets_session_id_fkey';
+            columns: ['session_id'];
+            isOneToOne: false;
+            referencedRelation: 'workout_sessions';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+    };
+    Views: {
+      day_log: {
+        Row: {
+          cycle_flow: string | null;
+          date: string | null;
+          plan_finalised: boolean | null;
+          plan_kcal: number | null;
+          total_sets: number | null;
+          user_id: string | null;
+          workout_count: number | null;
+          workout_minutes: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
+    };
+    Functions: {
+      accept_invite: { Args: { code: string }; Returns: string };
+      accept_invite_from: { Args: { link_id: string }; Returns: string };
+      active_partner_of: { Args: { uid: string }; Returns: string };
+      can_read_cycle: { Args: { owner: string }; Returns: boolean };
+      can_read_recipes: { Args: { owner: string }; Returns: boolean };
+      create_invite: { Args: Record<PropertyKey, never>; Returns: string };
+      decline_invite: { Args: { link_id: string }; Returns: undefined };
+      get_partner: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          cycle_tracking: boolean;
+          display_name: string;
+          id: string;
+          share_cycle: boolean;
+          share_recipes: boolean;
+          username: string;
+        }[];
+      };
+      invite_by_username: { Args: { name: string }; Returns: string };
+      pending_invites: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          created_at: string;
+          direction: string;
+          expires_at: string;
+          invite_code: string;
+          link_id: string;
+          other_username: string;
+        }[];
+      };
+      set_username: { Args: { name: string }; Returns: string };
+      unlink: { Args: Record<PropertyKey, never>; Returns: undefined };
+      username_available: { Args: { name: string }; Returns: boolean };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    keyof DefaultSchema['Tables'] | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    keyof DefaultSchema['Enums'] | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
+    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    keyof DefaultSchema['CompositeTypes'] | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
+    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
+  public: {
+    Enums: {},
+  },
+} as const;
