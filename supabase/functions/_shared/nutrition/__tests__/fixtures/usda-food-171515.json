@@ -1,0 +1,197 @@
+{
+  "fdcId": 171515,
+  "description": "Chicken breast tenders, breaded, uncooked",
+  "dataType": "SR Legacy",
+  "foodNutrients": [
+    {
+      "type": "FoodNutrient",
+      "nutrient": {
+        "id": 2045,
+        "number": "951",
+        "name": "Proximates",
+        "unitName": "g"
+      }
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616990,
+      "nutrient": {
+        "id": 1008,
+        "number": "208",
+        "name": "Energy",
+        "unitName": "kcal"
+      },
+      "amount": 263
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1617005,
+      "nutrient": {
+        "id": 1062,
+        "number": "268",
+        "name": "Energy",
+        "unitName": "kJ"
+      },
+      "amount": 1101
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616931,
+      "nutrient": {
+        "id": 1003,
+        "number": "203",
+        "name": "Protein",
+        "unitName": "g"
+      },
+      "amount": 14.73
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616956,
+      "nutrient": {
+        "id": 1004,
+        "number": "204",
+        "name": "Total lipid (fat)",
+        "unitName": "g"
+      },
+      "amount": 15.75
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616989,
+      "nutrient": {
+        "id": 1005,
+        "number": "205",
+        "name": "Carbohydrate, by difference",
+        "unitName": "g"
+      },
+      "amount": 15.01
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616924,
+      "nutrient": {
+        "id": 1079,
+        "number": "291",
+        "name": "Fiber, total dietary",
+        "unitName": "g"
+      },
+      "amount": 1.1
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616982,
+      "nutrient": {
+        "id": 2000,
+        "number": "269",
+        "name": "Total Sugars",
+        "unitName": "g"
+      },
+      "amount": 0.37
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616983,
+      "nutrient": {
+        "id": 1087,
+        "number": "301",
+        "name": "Calcium, Ca",
+        "unitName": "mg"
+      },
+      "amount": 19
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616925,
+      "nutrient": {
+        "id": 1089,
+        "number": "303",
+        "name": "Iron, Fe",
+        "unitName": "mg"
+      },
+      "amount": 1.11
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616926,
+      "nutrient": {
+        "id": 1090,
+        "number": "304",
+        "name": "Magnesium, Mg",
+        "unitName": "mg"
+      },
+      "amount": 23
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1617026,
+      "nutrient": {
+        "id": 1093,
+        "number": "307",
+        "name": "Sodium, Na",
+        "unitName": "mg"
+      },
+      "amount": 536
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1616938,
+      "nutrient": {
+        "id": 1162,
+        "number": "401",
+        "name": "Vitamin C, total ascorbic acid",
+        "unitName": "mg"
+      },
+      "amount": 0.8
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 1617024,
+      "nutrient": {
+        "id": 1258,
+        "number": "606",
+        "name": "Fatty acids, total saturated",
+        "unitName": "g"
+      },
+      "amount": 3.26
+    }
+  ],
+  "foodPortions": [
+    {
+      "id": 88900,
+      "gramWeight": 85,
+      "sequenceNumber": 1,
+      "amount": 3,
+      "modifier": "oz",
+      "measureUnit": {
+        "id": 9999,
+        "name": "undetermined",
+        "abbreviation": "undetermined"
+      }
+    },
+    {
+      "id": 88901,
+      "gramWeight": 15,
+      "sequenceNumber": 2,
+      "amount": 1,
+      "modifier": "piece",
+      "measureUnit": {
+        "id": 9999,
+        "name": "undetermined",
+        "abbreviation": "undetermined"
+      }
+    },
+    {
+      "id": 88902,
+      "gramWeight": 62,
+      "sequenceNumber": 3,
+      "amount": 4,
+      "modifier": "pieces",
+      "measureUnit": {
+        "id": 9999,
+        "name": "undetermined",
+        "abbreviation": "undetermined"
+      }
+    }
+  ]
+}

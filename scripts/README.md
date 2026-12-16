@@ -73,3 +73,36 @@ npx supabase db reset                 # seeds run in name order, so 03 runs afte
   per exercise, sorted by slug, deterministic. Needs no env vars.
 - Edit the JSON, never the generated SQL. Wording rules: short imperative cues, concrete
   mistakes, British spelling, no medical claims.
+
+## Foods (CoFID, AFCD, CNF) → `foods_cache`
+
+Bulk nutrition datasets for the `nutrition-lookup` Edge Function. GB is served from CoFID, AU/NZ
+from AFCD and CA from the Canadian Nutrient File. Sources, licences and attribution are in
+`supabase/functions/nutrition-lookup/SOURCES.md`. Downloads are cached in `data/raw/<source>/`
+(gitignored); no dataset files are committed.
+
+```sh
+eval "$(npx supabase status -o env | grep -E '^(API_URL|SERVICE_ROLE_KEY)=')"
+export SUPABASE_URL=$API_URL SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY
+node scripts/import-foods-cofid.mjs   # CoFID 2021, 2,887 foods (GB)
+node scripts/import-foods-afcd.mjs    # AFCD Release 3, 1,588 foods (AU, NZ)
+node scripts/import-foods-cnf.mjs     # CNF 2026, 5,993 foods (CA)
+```
+
+- Options: `--refresh` re-downloads the source files, `--dry-run` parses and prints a sample
+  without writing.
+- Needs Node ≥ 22.18 or ≥ 23.6. The scripts import the TypeScript normalisers from
+  `supabase/functions/_shared/nutrition/` directly (Node strips the types, no build step). Node
+  prints an `ExperimentalWarning`; add
+  `--disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON` to
+  silence it.
+- Env vars: `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, as for `upload-exercise-images.mjs`.
+  `foods_cache` is written only by the service role.
+- Idempotent: rows are upserted on `(provider, provider_food_id)` in batches of 500. Re-runs
+  update the same rows and print the before/after counts. Rows that are no longer in a dataset are
+  not deleted.
+- xlsx files are read with `read-excel-file` (devDependency). CNF CSVs use the dependency-free
+  reader in `_shared/nutrition/csv.ts`.
+- `npx supabase db reset` empties `foods_cache`, so re-run the imports afterwards. Remote:
+  run the scripts with the production URL and service role key.
+- Shared helpers (download cache, admin client, upsert, counts) live in `scripts/lib/foods-import.mjs`.

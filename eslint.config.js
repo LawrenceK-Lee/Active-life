@@ -7,6 +7,7 @@ module.exports = defineConfig([
   expoConfig,
   prettierConfig,
   {
-    ignores: ['dist/*', '.expo/*', 'coverage/*', 'supabase/functions/*'],
+    // Deno entrypoints (Deno globals, npm: imports). supabase/functions/_shared stays linted.
+    ignores: ['dist/*', '.expo/*', 'coverage/*', 'supabase/functions/**/index.ts'],
   },
 ]);

@@ -1,0 +1,103 @@
+{
+  "hits": [
+    {
+      "code": "0233841036611",
+      "brands": ["xx:kirkland"],
+      "product_quantity": 4762.719885,
+      "product_quantity_unit": "g",
+      "serving_quantity": 112,
+      "serving_quantity_unit": "g",
+      "serving_size": "4 ounces (112 grams)",
+      "no_nutrition_data": false,
+      "nutrition_data_per": "serving",
+      "nutriments": {
+        "energy-kcal_100g": 98.2,
+        "fat_100g": 0.893,
+        "saturated-fat_100g": 0,
+        "carbohydrates_100g": 0,
+        "sugars_100g": 0,
+        "proteins_100g": 21.4,
+        "fiber_100g": 0,
+        "salt_100g": 0.167,
+        "sodium_100g": 0.067,
+        "alcohol_100g": 0
+      },
+      "product_name": "Boneless & Skinless Chicken Breasts",
+      "product_name_en": "Boneless & Skinless Chicken Breasts",
+      "_score": 33.6447
+    },
+    {
+      "code": "2226751012415",
+      "brands": ["xx:butcher-s-speciality"],
+      "product_quantity": 4670,
+      "product_quantity_unit": "g",
+      "serving_quantity": 113.398,
+      "serving_quantity_unit": "g",
+      "serving_size": "1 portion (113.398 g)",
+      "nutrition_data_per": "100g",
+      "nutriments": {
+        "energy-kcal_100g": 114.640469849556,
+        "energy-kj_100g": 488.985696396762,
+        "fat_100g": 3.08647418825729,
+        "saturated-fat_100g": 0.881849768073511,
+        "carbohydrates_100g": 0,
+        "sugars_100g": 0,
+        "proteins_100g": 22.0462442018378,
+        "fiber_100g": 0,
+        "salt_100g": 0.220462442018378,
+        "sodium_100g": 0.0881849768073511,
+        "alcohol_100g": 0
+      },
+      "product_name": "Chicken Breast Fillets with Rib Meat",
+      "product_name_en": "Chicken Breast Fillets with Rib Meat",
+      "_score": 33.6447
+    },
+    {
+      "code": "2000000085748",
+      "product_quantity": 250,
+      "product_quantity_unit": "g",
+      "no_nutrition_data": false,
+      "nutrition_data_per": "100g",
+      "product_name": "",
+      "product_name_en": "",
+      "_score": 32.98722
+    },
+    {
+      "code": "4056489562788",
+      "brands": ["xx:Fresh Class A"],
+      "product_quantity": 291,
+      "product_quantity_unit": "g",
+      "serving_quantity": 145.5,
+      "serving_quantity_unit": "g",
+      "serving_size": "145.5 g",
+      "nutrition_data_per": "100g",
+      "nutriments": {
+        "energy-kcal_100g": 109,
+        "energy-kj_100g": 460,
+        "fat_100g": 1.9,
+        "saturated-fat_100g": 0.6,
+        "carbohydrates_100g": 0.1,
+        "sugars_100g": 0.1,
+        "proteins_100g": 22.8,
+        "fiber_100g": 0,
+        "salt_100g": 0.12,
+        "sodium_100g": 0.048,
+        "alcohol_100g": 0
+      },
+      "product_name": "",
+      "product_name_en": "Fresh Class A, Irish free range chicken breast fillets",
+      "_score": 32.521248
+    },
+    {
+      "code": "5310224562518",
+      "brands": ["xx:Steggles"],
+      "nutrition_data_per": "100g",
+      "product_name": "Chicken Breast Kiev",
+      "product_name_en": "Chicken Breast Kiev",
+      "_score": 30.10361
+    }
+  ],
+  "page": 1,
+  "page_size": 8,
+  "count": 10000
+}

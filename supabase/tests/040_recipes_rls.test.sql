@@ -11,6 +11,8 @@ select tests.link('aaaaaaaa-0000-0000-0000-000000000001', 'bbbbbbbb-0000-0000-00
 -- Service-role style seed data (as postgres).
 insert into public.exercises (id, slug, name, primary_muscles, level, mechanic, force)
 values ('e0000000-0000-0000-0000-000000000001', 'barbell-squat', 'Barbell Squat', '{quadriceps}', 'beginner', 'compound', 'push');
+-- Empty the cache first: the food import scripts may have filled it (rolled back below).
+delete from public.foods_cache;
 insert into public.foods_cache (provider, provider_food_id, country, name, nutrients)
 values ('usda', '171077', 'US', 'Oats', '{"kcal": 389, "protein": 16.9}');
 

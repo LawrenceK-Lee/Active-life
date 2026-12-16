@@ -1,0 +1,82 @@
+{
+  "fdcId": 2759004,
+  "description": "Lunchmeat, chicken breast, sliced",
+  "dataType": "Foundation",
+  "foodNutrients": [
+    {
+      "type": "FoodNutrient",
+      "nutrient": {
+        "id": 2045,
+        "number": "951",
+        "name": "Proximates",
+        "unitName": "g"
+      }
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 35282091,
+      "nutrient": {
+        "id": 2047,
+        "number": "957",
+        "name": "Energy (Atwater General Factors)",
+        "unitName": "kcal"
+      },
+      "amount": 100.296
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 35282087,
+      "nutrient": {
+        "id": 1003,
+        "number": "203",
+        "name": "Protein",
+        "unitName": "g"
+      },
+      "amount": 16.4375
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 35281873,
+      "nutrient": {
+        "id": 1004,
+        "number": "204",
+        "name": "Total lipid (fat)",
+        "unitName": "g"
+      },
+      "amount": 2.46
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 35282088,
+      "nutrient": {
+        "id": 1005,
+        "number": "205",
+        "name": "Carbohydrate, by difference",
+        "unitName": "g"
+      },
+      "amount": 3.1015
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 35088599,
+      "nutrient": {
+        "id": 1063,
+        "number": "269.3",
+        "name": "Sugars, Total",
+        "unitName": "g"
+      },
+      "amount": 1.14
+    },
+    {
+      "type": "FoodNutrient",
+      "id": 35088282,
+      "nutrient": {
+        "id": 1258,
+        "number": "606",
+        "name": "Fatty acids, total saturated",
+        "unitName": "g"
+      },
+      "amount": 0.7033
+    }
+  ]
+}

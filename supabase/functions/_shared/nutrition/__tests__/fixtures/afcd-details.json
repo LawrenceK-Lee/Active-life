@@ -1,0 +1,56 @@
+[
+  ["Release 3 - Food details"],
+  [],
+  [
+    "Public Food Key",
+    "Classification",
+    "Derivation",
+    "Food Name",
+    "Food Description",
+    "Sampling Details",
+    "Nitrogen Factor",
+    "Fat Factor",
+    "Specific Gravity",
+    "Analysed Portion",
+    "Unanalysed Portion"
+  ],
+  [
+    "F002258",
+    "31302",
+    "Borrowed",
+    "Cardamom seed, dried, ground",
+    "Ground spice commonly used in Indian cooking and drinks, in Middle Eastern cooki",
+    "The majority of nutrient data were borrowed from USDA SR Legacy, FDC ID 170919 -",
+    6.25,
+    0.956,
+    0,
+    "100%",
+    "0%"
+  ],
+  [
+    "F005634",
+    "19101",
+    "Analysed",
+    "Milk, cow, fluid, regular fat (~3.5%)",
+    "Australian produced regular fat cows milk. Supplied with a minimum fat content o",
+    "The majority of nutrient data were derived from four analyses of regular fat cow",
+    6.38,
+    0.945,
+    1.03,
+    "100%",
+    "0%"
+  ],
+  [
+    "F002594",
+    "18301",
+    "Analysed",
+    "Chicken, breast, lean flesh, raw",
+    "Raw flesh from breast portion of the chicken, with the skin and fat removed.",
+    "The majority of nutrient data were derived from a composite of 8 samples of chic",
+    6.25,
+    0.945,
+    0,
+    "100%",
+    "0%"
+  ]
+]
