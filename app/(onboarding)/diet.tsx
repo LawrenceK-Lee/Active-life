@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { View } from 'react-native';
 
-import { useOnboardingStore } from '@/data';
+import { useOnboardingStepAllowed, useOnboardingStore } from '@/data';
 import { DIET_FLAGS, ONBOARDING_STEP_COUNT } from '@/domain/account';
 import { Chip, OnboardingStep } from '@/ui';
 
@@ -9,6 +9,10 @@ export default function DietStep() {
   const flags = useOnboardingStore((s) => s.dietFlags);
   const toggle = useOnboardingStore((s) => s.toggleDietFlag);
   const clear = useOnboardingStore((s) => s.clearDietFlags);
+
+  const allowed = useOnboardingStepAllowed(3);
+  // Earlier answers missing (e.g. after a reload): start again at step 1.
+  if (!allowed) return <Redirect href="/cycle-tracking" />;
 
   return (
     <OnboardingStep

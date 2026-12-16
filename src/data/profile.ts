@@ -174,7 +174,8 @@ export function useFinishOnboarding() {
       );
       return update.mutateAsync(patch);
     },
-    onSuccess: () => useOnboardingStore.getState().reset(),
+    // The answers are not reset here: the last step would then redirect to step 1 while the gate
+    // moves on. They are cleared on sign-out (AuthProvider).
   });
 }
 

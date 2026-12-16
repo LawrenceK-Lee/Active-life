@@ -1,8 +1,8 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 
-import { useOnboardingStore } from '@/data';
+import { useOnboardingStepAllowed, useOnboardingStore } from '@/data';
 import { ONBOARDING_STEP_COUNT } from '@/domain/account';
 import {
   PINNED_COUNTRIES,
@@ -64,6 +64,10 @@ export default function CountryStep() {
         .map((c): Row => ({ kind: 'country', key: c.code, country: c })),
     ];
   }, [query]);
+
+  const allowed = useOnboardingStepAllowed(2);
+  // Earlier answers missing (e.g. after a reload): start again at step 1.
+  if (!allowed) return <Redirect href="/cycle-tracking" />;
 
   return (
     <OnboardingStep

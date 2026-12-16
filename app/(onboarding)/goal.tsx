@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { View } from 'react-native';
 
-import { useOnboardingStore } from '@/data';
+import { useOnboardingStepAllowed, useOnboardingStore } from '@/data';
 import {
   ACTIVITY_LEVELS,
   GOALS,
@@ -29,6 +29,10 @@ export default function GoalStep() {
   const weight = checkWeightKg(weightKg);
   const birth = checkBirthYear(birthYear, new Date().getFullYear());
   const valid = height.ok && weight.ok && birth.ok;
+
+  const allowed = useOnboardingStepAllowed(4);
+  // Earlier answers missing (e.g. after a reload): start again at step 1.
+  if (!allowed) return <Redirect href="/cycle-tracking" />;
 
   return (
     <OnboardingStep

@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { View } from 'react-native';
 
-import { useFinishOnboarding, useOnboardingStore } from '@/data';
+import { useFinishOnboarding, useOnboardingStepAllowed, useOnboardingStore } from '@/data';
 import { ONBOARDING_STEP_COUNT, TRAINING_DAYS } from '@/domain/account';
 import { Chip, OnboardingStep } from '@/ui';
 
@@ -9,6 +9,10 @@ export default function TrainingDaysStep() {
   const days = useOnboardingStore((s) => s.trainingDays);
   const set = useOnboardingStore((s) => s.setTrainingDays);
   const finish = useFinishOnboarding();
+
+  const allowed = useOnboardingStepAllowed(5);
+  // Earlier answers missing (e.g. after a reload): start again at step 1.
+  if (!allowed) return <Redirect href="/cycle-tracking" />;
 
   return (
     <OnboardingStep

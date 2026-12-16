@@ -3,6 +3,7 @@ import {
   checkHeightCm,
   checkUsername,
   checkWeightKg,
+  onboardingStepAllowed,
   onboardingToProfileUpdate,
   resolveGate,
   usernameSchema,
@@ -149,6 +150,36 @@ describe('onboardingToProfileUpdate', () => {
     expect(() => onboardingToProfileUpdate({ ...answers, heightCm: '999' }, ctx)).toThrow(
       'Enter 100–250 cm',
     );
+  });
+});
+
+describe('onboardingStepAllowed', () => {
+  const empty: OnboardingAnswers = {
+    cycleTracking: null,
+    country: null,
+    dietFlags: [],
+    goal: null,
+    activityLevel: null,
+    heightCm: '',
+    weightKg: '',
+    birthYear: '',
+    trainingDays: 3,
+  };
+
+  it('always allows step 1', () => {
+    expect(onboardingStepAllowed(1, empty)).toBe(true);
+  });
+
+  it('blocks later steps when earlier answers are missing (e.g. after a reload)', () => {
+    for (const step of [2, 3, 4, 5]) expect(onboardingStepAllowed(step, empty)).toBe(false);
+  });
+
+  it('allows country once cycle tracking is answered, the rest once a country is set', () => {
+    const cycle = { ...empty, cycleTracking: false };
+    expect(onboardingStepAllowed(2, cycle)).toBe(true);
+    expect(onboardingStepAllowed(3, cycle)).toBe(false);
+    const country = { ...cycle, country: 'AU' };
+    for (const step of [3, 4, 5]) expect(onboardingStepAllowed(step, country)).toBe(true);
   });
 });
 

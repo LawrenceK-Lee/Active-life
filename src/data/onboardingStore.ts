@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import {
   DEFAULT_TRAINING_DAYS,
+  onboardingStepAllowed,
   type ActivityLevel,
   type DietFlag,
   type Goal,
@@ -64,4 +65,9 @@ export function selectOnboardingAnswers(s: OnboardingState): OnboardingAnswers {
     birthYear: s.birthYear,
     trainingDays: s.trainingDays,
   };
+}
+
+/** False when `step` can't be shown yet (earlier answers missing); the screen redirects to step 1. */
+export function useOnboardingStepAllowed(step: number): boolean {
+  return useOnboardingStore((s) => onboardingStepAllowed(step, s));
 }

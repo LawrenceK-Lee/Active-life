@@ -185,3 +185,14 @@ export function onboardingToProfileUpdate(
 
 /** Onboarding screens: cycle tracking, country, diet, goal and body, training days. */
 export const ONBOARDING_STEP_COUNT = 5;
+
+/**
+ * Whether onboarding step `step` (1-based) may be shown: every earlier required answer is present.
+ * Answers live in memory, so after a reload later steps send the user back to step 1.
+ */
+export function onboardingStepAllowed(step: number, a: OnboardingAnswers): boolean {
+  if (step <= 1) return true;
+  if (a.cycleTracking === null) return false;
+  if (step === 2) return true;
+  return a.country !== null;
+}

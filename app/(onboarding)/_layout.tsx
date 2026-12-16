@@ -2,6 +2,9 @@ import { Stack } from 'expo-router';
 
 import { useTheme } from '@/theme';
 
+// Entering the group (e.g. when the gate moves on from create-username) always opens step 1.
+export const unstable_settings = { initialRouteName: 'cycle-tracking' };
+
 export default function OnboardingLayout() {
   const { colors } = useTheme();
   return (
