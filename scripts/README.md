@@ -52,3 +52,24 @@ Git Bash one-liner for local:
 eval "$(npx supabase status -o env | grep -E '^(API_URL|SERVICE_ROLE_KEY)=')"
 SUPABASE_URL=$API_URL SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY node scripts/upload-exercise-images.mjs
 ```
+
+## Form guides
+
+`supabase/seed/form_guides.json` holds our own form cues and common mistakes, keyed by exercise
+slug. It covers every slug in `CORE_SLUGS` (`src/domain/training/catalog.ts`, checked by
+`src/__tests__/form-guides.test.ts`) plus a few popular extras.
+
+```sh
+node scripts/import-form-guides.mjs   # regenerate supabase/seed/03_form_guides.sql
+npx supabase db reset                 # seeds run in name order, so 03 runs after 02
+```
+
+### `import-form-guides.mjs`
+
+- Validates the JSON and exits non-zero on any problem: every slug must exist in
+  `02_exercises.sql`; 3–5 `form_cues` and 2–4 `common_mistakes`; each bullet at most 12 words,
+  plain ASCII (en dash allowed), no duplicates within an exercise.
+- Writes one `update public.exercises set form_cues = …, common_mistakes = … where slug = …;`
+  per exercise, sorted by slug, deterministic. Needs no env vars.
+- Edit the JSON, never the generated SQL. Wording rules: short imperative cues, concrete
+  mistakes, British spelling, no medical claims.

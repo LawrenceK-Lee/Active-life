@@ -11,8 +11,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 | 5 | Cycle engine | careful | 1 | [x] |
 | 6 | Cycle UI | medium | 4,5 | [ ] |
 | 7 | Exercise seed import | medium | 3 | [x] |
-| 8 | Exercise form guides | medium | 7 | [ ] |
-| 9 | Training engine | careful | 5,7 | [ ] |
+| 8 | Exercise form guides | medium | 7 | [x] |
+| 9 | Training engine | careful | 5,7 | [x] |
 | 10 | Train UI | careful | 4,9 | [ ] |
 | 11 | Nutrition providers | heavy | 3 | [ ] |
 | 12 | Recipes feature | medium | 4,11 | [ ] |

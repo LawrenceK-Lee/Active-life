@@ -63,6 +63,7 @@
 - `src/theme/ThemeProvider.tsx` — applies CSS vars via NativeWind `vars()`; `useTheme()` gives raw colours for nav/SVG
 - `src/theme/__tests__/` — palette, contrast, store tests
 - `jest.setup.js` — Jest mocks (AsyncStorage)
+- `src/__tests__/form-guides.test.ts` — every CORE_SLUG has a valid guide
 - `src/__tests__/settings-screen.test.tsx` — Settings theme picker test
 - `src/__tests__/today-screen.test.tsx` — render test of the Today screen
 - `supabase/config.jsonc` — Supabase CLI local config (seed path `./seed/*.sql`)

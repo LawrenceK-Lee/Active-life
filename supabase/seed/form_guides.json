@@ -1,0 +1,1158 @@
+{
+  "barbell_squat": {
+    "form_cues": [
+      "Set the bar across your upper back, not your neck",
+      "Brace your core before each rep",
+      "Keep the bar over mid-foot as you descend",
+      "Push your knees out in line with your toes",
+      "Drive up through your whole foot under control"
+    ],
+    "common_mistakes": [
+      "Knees caving inward",
+      "Heels lifting off the floor",
+      "Rounding the lower back at the bottom",
+      "Chest dropping as you stand up"
+    ]
+  },
+  "leg_press": {
+    "form_cues": [
+      "Sit with your back and hips flat on the pad",
+      "Place feet hip-width apart in the middle of the platform",
+      "Lower the sled slowly until knees reach about 90 degrees",
+      "Press through your heels without locking your knees"
+    ],
+    "common_mistakes": [
+      "Hips lifting off the seat at the bottom",
+      "Locking the knees out hard at the top",
+      "Knees drifting inward as you press"
+    ]
+  },
+  "goblet_squat": {
+    "form_cues": [
+      "Hold the weight close to your chest, elbows down",
+      "Stand with feet just wider than hip-width",
+      "Sit down between your heels with your chest tall",
+      "Keep knees tracking over your toes",
+      "Stand up smoothly, exhaling as you rise"
+    ],
+    "common_mistakes": [
+      "Letting the weight drift away from your chest",
+      "Heels lifting off the floor",
+      "Knees caving inward"
+    ]
+  },
+  "dumbbell_squat": {
+    "form_cues": [
+      "Hold the dumbbells at your sides, arms relaxed",
+      "Set feet about shoulder-width, toes slightly out",
+      "Brace your core and keep your chest up",
+      "Sit back and down with knees tracking your toes",
+      "Drive up through your whole foot"
+    ],
+    "common_mistakes": [
+      "Leaning far forward as the dumbbells pull down",
+      "Knees caving inward",
+      "Cutting the depth short on every rep"
+    ]
+  },
+  "bodyweight_squat": {
+    "form_cues": [
+      "Stand with feet about shoulder-width apart",
+      "Reach your arms forward to help balance",
+      "Sit your hips back and down with a tall chest",
+      "Keep your weight spread across the whole foot",
+      "Stand up at a steady, controlled pace"
+    ],
+    "common_mistakes": [
+      "Knees caving inward",
+      "Heels lifting off the floor",
+      "Rounding the back to reach depth"
+    ]
+  },
+  "squats_-_with_bands": {
+    "form_cues": [
+      "Stand on the band with feet shoulder-width apart",
+      "Hold the handles at shoulder height, band even on both sides",
+      "Brace your core and sit your hips back and down",
+      "Push up through your feet against the band's tension",
+      "Control the descent rather than dropping"
+    ],
+    "common_mistakes": [
+      "Uneven band length pulling you to one side",
+      "Knees caving inward as tension builds",
+      "Letting the handles drift forward from your shoulders"
+    ]
+  },
+  "romanian_deadlift": {
+    "form_cues": [
+      "Start standing tall with the bar at your hips",
+      "Keep a soft bend in your knees throughout",
+      "Push your hips back while the bar slides down your thighs",
+      "Keep your back flat and the bar close to your legs",
+      "Squeeze your glutes to return to standing"
+    ],
+    "common_mistakes": [
+      "Rounding the lower back to reach lower",
+      "Bending the knees into a squat",
+      "Letting the bar drift away from your legs",
+      "Leaning back at the top"
+    ]
+  },
+  "barbell_deadlift": {
+    "form_cues": [
+      "Stand with the bar over mid-foot",
+      "Grip just outside your legs and pull slack out of the bar",
+      "Take a big breath and brace before lifting",
+      "Push the floor away, keeping the bar against your legs",
+      "Lower the bar under control the same path"
+    ],
+    "common_mistakes": [
+      "Rounding the lower back off the floor",
+      "Hips shooting up before the bar moves",
+      "Bar drifting away from the body",
+      "Jerking the bar off the floor"
+    ]
+  },
+  "trap_bar_deadlift": {
+    "form_cues": [
+      "Stand in the centre of the bar, feet hip-width",
+      "Grip the handles in the middle for balance",
+      "Lower your hips, chest up, back flat",
+      "Brace, then drive through your feet to stand",
+      "Lower the bar back down with control"
+    ],
+    "common_mistakes": [
+      "Rounding the back to reach the handles",
+      "Standing off-centre so the bar tips",
+      "Dropping the bar quickly on the way down"
+    ]
+  },
+  "stiff-legged_dumbbell_deadlift": {
+    "form_cues": [
+      "Hold the dumbbells in front of your thighs",
+      "Keep a slight, fixed bend in your knees",
+      "Hinge at the hips, sliding the weights down your legs",
+      "Lower only as far as your back stays flat",
+      "Drive your hips forward to stand tall"
+    ],
+    "common_mistakes": [
+      "Rounding the back at the bottom",
+      "Locking the knees completely straight",
+      "Letting the dumbbells swing away from your legs"
+    ]
+  },
+  "pull_through": {
+    "form_cues": [
+      "Face away from a low pulley, straddling the rope",
+      "Set your feet wide with a soft knee bend",
+      "Hinge at the hips, letting the rope pass between your legs",
+      "Keep your arms straight and drive your hips forward",
+      "Squeeze your glutes at the top, then hinge back slowly"
+    ],
+    "common_mistakes": [
+      "Pulling the rope up with the arms",
+      "Squatting down instead of hinging",
+      "Leaning back at the top"
+    ]
+  },
+  "one-arm_kettlebell_swings": {
+    "form_cues": [
+      "Set feet slightly wider than hip-width",
+      "Hike the kettlebell back between your legs",
+      "Snap your hips forward to float the bell",
+      "Keep your arm relaxed, like a rope",
+      "Brace your core and resist twisting"
+    ],
+    "common_mistakes": [
+      "Squatting the swing instead of hinging",
+      "Lifting the bell with the shoulder",
+      "Leaning back at the top of the swing",
+      "Rounding the back as the bell drops"
+    ]
+  },
+  "band_good_morning": {
+    "form_cues": [
+      "Stand on the band with feet hip-width apart",
+      "Loop the band across your upper back, not your neck",
+      "Hinge at the hips with a soft knee bend",
+      "Keep your back flat as you lower",
+      "Squeeze your glutes to return upright"
+    ],
+    "common_mistakes": [
+      "Rounding the back as you bend forward",
+      "Letting the band press on your neck",
+      "Turning the hinge into a squat"
+    ]
+  },
+  "barbell_walking_lunge": {
+    "form_cues": [
+      "Rest the bar on your upper back and brace",
+      "Take a long, controlled step forward",
+      "Lower until your back knee nearly touches the floor",
+      "Keep your front knee over your foot",
+      "Push through the front heel to step through"
+    ],
+    "common_mistakes": [
+      "Front knee caving inward",
+      "Steps too short, heel lifting",
+      "Torso tipping forward under the bar",
+      "Rushing steps and losing balance"
+    ]
+  },
+  "split_squat_with_dumbbells": {
+    "form_cues": [
+      "Set a long stance, one foot forward and one back",
+      "Hold dumbbells at your sides with a tall chest",
+      "Lower straight down, both knees bending",
+      "Push through the front foot to rise"
+    ],
+    "common_mistakes": [
+      "Stance too narrow, causing wobble",
+      "Front knee caving inward",
+      "Pushing mainly off the back leg"
+    ]
+  },
+  "dumbbell_lunges": {
+    "form_cues": [
+      "Stand tall holding dumbbells at your sides",
+      "Step forward and lower both knees under control",
+      "Keep your front knee in line with your toes",
+      "Push back through the front heel to the start"
+    ],
+    "common_mistakes": [
+      "Front knee caving inward",
+      "Leaning the torso far forward",
+      "Back knee slamming into the floor"
+    ]
+  },
+  "dumbbell_step_ups": {
+    "form_cues": [
+      "Choose a box height that keeps your knee below hip",
+      "Place your whole foot on the box",
+      "Drive through the top foot to stand up",
+      "Step down slowly with the same leg leading"
+    ],
+    "common_mistakes": [
+      "Pushing off the back foot to cheat",
+      "Front knee collapsing inward",
+      "Dropping down off the box"
+    ]
+  },
+  "bodyweight_walking_lunge": {
+    "form_cues": [
+      "Stand tall with hands on hips or at sides",
+      "Take a long step and lower your back knee",
+      "Keep your front knee over your foot",
+      "Drive through the front heel to step forward",
+      "Move at a steady, balanced pace"
+    ],
+    "common_mistakes": [
+      "Front knee drifting inward",
+      "Steps too short, heel lifting",
+      "Rushing and losing balance"
+    ]
+  },
+  "step-up_with_knee_raise": {
+    "form_cues": [
+      "Face a sturdy box or bench of moderate height",
+      "Plant your whole foot on top",
+      "Stand up through the top leg",
+      "Lift the other knee to hip height",
+      "Step down slowly and switch legs"
+    ],
+    "common_mistakes": [
+      "Pushing off the floor with the back foot",
+      "Leaning forward to get up",
+      "Using a box that is too high"
+    ]
+  },
+  "barbell_bench_press_-_medium_grip": {
+    "form_cues": [
+      "Lie with eyes under the bar, feet flat on the floor",
+      "Squeeze shoulder blades together and down",
+      "Lower the bar to your mid-chest under control",
+      "Keep elbows at about 45 degrees from your body",
+      "Press up and slightly back, exhaling as you push"
+    ],
+    "common_mistakes": [
+      "Bouncing the bar off the chest",
+      "Elbows flaring straight out to the sides",
+      "Hips lifting off the bench",
+      "Uneven lockout, one side lagging"
+    ]
+  },
+  "barbell_incline_bench_press_-_medium_grip": {
+    "form_cues": [
+      "Set the bench to a low incline",
+      "Pull shoulder blades back into the bench",
+      "Lower the bar to your upper chest",
+      "Keep wrists stacked over elbows",
+      "Press smoothly back over your shoulders"
+    ],
+    "common_mistakes": [
+      "Bench set too steep, turning it into a shoulder press",
+      "Arching hard to flatten the incline",
+      "Bouncing the bar off the chest"
+    ]
+  },
+  "dumbbell_bench_press": {
+    "form_cues": [
+      "Kick the dumbbells up from your knees as you lie back",
+      "Plant your feet and set your shoulder blades",
+      "Lower the weights to chest level with control",
+      "Keep elbows at about 45 degrees",
+      "Press up until arms are straight, not clashing"
+    ],
+    "common_mistakes": [
+      "Dumbbells drifting too far apart at the bottom",
+      "Flaring elbows straight out",
+      "Dropping the weights quickly at the end of a set"
+    ]
+  },
+  "incline_dumbbell_press": {
+    "form_cues": [
+      "Set the bench to a low incline",
+      "Start with dumbbells at upper-chest level",
+      "Press up and slightly in over your shoulders",
+      "Lower slowly with elbows at about 45 degrees"
+    ],
+    "common_mistakes": [
+      "Bench set too steep",
+      "Shoulders rolling forward off the bench",
+      "Lowering too fast and losing control"
+    ]
+  },
+  "pushups": {
+    "form_cues": [
+      "Place hands just wider than your shoulders",
+      "Brace your core and squeeze your glutes",
+      "Keep a straight line from head to heels",
+      "Lower your chest close to the floor under control",
+      "Press the floor away, exhaling as you rise"
+    ],
+    "common_mistakes": [
+      "Hips sagging toward the floor",
+      "Elbows flaring straight out",
+      "Head dropping ahead of the chest",
+      "Doing half reps"
+    ]
+  },
+  "incline_push-up": {
+    "form_cues": [
+      "Place hands on a stable bench or wall",
+      "Walk your feet back into a straight line",
+      "Brace your core and lower your chest to the edge",
+      "Press away smoothly, keeping your body in one line"
+    ],
+    "common_mistakes": [
+      "Hips sagging or piking up",
+      "Using an unstable surface",
+      "Elbows flaring straight out"
+    ]
+  },
+  "standing_military_press": {
+    "form_cues": [
+      "Hold the bar at your collarbones, grip just outside shoulders",
+      "Squeeze your glutes and brace your core",
+      "Move your head back as the bar passes",
+      "Press straight up until the bar is over mid-foot",
+      "Lower the bar back to your collarbones with control"
+    ],
+    "common_mistakes": [
+      "Leaning back and arching the lower back",
+      "Pressing the bar out in front of you",
+      "Using leg drive to cheat the press"
+    ]
+  },
+  "seated_dumbbell_press": {
+    "form_cues": [
+      "Sit with your back flat against an upright bench",
+      "Start with dumbbells at shoulder height, palms forward",
+      "Press up until arms are nearly straight",
+      "Lower slowly to shoulder level"
+    ],
+    "common_mistakes": [
+      "Arching the back off the bench",
+      "Lowering the weights only partway",
+      "Clashing the dumbbells at the top"
+    ]
+  },
+  "arnold_dumbbell_press": {
+    "form_cues": [
+      "Start with dumbbells at chin height, palms facing you",
+      "Rotate your palms outward as you press up",
+      "Finish with palms forward and arms nearly straight",
+      "Reverse the rotation slowly on the way down"
+    ],
+    "common_mistakes": [
+      "Rushing the rotation",
+      "Arching the lower back",
+      "Using weights too heavy to rotate smoothly"
+    ]
+  },
+  "shoulder_press_-_with_bands": {
+    "form_cues": [
+      "Stand on the band with feet hip-width apart",
+      "Hold the handles at shoulder height, palms forward",
+      "Brace your core and press straight overhead",
+      "Lower back to your shoulders slowly"
+    ],
+    "common_mistakes": [
+      "Leaning back to finish the press",
+      "Letting the band snap the arms down",
+      "Shrugging the shoulders up to the ears"
+    ]
+  },
+  "bent_over_barbell_row": {
+    "form_cues": [
+      "Hinge forward with a flat back and soft knees",
+      "Let the bar hang at arm's length below your shoulders",
+      "Brace, then pull the bar to your lower ribs",
+      "Squeeze your shoulder blades together at the top",
+      "Lower the bar with control"
+    ],
+    "common_mistakes": [
+      "Rounding the back",
+      "Standing up more with each rep",
+      "Jerking the weight with the hips"
+    ]
+  },
+  "seated_cable_rows": {
+    "form_cues": [
+      "Sit tall with feet on the platform, knees soft",
+      "Pull the handle to your lower ribs",
+      "Squeeze your shoulder blades together",
+      "Let your arms extend slowly without slumping"
+    ],
+    "common_mistakes": [
+      "Rocking the torso back and forth",
+      "Shrugging the shoulders toward the ears",
+      "Rounding forward on the return"
+    ]
+  },
+  "inverted_row": {
+    "form_cues": [
+      "Set a bar at about waist height in a rack",
+      "Hang underneath with your body straight, heels down",
+      "Pull your chest towards the bar",
+      "Squeeze your shoulder blades at the top",
+      "Lower yourself slowly to straight arms"
+    ],
+    "common_mistakes": [
+      "Hips sagging toward the floor",
+      "Pulling with the neck reaching forward",
+      "Doing partial reps"
+    ]
+  },
+  "one-arm_dumbbell_row": {
+    "form_cues": [
+      "Support yourself with one hand and knee on a bench",
+      "Keep your back flat and level",
+      "Pull the dumbbell toward your hip",
+      "Lower slowly to a full arm stretch"
+    ],
+    "common_mistakes": [
+      "Twisting the torso to lift the weight",
+      "Shrugging the shoulder up",
+      "Rounding the back"
+    ]
+  },
+  "bent_over_two-dumbbell_row": {
+    "form_cues": [
+      "Hinge forward with a flat back and soft knees",
+      "Let the dumbbells hang below your shoulders",
+      "Row both weights toward your hips",
+      "Squeeze your shoulder blades, then lower with control"
+    ],
+    "common_mistakes": [
+      "Rounding the back",
+      "Standing up as the set gets hard",
+      "Swinging the weights up"
+    ]
+  },
+  "band_pull_apart": {
+    "form_cues": [
+      "Hold the band at shoulder height, arms straight",
+      "Keep your ribs down and core braced",
+      "Pull the band apart until it touches your chest",
+      "Return slowly, keeping tension on the band"
+    ],
+    "common_mistakes": [
+      "Shrugging the shoulders up",
+      "Bending the elbows a lot",
+      "Arching the lower back"
+    ]
+  },
+  "back_flyes_-_with_bands": {
+    "form_cues": [
+      "Anchor the band at chest height and step back",
+      "Start with arms straight out in front",
+      "Open your arms out to the sides",
+      "Squeeze your shoulder blades, then return slowly"
+    ],
+    "common_mistakes": [
+      "Bending the elbows to shorten the arc",
+      "Shrugging the shoulders",
+      "Letting the band snap back"
+    ]
+  },
+  "wide-grip_lat_pulldown": {
+    "form_cues": [
+      "Adjust the knee pad so your thighs are secure",
+      "Grip the bar wider than your shoulders",
+      "Lean back slightly and pull the bar to your upper chest",
+      "Drive your elbows down toward your sides",
+      "Let the bar rise slowly to straight arms"
+    ],
+    "common_mistakes": [
+      "Pulling the bar behind the neck",
+      "Leaning far back and swinging",
+      "Letting the stack yank your arms up"
+    ]
+  },
+  "close-grip_front_lat_pulldown": {
+    "form_cues": [
+      "Adjust the knee pad to hold your thighs down",
+      "Grip the bar at about shoulder-width",
+      "Pull the bar to your upper chest",
+      "Keep your chest up and elbows tucked",
+      "Return the bar slowly overhead"
+    ],
+    "common_mistakes": [
+      "Rocking the torso to move the weight",
+      "Shrugging the shoulders up",
+      "Stopping short of full arm extension"
+    ]
+  },
+  "pullups": {
+    "form_cues": [
+      "Hang with an overhand grip just wider than shoulders",
+      "Pull your shoulders down before bending your arms",
+      "Pull until your chin clears the bar",
+      "Lower slowly to a full hang"
+    ],
+    "common_mistakes": [
+      "Kicking or swinging for momentum",
+      "Doing half reps",
+      "Reaching the chin up instead of pulling"
+    ]
+  },
+  "chin-up": {
+    "form_cues": [
+      "Hang with palms facing you, about shoulder-width",
+      "Brace your core and keep legs still",
+      "Pull your chest towards the bar",
+      "Lower under control to straight arms"
+    ],
+    "common_mistakes": [
+      "Swinging the legs for momentum",
+      "Dropping quickly from the top",
+      "Not reaching a full hang"
+    ]
+  },
+  "barbell_curl": {
+    "form_cues": [
+      "Stand tall with a shoulder-width underhand grip",
+      "Pin your elbows at your sides",
+      "Curl the bar up without moving your upper arms",
+      "Lower slowly to straight arms"
+    ],
+    "common_mistakes": [
+      "Swinging the body to lift the bar",
+      "Elbows drifting forward",
+      "Cutting the lowering phase short"
+    ]
+  },
+  "standing_biceps_cable_curl": {
+    "form_cues": [
+      "Stand close to a low pulley with a straight bar",
+      "Keep your elbows tucked at your sides",
+      "Curl the bar up to shoulder level",
+      "Lower slowly against the cable's pull"
+    ],
+    "common_mistakes": [
+      "Leaning back to move the weight",
+      "Elbows drifting forward",
+      "Letting the stack drop between reps"
+    ]
+  },
+  "dumbbell_bicep_curl": {
+    "form_cues": [
+      "Stand tall with dumbbells at your sides",
+      "Keep your elbows close to your body",
+      "Turn palms up as you curl",
+      "Lower slowly to straight arms"
+    ],
+    "common_mistakes": [
+      "Swinging the weights up",
+      "Shoulders rolling forward",
+      "Doing only the top half of the rep"
+    ]
+  },
+  "hammer_curls": {
+    "form_cues": [
+      "Hold dumbbells with palms facing your body",
+      "Keep elbows tucked at your sides",
+      "Curl up without rotating your wrists",
+      "Lower under control"
+    ],
+    "common_mistakes": [
+      "Swinging the body",
+      "Elbows drifting away from the sides",
+      "Rushing the lowering phase"
+    ]
+  },
+  "triceps_pushdown": {
+    "form_cues": [
+      "Stand close to a high pulley, slight forward lean",
+      "Tuck your elbows at your sides",
+      "Push the bar down until arms are straight",
+      "Let it rise slowly to about chest height"
+    ],
+    "common_mistakes": [
+      "Elbows flaring or moving forward",
+      "Leaning over the bar to push",
+      "Letting the stack yank your hands up"
+    ]
+  },
+  "ez-bar_skullcrusher": {
+    "form_cues": [
+      "Lie on a bench holding the bar over your chest",
+      "Keep your upper arms still and angled slightly back",
+      "Bend at the elbows to lower the bar toward your forehead",
+      "Straighten your arms smoothly"
+    ],
+    "common_mistakes": [
+      "Elbows flaring wide",
+      "Moving the upper arms with each rep",
+      "Lowering too fast near the head"
+    ]
+  },
+  "standing_dumbbell_triceps_extension": {
+    "form_cues": [
+      "Hold one dumbbell overhead with both hands",
+      "Brace your core and keep ribs down",
+      "Lower the weight behind your head by bending elbows",
+      "Keep upper arms close to your head",
+      "Press back up to straight arms"
+    ],
+    "common_mistakes": [
+      "Arching the lower back",
+      "Elbows flaring outward",
+      "Using a weight too heavy to control"
+    ]
+  },
+  "bench_dips": {
+    "form_cues": [
+      "Place hands on the bench edge behind you",
+      "Keep your hips close to the bench",
+      "Lower until elbows reach about 90 degrees",
+      "Press up through your palms"
+    ],
+    "common_mistakes": [
+      "Dropping too low",
+      "Shoulders rolling forward",
+      "Elbows flaring out to the sides"
+    ]
+  },
+  "band_skull_crusher": {
+    "form_cues": [
+      "Anchor the band low behind your head",
+      "Point your upper arms straight up",
+      "Straighten your elbows without moving your upper arms",
+      "Return slowly against the band"
+    ],
+    "common_mistakes": [
+      "Upper arms drifting back and forth",
+      "Elbows flaring wide",
+      "Letting the band snap back"
+    ]
+  },
+  "face_pull": {
+    "form_cues": [
+      "Set a rope at upper-chest height or higher",
+      "Pull the rope toward your face, elbows high",
+      "Separate your hands as the rope reaches you",
+      "Return slowly to straight arms"
+    ],
+    "common_mistakes": [
+      "Leaning back to move the weight",
+      "Elbows dropping below the hands",
+      "Shrugging the shoulders up"
+    ]
+  },
+  "side_lateral_raise": {
+    "form_cues": [
+      "Stand tall with dumbbells at your sides",
+      "Keep a slight bend in your elbows",
+      "Raise the weights out to shoulder height",
+      "Lower slowly, keeping tension on the shoulders"
+    ],
+    "common_mistakes": [
+      "Swinging the weights up",
+      "Shrugging the shoulders",
+      "Lifting well above shoulder height"
+    ]
+  },
+  "reverse_flyes": {
+    "form_cues": [
+      "Lie chest-down on an incline bench",
+      "Hold dumbbells with palms facing each other",
+      "Raise your arms out wide with soft elbows",
+      "Squeeze your shoulder blades, then lower slowly"
+    ],
+    "common_mistakes": [
+      "Bending the elbows into a row",
+      "Lifting the chest off the bench",
+      "Using momentum"
+    ]
+  },
+  "lateral_raise_-_with_bands": {
+    "form_cues": [
+      "Stand on the band with feet hip-width apart",
+      "Hold the handles at your sides, elbows soft",
+      "Raise your arms out to shoulder height",
+      "Lower slowly against the band"
+    ],
+    "common_mistakes": [
+      "Shrugging the shoulders",
+      "Leaning to one side",
+      "Letting the band pull the arms down fast"
+    ]
+  },
+  "butterfly": {
+    "form_cues": [
+      "Adjust the seat so your arms are level with your chest",
+      "Sit with your back flat on the pad",
+      "Bring the handles together in a smooth arc",
+      "Return slowly until you feel a light chest stretch"
+    ],
+    "common_mistakes": [
+      "Seat set too high or too low",
+      "Rounding the shoulders forward",
+      "Letting the weights slam back"
+    ]
+  },
+  "dumbbell_flyes": {
+    "form_cues": [
+      "Lie on a flat bench, dumbbells above your chest",
+      "Keep a slight, fixed bend in your elbows",
+      "Lower the weights in a wide arc",
+      "Stop at a comfortable stretch and bring them back"
+    ],
+    "common_mistakes": [
+      "Lowering too deep",
+      "Bending the elbows into a press",
+      "Using weights too heavy to control"
+    ]
+  },
+  "cross_over_-_with_bands": {
+    "form_cues": [
+      "Anchor the band behind you at chest height",
+      "Step forward until there is tension on the band",
+      "Bring your arms together in front with soft elbows",
+      "Return slowly to a T position"
+    ],
+    "common_mistakes": [
+      "Bending the elbows into a press",
+      "Leaning forward to cheat",
+      "Letting the band snap back"
+    ]
+  },
+  "standing_calf_raises": {
+    "form_cues": [
+      "Set the pads to fit your height",
+      "Place the balls of your feet on the block",
+      "Rise up as high as you can on your toes",
+      "Lower slowly until your heels drop below the block"
+    ],
+    "common_mistakes": [
+      "Bouncing at the bottom",
+      "Bending the knees to help",
+      "Using only a partial range"
+    ]
+  },
+  "seated_calf_raise": {
+    "form_cues": [
+      "Adjust the pad to sit snugly on your lower thighs",
+      "Place the balls of your feet on the platform edge",
+      "Push up through your toes and pause at the top",
+      "Lower your heels slowly for a full stretch"
+    ],
+    "common_mistakes": [
+      "Bouncing at the bottom",
+      "Using only a partial range",
+      "Rushing reps with momentum"
+    ]
+  },
+  "standing_dumbbell_calf_raise": {
+    "form_cues": [
+      "Hold dumbbells at your sides, feet hip-width",
+      "Rise up onto the balls of your feet",
+      "Pause briefly at the top",
+      "Lower your heels slowly"
+    ],
+    "common_mistakes": [
+      "Bouncing through reps",
+      "Rolling onto the outer edges of the feet",
+      "Rushing the lowering phase"
+    ]
+  },
+  "calf_raises_-_with_bands": {
+    "form_cues": [
+      "Stand on the band with the balls of your feet",
+      "Hold the handles at shoulder height",
+      "Rise up onto your toes",
+      "Lower your heels slowly to the floor"
+    ],
+    "common_mistakes": [
+      "Uneven band tension on each side",
+      "Bouncing through reps",
+      "Bending the knees to help"
+    ]
+  },
+  "barbell_hip_thrust": {
+    "form_cues": [
+      "Rest your upper back on a bench edge",
+      "Use a pad and roll the bar over your hips",
+      "Plant feet so shins are vertical at the top",
+      "Drive through your heels and squeeze your glutes",
+      "Keep your chin tucked and lower with control"
+    ],
+    "common_mistakes": [
+      "Arching the lower back at the top",
+      "Feet too far away or too close",
+      "Pushing through the toes"
+    ]
+  },
+  "barbell_glute_bridge": {
+    "form_cues": [
+      "Lie on your back with a padded bar over your hips",
+      "Bend your knees with feet flat on the floor",
+      "Drive through your heels to lift your hips",
+      "Squeeze your glutes at the top, then lower slowly"
+    ],
+    "common_mistakes": [
+      "Over-arching the lower back",
+      "Pushing through the toes",
+      "Rushing the reps"
+    ]
+  },
+  "single_leg_glute_bridge": {
+    "form_cues": [
+      "Lie on your back with one knee bent, foot flat",
+      "Lift the other leg straight or hold it bent",
+      "Push through the planted heel to lift your hips",
+      "Keep your hips level as you rise and lower"
+    ],
+    "common_mistakes": [
+      "Hips tilting to one side",
+      "Arching the lower back",
+      "Pushing through the toes"
+    ]
+  },
+  "butt_lift_bridge": {
+    "form_cues": [
+      "Lie on your back, knees bent, feet flat",
+      "Rest your arms by your sides",
+      "Breathe out as you lift your hips",
+      "Hold for a second, then lower slowly"
+    ],
+    "common_mistakes": [
+      "Over-arching the lower back at the top",
+      "Feet too far from the hips",
+      "Dropping the hips quickly"
+    ]
+  },
+  "cable_crunch": {
+    "form_cues": [
+      "Kneel below a high pulley holding a rope by your head",
+      "Keep your hips still throughout",
+      "Curl your ribs toward your hips",
+      "Return slowly until your back is long"
+    ],
+    "common_mistakes": [
+      "Sitting back on the heels to pull",
+      "Pulling with the arms",
+      "Using too much weight"
+    ]
+  },
+  "reverse_crunch": {
+    "form_cues": [
+      "Lie on your back with arms by your sides",
+      "Raise your legs with knees bent",
+      "Curl your hips off the floor toward your chest",
+      "Lower slowly without letting your back arch"
+    ],
+    "common_mistakes": [
+      "Swinging the legs for momentum",
+      "Arching the lower back as legs lower",
+      "Pushing hard with the hands"
+    ]
+  },
+  "crunches": {
+    "form_cues": [
+      "Lie on your back with knees bent, feet flat",
+      "Rest hands lightly by your head or on your chest",
+      "Curl your shoulders off the floor, breathing out",
+      "Lower slowly with control"
+    ],
+    "common_mistakes": [
+      "Pulling on the neck with the hands",
+      "Jerking up with momentum",
+      "Lifting too high into a sit-up"
+    ]
+  },
+  "pallof_press": {
+    "form_cues": [
+      "Stand side-on to a cable at chest height",
+      "Hold the handle at your chest, feet hip-width",
+      "Brace and press the handle straight out",
+      "Resist twisting, then bring it back slowly"
+    ],
+    "common_mistakes": [
+      "Rotating toward the cable",
+      "Standing too close to feel tension",
+      "Holding your breath throughout"
+    ]
+  },
+  "plank": {
+    "form_cues": [
+      "Set elbows directly under your shoulders",
+      "Brace your core and squeeze your glutes",
+      "Keep a straight line from head to heels",
+      "Breathe steadily throughout the hold"
+    ],
+    "common_mistakes": [
+      "Hips sagging toward the floor",
+      "Hips piking up high",
+      "Holding your breath",
+      "Letting the head drop"
+    ]
+  },
+  "dead_bug": {
+    "form_cues": [
+      "Lie on your back, arms up, knees over hips",
+      "Breathe out and press your lower back down",
+      "Lower the opposite arm and leg slowly",
+      "Return and switch sides with control"
+    ],
+    "common_mistakes": [
+      "Lower back arching off the floor",
+      "Moving too fast",
+      "Holding your breath"
+    ]
+  },
+  "side_bridge": {
+    "form_cues": [
+      "Lie on your side, elbow under your shoulder",
+      "Stack your feet or stagger them for balance",
+      "Lift your hips into a straight line",
+      "Breathe steadily while you hold"
+    ],
+    "common_mistakes": [
+      "Hips dropping toward the floor",
+      "Rolling the chest forward",
+      "Shoulder shrugging up to the ear"
+    ]
+  },
+  "bicycling_stationary": {
+    "form_cues": [
+      "Set the seat so your knee is slightly bent at the bottom",
+      "Sit tall with a light grip on the handlebars",
+      "Pedal at a steady, comfortable cadence",
+      "Build intensity gradually after a warm-up"
+    ],
+    "common_mistakes": [
+      "Seat set too low or too high",
+      "Rocking the hips side to side",
+      "Hunching over the handlebars"
+    ]
+  },
+  "rowing_stationary": {
+    "form_cues": [
+      "Strap your feet in so the strap crosses the widest part",
+      "Push with your legs first, then lean back slightly",
+      "Pull the handle to your lower ribs",
+      "Return arms, body, then legs in that order",
+      "Keep a steady, even stroke rate"
+    ],
+    "common_mistakes": [
+      "Pulling with the arms before the legs drive",
+      "Rounding the back at the catch",
+      "Rushing the return slide"
+    ]
+  },
+  "elliptical_trainer": {
+    "form_cues": [
+      "Stand tall with your whole foot on the pedals",
+      "Hold the handles lightly",
+      "Keep a smooth, steady stride",
+      "Adjust resistance gradually"
+    ],
+    "common_mistakes": [
+      "Leaning heavily on the handles",
+      "Hunching forward",
+      "Rising onto the toes"
+    ]
+  },
+  "shadow_boxing": {
+    "form_cues": [
+      "Stand in a stance with knees soft and hands up",
+      "Throw punches at a controlled speed",
+      "Turn your hips and pivot your feet with each punch",
+      "Breathe out sharply as you punch",
+      "Return your hands to guard after every punch"
+    ],
+    "common_mistakes": [
+      "Snapping elbows straight at full speed",
+      "Dropping the guard between punches",
+      "Standing flat-footed"
+    ]
+  },
+  "trail_running_walking": {
+    "form_cues": [
+      "Start at an easy pace to warm up",
+      "Keep your eyes a few steps ahead",
+      "Take shorter steps on hills and rough ground",
+      "Breathe steadily and adjust pace to the terrain"
+    ],
+    "common_mistakes": [
+      "Starting too fast",
+      "Overstriding on downhills",
+      "Looking down at your feet the whole time"
+    ]
+  },
+  "worlds_greatest_stretch": {
+    "form_cues": [
+      "Step into a long lunge, back knee lifted",
+      "Place the inside hand on the floor beside your front foot",
+      "Rotate your chest and reach the other arm up",
+      "Breathe slowly and move only through a comfortable range"
+    ],
+    "common_mistakes": [
+      "Rushing through the positions",
+      "Forcing the rotation",
+      "Letting the front knee collapse inward"
+    ]
+  },
+  "cat_stretch": {
+    "form_cues": [
+      "Start on hands and knees, hands under shoulders",
+      "Breathe out and round your spine toward the ceiling",
+      "Let your head drop gently",
+      "Hold and breathe slowly"
+    ],
+    "common_mistakes": [
+      "Holding your breath",
+      "Forcing the spine into a deep round",
+      "Moving quickly between positions"
+    ]
+  },
+  "childs_pose": {
+    "form_cues": [
+      "Kneel and sit your hips back toward your heels",
+      "Reach your arms forward along the floor",
+      "Rest your forehead down if comfortable",
+      "Breathe slowly and let your back relax"
+    ],
+    "common_mistakes": [
+      "Forcing the hips down to the heels",
+      "Holding tension in the shoulders",
+      "Holding your breath"
+    ]
+  },
+  "kneeling_hip_flexor": {
+    "form_cues": [
+      "Kneel on a mat with one foot forward",
+      "Tuck your pelvis slightly and squeeze the back glute",
+      "Shift your weight forward gently",
+      "Breathe slowly while you hold"
+    ],
+    "common_mistakes": [
+      "Arching the lower back",
+      "Lunging too far forward",
+      "Bouncing in the stretch"
+    ]
+  },
+  "90_90_hamstring": {
+    "form_cues": [
+      "Lie on your back with one leg straight",
+      "Hold the other thigh with hip and knee at 90 degrees",
+      "Slowly straighten the knee toward the ceiling",
+      "Stop at a gentle stretch and breathe"
+    ],
+    "common_mistakes": [
+      "Kicking the leg up fast",
+      "Lifting the hips off the floor",
+      "Forcing the knee straight"
+    ]
+  },
+  "shoulder_stretch": {
+    "form_cues": [
+      "Bring one arm across your chest",
+      "Hold it above the elbow with your other hand",
+      "Keep your shoulders down and relaxed",
+      "Hold gently and breathe slowly"
+    ],
+    "common_mistakes": [
+      "Pulling on the elbow joint itself",
+      "Shrugging the shoulder up",
+      "Twisting the torso to deepen the stretch"
+    ]
+  },
+  "barbell_full_squat": {
+    "form_cues": [
+      "Set the bar across your upper back",
+      "Brace your core before each rep",
+      "Descend as deep as you can with a flat back",
+      "Keep knees tracking over your toes",
+      "Drive up with your chest leading"
+    ],
+    "common_mistakes": [
+      "Lower back rounding at the bottom",
+      "Heels lifting off the floor",
+      "Knees caving inward"
+    ]
+  },
+  "sumo_deadlift": {
+    "form_cues": [
+      "Take a wide stance with toes turned out",
+      "Grip the bar inside your knees, arms straight",
+      "Push your knees out and keep your chest up",
+      "Brace, then push the floor apart to stand",
+      "Lower the bar along the same path"
+    ],
+    "common_mistakes": [
+      "Hips shooting up first",
+      "Knees caving inward",
+      "Rounding the back off the floor"
+    ]
+  },
+  "push_press": {
+    "form_cues": [
+      "Hold the bar at your collarbones",
+      "Brace and dip a short way at the knees",
+      "Drive up with your legs and press overhead",
+      "Lower the bar back to your shoulders with control"
+    ],
+    "common_mistakes": [
+      "Dipping too deep",
+      "Leaning back as you press",
+      "Letting the knees cave in the dip"
+    ]
+  },
+  "dips_-_chest_version": {
+    "form_cues": [
+      "Support yourself on parallel bars, arms straight",
+      "Lean your torso slightly forward",
+      "Lower slowly to a comfortable chest stretch",
+      "Press back up to straight arms"
+    ],
+    "common_mistakes": [
+      "Dropping too deep",
+      "Shoulders rolling forward",
+      "Swinging the legs for momentum"
+    ]
+  }
+}
