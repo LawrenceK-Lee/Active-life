@@ -18,7 +18,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 | 12 | Recipes feature | medium | 4,11 | [x] |
 | 13 | Nutrition engine | careful | 5,9,12 | [x] |
 | 14 | Eat UI | medium | 13 | [ ] |
-| 15 | Partner linking | medium | 6,12 | [ ] |
+| 15 | Partner linking | medium | 6,12 | [x] |
 | 16 | Today and Calendar | medium | 10,14 | [ ] |
 | 17 | GitHub remote push | light | 1 | [x] CI green (manual sha256 checkout) |
 

@@ -12,3 +12,4 @@ export { exerciseImageUrl } from './exerciseImages';
 export * from './exercisePick';
 export * from './nutrition';
 export * from './recipes';
+export * from './partner';

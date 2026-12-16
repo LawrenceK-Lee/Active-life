@@ -70,6 +70,9 @@ export interface Partner {
   username: string | null;
   display_name: string | null;
   share_recipes: boolean;
+  /** The partner shares their cycle (only readable while they also track it). */
+  share_cycle: boolean;
+  cycle_tracking: boolean;
 }
 
 export type OwnerFilter = 'mine' | 'partner' | 'both';
@@ -494,6 +497,8 @@ export function usePartner() {
         username: row.username,
         display_name: row.display_name,
         share_recipes: row.share_recipes,
+        share_cycle: row.share_cycle,
+        cycle_tracking: row.cycle_tracking,
       };
     },
   });

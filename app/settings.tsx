@@ -1,8 +1,16 @@
+import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import Svg, { Polygon } from 'react-native-svg';
 
-import { signOut, useCycleEnabled, useProfile, useSession, useUpdateProfile } from '@/data';
+import {
+  signOut,
+  useCycleEnabled,
+  usePartner,
+  useProfile,
+  useSession,
+  useUpdateProfile,
+} from '@/data';
 import { THEME_MODES, THEMES, useThemeStore, type ThemeMeta } from '@/theme';
 import { Button, Card, Chip, Screen, Text, Toggle } from '@/ui';
 
@@ -98,8 +106,11 @@ function SettingRow({
 }
 
 function CyclePartnerCard() {
+  const router = useRouter();
   const cycleEnabled = useCycleEnabled();
   const { data: profile } = useProfile();
+  const { data: partner } = usePartner();
+  const partnerLabel = partner ? `@${partner.username ?? 'partner'}` : 'Not linked';
   // One mutation per toggle, so each shows its own pending value while saving.
   const cycleUpdate = useUpdateProfile();
   const partnerUpdate = useUpdateProfile();
@@ -135,11 +146,18 @@ function CyclePartnerCard() {
           onValueChange={(v) => partnerUpdate.mutate({ show_partner_cycle: v })}
         />
       </SettingRow>
-      <SettingRow title="Partner">
+      <Pressable
+        testID="settings-partner-row"
+        accessibilityRole="link"
+        accessibilityLabel={`Partner, ${partnerLabel}`}
+        onPress={() => router.push('/partner')}
+        className="min-h-[44px] flex-row items-center gap-3 active:opacity-80"
+      >
+        <Text className="flex-1 font-semibold">Partner</Text>
         <Text variant="caption" muted>
-          Coming soon
+          {partnerLabel} ›
         </Text>
-      </SettingRow>
+      </Pressable>
       {error ? (
         <Text variant="caption" colorClassName="text-danger" accessibilityLiveRegion="polite">
           {error}

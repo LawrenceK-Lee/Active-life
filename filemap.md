@@ -63,6 +63,9 @@
 - `src/data/recipes.ts` — recipes/tags/partner hooks, save payload, image upload
 - `src/ui/recipes/` — recipe cards, filters, ingredient row/search, macros panel, recipeForm (zod)
 - `supabase/migrations/…140000_recipe_images.sql` — `recipe-images` bucket (owner-folder writes)
+- `app/partner.tsx` — Partner screen (not linked: invites/codes; linked: share toggles, unlink)
+- `src/data/partner.ts` — invite/accept/decline/unlink hooks, usePartnerCycle, error mapping (usePartner lives in recipes.ts)
+- `src/ui/partner/` — NotLinkedView, LinkedView, PartnerCycleCard, clipboard, format
 - `app/(tabs)/cycle.tsx` — Cycle tab (placeholder)
 - `app/(tabs)/train.tsx` — Train tab (placeholder)
 - `app/(tabs)/eat.tsx` — Eat tab (placeholder)
