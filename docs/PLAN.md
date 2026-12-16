@@ -16,7 +16,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 | 10 | Train UI | careful | 4,9 | [x] |
 | 11 | Nutrition providers | heavy | 3 | [x] (USDA needs a real API key; DEMO_KEY rate-limited) |
 | 12 | Recipes feature | medium | 4,11 | [x] |
-| 13 | Nutrition engine | careful | 5,9,12 | [ ] |
+| 13 | Nutrition engine | careful | 5,9,12 | [x] |
 | 14 | Eat UI | medium | 13 | [ ] |
 | 15 | Partner linking | medium | 6,12 | [ ] |
 | 16 | Today and Calendar | medium | 10,14 | [ ] |

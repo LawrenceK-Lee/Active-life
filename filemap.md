@@ -50,6 +50,14 @@
 - `supabase/migrations/…130000_training_prefs.sql`, `…130100_workout_session_title.sql` — profiles.training_level/equipment; workout_sessions.title
 - `app/(tabs)/eat.tsx` — Eat tab: Plan | Recipes segments (segment table)
 - `app/recipe/[id].tsx`, `app/recipe/edit.tsx` — recipe detail (servings, Show macros) + editor (ingredient lookup, tags, photo, manual macros)
+- `src/domain/nutrition/index.ts` — barrel for the nutrition engine
+- `src/domain/nutrition/targets.ts` — dailyTargets (Mifflin-St Jeor, goal/training/luteal adjustments, iron by cycle)
+- `src/domain/nutrition/hemisphere.ts` — hemisphereFor(country)
+- `src/domain/nutrition/diet.ts` — recipeFitsDiet, dietStyle
+- `src/domain/nutrition/recommend.ts` — recommendDay (scoring, phase/season/training bonuses, variety, hints); tuning constants
+- `src/domain/nutrition/replan.ts` — replanAfterChange, swapOptions
+- `src/domain/nutrition/week.ts` — recommendWeek
+- `supabase/migrations/…150000_diet_tags.sql` — preset diet tags (pescatarian, gluten-free, dairy-free, nut-free, halal)
 - `src/domain/nutrition/units.ts` — toGrams (g/ml/tsp/tbsp/cup/oz/lb/piece via portions), densityFromPortions
 - `src/domain/nutrition/macros.ts` — ingredient/recipe totals, coverage, per serving, attribution, rounding
 - `src/data/recipes.ts` — recipes/tags/partner hooks, save payload, image upload

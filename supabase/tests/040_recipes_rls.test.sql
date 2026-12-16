@@ -67,7 +67,7 @@ set local request.jwt.claims to '{"sub":"bbbbbbbb-0000-0000-0000-000000000002","
 select is((select count(*) from public.recipes), 0::bigint, 'partner sees no recipes while share_recipes is off');
 select is((select count(*) from public.recipe_ingredients), 0::bigint, 'partner sees no ingredients while share_recipes is off');
 select is((select count(*) from public.tags where owner_id is not null), 0::bigint, 'partner sees no owner tags while share_recipes is off');
-select is((select count(*) from public.tags where owner_id is null), 22::bigint, 'preset tags are visible');
+select is((select count(*) from public.tags where owner_id is null), 27::bigint, 'preset tags are visible'); -- 22 seeded + 5 from 20261216150000_diet_tags
 
 -- ---- alice turns sharing on -------------------------------------------------
 set local request.jwt.claims to '{"sub":"aaaaaaaa-0000-0000-0000-000000000001","role":"authenticated"}';
