@@ -43,7 +43,14 @@
 - `app/settings.tsx` — Settings screen (placeholder)
 - `src/domain/season.ts` — `seasonFor(date, hemisphere)` meteorological season
 - `src/domain/season.test.ts` — season tests (both hemispheres, month boundaries)
-- `src/domain/cycle/index.ts` — cycle engine (placeholder)
+- `src/domain/dates.ts` — ISO `YYYY-MM-DD` day-number maths (timezone-safe) + tests
+- `src/domain/cycle/index.ts` — cycle engine public API (derivePeriods, cycleStats, predict, phaseOn, calendarMarks, PHASE_INFO)
+- `src/domain/cycle/types.ts` — Flow, Phase, Period, CycleStats, CycleSnapshot, CalendarMark
+- `src/domain/cycle/periods.ts` — flow days → periods (gap merge, spotting, ongoing)
+- `src/domain/cycle/stats.ts` — weighted cycle length, period length, sd, confidence, missed-log filter
+- `src/domain/cycle/predict.ts` — snapshot, phase for any date, calendar marks
+- `src/domain/cycle/phase-info.ts` — phase labels + short advice copy
+- `src/domain/cycle/*.test.ts`, `test-helpers.ts` — engine tests
 - `src/domain/training/index.ts` — training engine (placeholder)
 - `src/domain/nutrition/index.ts` — nutrition engine (placeholder)
 - `src/data/supabase.ts` — lazy `getSupabase()` client (AsyncStorage session; throws only when env missing)
