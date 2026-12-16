@@ -22,6 +22,9 @@ jest.mock('expo-router/js-tabs', () => {
   return { Tabs };
 });
 jest.mock('@/data', () => ({ useCycleEnabled: () => mockCycleEnabled }));
+jest.mock('react-native-safe-area-context', () => ({
+  useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }),
+}));
 
 async function renderTabs(enabled: boolean) {
   mockScreens.length = 0;

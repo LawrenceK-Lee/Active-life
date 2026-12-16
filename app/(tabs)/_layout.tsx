@@ -1,10 +1,28 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
-import { Pressable, Text } from 'react-native';
+import type { ComponentProps } from 'react';
+import { type ColorValue, Pressable, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useCycleEnabled } from '@/data';
 import { visibleTabs } from '@/domain/tabs';
 import { useTheme } from '@/theme';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+function tabIcon(inactive: IconName, focusedName: IconName) {
+  function TabIcon({ color, focused }: { color: ColorValue; focused: boolean }) {
+    return (
+      <Ionicons
+        name={focused ? focusedName : inactive}
+        size={22}
+        color={typeof color === 'string' ? color : undefined}
+      />
+    );
+  }
+  return TabIcon;
+}
 
 function SettingsHeaderButton() {
   const { colors } = useTheme();
@@ -25,6 +43,8 @@ function SettingsHeaderButton() {
 export default function TabsLayout() {
   // The tab bar and headers can't take className, so they read raw theme colours.
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const bottomPad = insets.bottom + 8;
   // SPEC §9a: with cycle tracking off the Cycle tab is hidden (the route still explains itself).
   const showCycle = visibleTabs(useCycleEnabled()).includes('cycle');
   return (
@@ -35,19 +55,46 @@ export default function TabsLayout() {
         headerTitleStyle: { color: colors.text },
         headerShadowVisible: false,
         sceneStyle: { backgroundColor: colors.bg },
-        tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          height: 60 + bottomPad,
+          paddingTop: 6,
+          paddingBottom: bottomPad,
+        },
+        tabBarLabelStyle: { fontSize: 11, lineHeight: 14, fontWeight: '600' },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
       }}
     >
       <Tabs.Screen
         name="index"
-        options={{ title: 'Today', headerRight: () => <SettingsHeaderButton /> }}
+        options={{
+          title: 'Today',
+          tabBarIcon: tabIcon('today-outline', 'today'),
+          headerRight: () => <SettingsHeaderButton />,
+        }}
       />
-      <Tabs.Screen name="cycle" options={{ title: 'Cycle', href: showCycle ? undefined : null }} />
-      <Tabs.Screen name="train" options={{ title: 'Train' }} />
-      <Tabs.Screen name="eat" options={{ title: 'Eat' }} />
-      <Tabs.Screen name="calendar" options={{ title: 'Calendar' }} />
+      <Tabs.Screen
+        name="cycle"
+        options={{
+          title: 'Cycle',
+          href: showCycle ? undefined : null,
+          tabBarIcon: tabIcon('water-outline', 'water'),
+        }}
+      />
+      <Tabs.Screen
+        name="train"
+        options={{ title: 'Train', tabBarIcon: tabIcon('barbell-outline', 'barbell') }}
+      />
+      <Tabs.Screen
+        name="eat"
+        options={{ title: 'Eat', tabBarIcon: tabIcon('restaurant-outline', 'restaurant') }}
+      />
+      <Tabs.Screen
+        name="calendar"
+        options={{ title: 'Calendar', tabBarIcon: tabIcon('calendar-outline', 'calendar') }}
+      />
     </Tabs>
   );
 }

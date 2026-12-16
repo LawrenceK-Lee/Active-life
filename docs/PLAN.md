@@ -20,6 +20,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 | 14 | Eat UI | medium | 13 | [ ] |
 | 15 | Partner linking | medium | 6,12 | [x] |
 | 16 | Today and Calendar | medium | 10,14 | [ ] |
+| 18 | Tab bar icons fix | light | 6 | [x] |
 | 17 | GitHub remote push | light | 1 | [x] CI green (manual sha256 checkout) |
 
 ## Briefs
