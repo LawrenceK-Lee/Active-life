@@ -43,10 +43,9 @@ Rule: screens call hooks from `src/data`, and hooks call engines from `src/domai
 ## 5. Data model (Postgres, all user tables have `user_id uuid references auth.users`)
 | Table | Key columns |
 |---|---|
-| profiles | id (=auth uid), **username citext unique** (3–20, `^[a-z0-9_.]+$`), display_name, country (ISO-2), cycle_tracking bool (default from onboarding), show_partner_cycle bool (default true), diet_flags text[] (vegetarian, vegan, pescatarian, gluten_free, dairy_free, nut_free, halal…), goal (lose/maintain/gain), activity_level, height_cm, weight_kg, birth_year, training_days_per_week, theme_id, theme_mode (light/dark/system), show_macros bool |
-| partner_links | id, inviter_id, invitee_id, invite_code, status (pending/active/revoked), share_cycle bool, share_recipes bool, created_at. Max one active link per user. |
+| profiles | id (=auth uid), **username citext unique** (3–20, `^[a-z0-9_.]+$`), display_name, country (ISO-2), cycle_tracking bool (default from onboarding), show_partner_cycle bool (default true), share_cycle bool (default false), share_recipes bool (default false), diet_flags text[] (vegetarian, vegan, pescatarian, gluten_free, dairy_free, nut_free, halal…), goal (lose/maintain/gain), activity_level, height_cm, weight_kg, birth_year, training_days_per_week, theme_id, theme_mode (light/dark/system), show_macros bool |
+| partner_links | id, inviter_id, invitee_id (null until accepted / set when invited by username), invite_code, status (pending/active/declined/revoked), created_at, accepted_at. Max one pending-or-active link per user. Sharing is one-directional per user: each user's own `share_cycle` / `share_recipes` flags on profiles decide what *their* partner may read. |
 | cycle_days | user_id, date (unique per user), flow (none/spotting/light/medium/heavy), symptoms text[], moods text[], notes |
-| cycles | user_id, start_date, end_date nullable (derived from flow days, maintained by trigger or app) |
 | exercises | id, slug, name, primary_muscles text[], secondary_muscles text[], equipment, level, category, mechanic, force, instructions text[], image_start, image_end, form_cues text[], common_mistakes text[] — seeded, readable by all authed users |
 | routines / routine_exercises | user_id, name, source (custom/suggested), day_label; exercise_id, order, target_sets, target_reps, rest_seconds |
 | workout_sessions / workout_sets | user_id, routine_id?, started_at, finished_at, notes; session_id, exercise_id, set_index, weight_kg, reps, completed |
@@ -55,13 +54,14 @@ Rule: screens call hooks from `src/data`, and hooks call engines from `src/domai
 | recipe_ingredients | recipe_id, food_ref (provider:id) nullable, name, qty, unit, grams, nutrients jsonb |
 | tags | id, owner_id nullable (null = preset), name, kind (meal/cuisine/diet/other) |
 | meal_plans / meal_plan_items | user_id, date, finalised_at; plan_id, slot (breakfast/lunch/dinner/snack), recipe_id nullable, custom_text, servings, status (planned/eaten/skipped/custom) |
+| (no cycles table) | cycles are derived from cycle_days by `src/domain/cycle` |
 | day_log (view) | per user per date: finished sessions, finalised plan, cycle flow — feeds Calendar |
 
 **Preset tags**: breakfast, lunch, dinner, snack, main, side, dessert, asian, italian, mexican, mediterranean, indian, middle-eastern, high-protein, high-iron, low-carb, vegetarian, vegan, quick (<20 min), meal-prep, warming (winter), fresh (summer).
 
 **RLS**
 - The owner has full CRUD on their own rows.
-- A partner with an `active` link gets **SELECT only**: on cycle_days/cycles when the owner's `share_cycle` is true, and on recipes/recipe_ingredients when the owner's `share_recipes` is true. A partner can never write.
+- A partner with an `active` link gets **SELECT only**: on cycle_days when the owner's `share_cycle` is true **and** the owner's `cycle_tracking` is true, and on recipes/recipe_ingredients when the owner's `share_recipes` is true. A partner can never write.
 - Profiles: anyone authed may check username availability via RPC `username_available(text)`. A partner may read the other's username/display_name only.
 - Exercises and preset tags are readable by all authed users.
 
