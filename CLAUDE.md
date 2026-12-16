@@ -5,8 +5,8 @@ Expo (React Native, TS strict, expo-router) + NativeWind v4 + TanStack Query + Z
 ## Commands
 - `npm start` — Expo dev server (`npx expo start --web` for a quick browser check)
 - `npm run typecheck` · `npm run lint` · `npm test`
-- `supabase start` · `supabase db reset` (applies migrations + seed) · `supabase test db`
-- `supabase gen types typescript --local > src/data/database.types.ts` after any migration
+- `npx supabase start` · `npx supabase db reset` (applies migrations + seed) · `npx supabase test db` (needs Docker)
+- `npx supabase gen types typescript --local > src/data/database.types.ts` after any migration
 
 ## Conventions
 - `src/domain/**` is pure TS: no React, no Supabase, no Date.now() (pass `today` in). Every engine change needs unit tests.

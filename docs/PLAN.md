@@ -4,7 +4,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 
 | # | Task | Tier | After | Status |
 |---|------|------|-------|--------|
-| 1 | Scaffold Expo project | medium | – | [ ] |
+| 1 | Scaffold Expo project | medium | – | [x] |
 | 2 | Theme system | medium | 1 | [ ] |
 | 3 | Supabase schema and RLS | careful | 1 | [ ] |
 | 4 | Auth username onboarding | medium | 2,3 | [ ] |

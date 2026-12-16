@@ -35,3 +35,9 @@ Thumbs.db
 
 # raw dataset downloads (imported via scripts)
 data/raw/
+
+# Expo template extras
+.metro-health-check*
+.kotlin/
+*.pem
+*.tsbuildinfo
