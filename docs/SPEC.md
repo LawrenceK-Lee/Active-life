@@ -43,7 +43,7 @@ Rule: screens call hooks from `src/data`, and hooks call engines from `src/domai
 ## 5. Data model (Postgres, all user tables have `user_id uuid references auth.users`)
 | Table | Key columns |
 |---|---|
-| profiles | id (=auth uid), **username citext unique** (3–20, `^[a-z0-9_.]+$`), display_name, country (ISO-2), has_cycle bool, diet_flags text[] (vegetarian, vegan, pescatarian, gluten_free, dairy_free, nut_free, halal…), goal (lose/maintain/gain), activity_level, height_cm, weight_kg, birth_year, training_days_per_week, theme_id, theme_mode (light/dark/system), show_macros bool |
+| profiles | id (=auth uid), **username citext unique** (3–20, `^[a-z0-9_.]+$`), display_name, country (ISO-2), cycle_tracking bool (default from onboarding), show_partner_cycle bool (default true), diet_flags text[] (vegetarian, vegan, pescatarian, gluten_free, dairy_free, nut_free, halal…), goal (lose/maintain/gain), activity_level, height_cm, weight_kg, birth_year, training_days_per_week, theme_id, theme_mode (light/dark/system), show_macros bool |
 | partner_links | id, inviter_id, invitee_id, invite_code, status (pending/active/revoked), share_cycle bool, share_recipes bool, created_at. Max one active link per user. |
 | cycle_days | user_id, date (unique per user), flow (none/spotting/light/medium/heavy), symptoms text[], moods text[], notes |
 | cycles | user_id, start_date, end_date nullable (derived from flow days, maintained by trigger or app) |
@@ -124,9 +124,15 @@ Typography: system font. Sizes 28/22/17/15/13, radius 16 for cards and 12 for in
 4. Eat: add a recipe (ingredients looked up against the country DB) → week planner → "Suggest my day" → mark eaten/skipped/custom → finalise the day → it appears on the Calendar.
 5. Partner: Settings → Partner → invite by username or share a code → the other user accepts → each toggles share_cycle / share_recipes → the Eat recipe filter shows Mine / Partner / Both.
 
+## 9a. Cycle features toggle
+Settings → **Cycle tracking** (on/off), also asked in onboarding; it can be changed at any time.
+- **Off:** the Cycle tab is hidden; Today's phase card, the Calendar's period/fertile shading and the period legend are hidden; training and nutrition engines run in no-cycle mode (no phase adjustments, iron target 8 mg); no period notifications. **Logged data is kept, not deleted.** Turning it back on restores everything. If share_cycle was on, it is paused while tracking is off (the partner sees nothing new).
+- Separately, Settings → Partner → **Show partner's cycle** (on/off) hides the partner's cycle card on Today, for users who don't want to see period info at all.
+- Implementation: one `useCycleEnabled()` selector from the profile. Every cycle UI element and engine call is gated on it; nothing checks the raw column directly.
+
 ## 10. Design decisions
 Mockups: `docs/design/mockups.html`. The approved look is recorded here after review.
-- Bottom tabs: Today · Cycle · Train · Eat · Calendar. Settings is reached from the avatar on Today.
+- Bottom tabs: Today · Cycle · Train · Eat · Calendar. Settings is reached from the avatar on Today. With cycle tracking off, the tabs are Today · Train · Eat · Calendar.
 - Cards on `surface` over `bg`, one primary action per screen, a pill-shaped primary button.
 - Exercise detail order: Start/End images (side by side, tap to enlarge) → description chips (muscles, equipment, level) → numbered steps → Form cues → Common mistakes → safety note → mini heat map.
 - Recipe detail: hero image, tags, servings stepper, "Show macros" toggle (default from profile.show_macros) revealing kcal/P/C/F/iron per serving.

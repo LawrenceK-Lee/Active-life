@@ -34,7 +34,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 
 **5. Cycle engine.** `src/domain/cycle` per SPEC §6. *Verify:* tests for defaults/learning, regular, irregular (SD > 7), single cycle, an ongoing period, and the phase at boundaries.
 
-**6. Cycle UI.** Cycle tab: phase ring (day X of ~Y, phase name, next-period countdown), a month strip of logged days and predictions, and a log sheet (flow, symptom chips, mood chips, notes) for any date. Disclaimer line. Users with no cycle see an explanation and a toggle to enable it. *Verify:* the orchestrator reviews the visuals against the mockups.
+**6. Cycle UI.** Cycle tab: phase ring (day X of ~Y, phase name, next-period countdown), a month strip of logged days and predictions, and a log sheet (flow, symptom chips, mood chips, notes) for any date. Disclaimer line. Implement the cycle toggle per SPEC §9a: `useCycleEnabled()`, a Settings switch, the Cycle tab hidden when off, and data kept. *Verify:* a test that the tab list and Today card respond to the toggle. *Verify:* the orchestrator reviews the visuals against the mockups.
 
 **7. Exercise seed import.** `scripts/import-exercises.ts` downloads free-exercise-db (public domain) to `data/raw/`, maps fields to the `exercises` table, uploads start/end images to the Storage bucket `exercise-images`, and maps the dataset's muscle names to `react-native-body-highlighter` slugs (mapping table + test). *Verify:* the count of imported rows matches the dataset, and no muscle is left unmapped.
 
@@ -52,8 +52,8 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 
 **14. Eat UI.** Week planner (7 days × slots), "Suggest my day" / "Suggest my week", per-slot actions (swap, mark eaten, skip, custom entry with optional macros), daily macro progress bar, finalise day. *Verify:* the orchestrator reviews the visuals.
 
-**15. Partner linking.** Partner screen: invite by username or a generated code, accept/decline, the share_cycle/share_recipes toggles, unlink. A partner cycle card (read-only phase + next period) on Today/Cycle. *Verify:* RLS tests already cover access, so manually test two accounts.
+**15. Partner linking.** Partner screen: invite by username or a generated code, accept/decline, the share_cycle/share_recipes toggles, unlink. A partner cycle card (read-only phase + next period) on Today, hidden when `show_partner_cycle` is off; share_cycle is paused while the owner's tracking is off (SPEC §9a). *Verify:* RLS tests already cover access, so manually test two accounts.
 
-**16. Today and Calendar.** Today: greeting, phase card, today's suggested workout, today's meal plan with progress, quick log. Calendar: month view with dots (workout, meals finalised, period) and day detail from `day_log`. *Verify:* the orchestrator reviews the visuals, then runs the end-to-end flow from SPEC §11.
+**16. Today and Calendar.** All cycle elements are gated on `useCycleEnabled()`. Today: greeting, phase card, today's suggested workout, today's meal plan with progress, quick log. Calendar: month view with dots (workout, meals finalised, period) and day detail from `day_log`. *Verify:* the orchestrator reviews the visuals, then runs the end-to-end flow from SPEC §11.
 
 **17. GitHub remote push.** Run `git remote add origin <url>` and `git push -u origin main`. Confirm CI is green.
