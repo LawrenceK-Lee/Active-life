@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import Svg, { Polygon } from 'react-native-svg';
 
+import { signOut, useProfile, useSession } from '@/data';
 import { THEME_MODES, THEMES, useThemeStore, type ThemeMeta } from '@/theme';
-import { Card, Chip, Screen, Text } from '@/ui';
+import { Button, Card, Chip, Screen, Text } from '@/ui';
 
 const TILE = 52;
 
@@ -40,6 +42,37 @@ function ThemeTile({
   );
 }
 
+function AccountCard() {
+  const { session } = useSession();
+  const { data: profile } = useProfile();
+  const [error, setError] = useState<string | undefined>();
+  return (
+    <Card className="gap-2">
+      <Text variant="heading">Account</Text>
+      {profile?.username ? <Text>@{profile.username}</Text> : null}
+      {session?.user.email ? (
+        <Text variant="caption" muted>
+          {session.user.email}
+        </Text>
+      ) : null}
+      <Button
+        label="Sign out"
+        variant="ghost"
+        onPress={() =>
+          signOut().catch((e: unknown) =>
+            setError(e instanceof Error ? e.message : "Couldn't sign out."),
+          )
+        }
+      />
+      {error ? (
+        <Text variant="caption" colorClassName="text-danger" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
+    </Card>
+  );
+}
+
 export default function SettingsScreen() {
   const themeId = useThemeStore((s) => s.themeId);
   const mode = useThemeStore((s) => s.mode);
@@ -72,7 +105,9 @@ export default function SettingsScreen() {
         </View>
       </Card>
 
-      {/* Placeholder: cycle tracking, partner's cycle and partner settings arrive in task 4+. */}
+      <AccountCard />
+
+      {/* Placeholder: cycle tracking, partner's cycle and partner settings arrive in tasks 6/15. */}
       <Card className="gap-1">
         <Text variant="heading">Cycle & partner</Text>
         <Text variant="caption" muted>

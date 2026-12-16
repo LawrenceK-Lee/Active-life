@@ -3,14 +3,18 @@ import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-let client: SupabaseClient | undefined;
+import type { Database } from './database.types';
+
+export type TypedSupabaseClient = SupabaseClient<Database>;
+
+let client: TypedSupabaseClient | undefined;
 
 /**
  * Returns the shared Supabase client, created on first use.
  * Throws only when called without EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_ANON_KEY,
  * so importing this module never crashes.
  */
-export function getSupabase(): SupabaseClient {
+export function getSupabase(): TypedSupabaseClient {
   if (client) return client;
 
   const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
@@ -21,7 +25,7 @@ export function getSupabase(): SupabaseClient {
     );
   }
 
-  client = createClient(url, anonKey, {
+  client = createClient<Database>(url, anonKey, {
     auth: {
       storage: AsyncStorage,
       autoRefreshToken: true,

@@ -7,7 +7,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 | 1 | Scaffold Expo project | medium | – | [x] |
 | 2 | Theme system | medium | 1 | [x] |
 | 3 | Supabase schema and RLS | careful | 1 | [x] |
-| 4 | Auth username onboarding | medium | 2,3 | [ ] |
+| 4 | Auth username onboarding | medium | 2,3 | [x] (OTP email template pending) |
 | 5 | Cycle engine | careful | 1 | [x] |
 | 6 | Cycle UI | medium | 4,5 | [ ] |
 | 7 | Exercise seed import | medium | 3 | [x] |

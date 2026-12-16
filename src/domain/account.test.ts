@@ -1,0 +1,172 @@
+import {
+  checkBirthYear,
+  checkHeightCm,
+  checkUsername,
+  checkWeightKg,
+  onboardingToProfileUpdate,
+  resolveGate,
+  usernameSchema,
+  type OnboardingAnswers,
+} from './account';
+import { COUNTRIES, PINNED_COUNTRIES, countryName, searchCountries } from './countries';
+
+describe('usernameSchema', () => {
+  it('trims and lowercases', () => {
+    expect(usernameSchema.parse('  Sage.Lifter ')).toBe('sage.lifter');
+  });
+
+  it.each(['abc', 'a_b.c', 'user_123', 'x'.repeat(20)])('accepts %s', (name) => {
+    expect(usernameSchema.safeParse(name).success).toBe(true);
+  });
+
+  it.each([
+    ['ab', 'At least 3 characters'],
+    ['x'.repeat(21), 'At most 20 characters'],
+    ['has space', 'Only letters, numbers, _ and .'],
+    ['dash-name', 'Only letters, numbers, _ and .'],
+    ['émile', 'Only letters, numbers, _ and .'],
+  ])('rejects %s with a friendly message', (name, message) => {
+    expect(checkUsername(name)).toEqual({ ok: false, message });
+  });
+
+  it('checkUsername returns the normalised value', () => {
+    expect(checkUsername(' ABC ')).toEqual({ ok: true, value: 'abc' });
+  });
+});
+
+describe('resolveGate', () => {
+  const session = { user: { id: 'u1' } };
+  const done = { username: 'sage', onboarded_at: '2026-12-16T00:00:00Z' };
+
+  it('is loading while the session loads', () => {
+    expect(
+      resolveGate({ sessionLoading: true, session: null, profileLoading: false, profile: null }),
+    ).toBe('loading');
+  });
+
+  it('is auth without a session', () => {
+    expect(
+      resolveGate({ sessionLoading: false, session: null, profileLoading: false, profile: done }),
+    ).toBe('auth');
+  });
+
+  it('is loading while the profile loads', () => {
+    expect(
+      resolveGate({ sessionLoading: false, session, profileLoading: true, profile: undefined }),
+    ).toBe('loading');
+  });
+
+  it('is username when the username is null', () => {
+    expect(
+      resolveGate({
+        sessionLoading: false,
+        session,
+        profileLoading: false,
+        profile: { username: null, onboarded_at: null },
+      }),
+    ).toBe('username');
+  });
+
+  it('is username when the profile row is missing', () => {
+    expect(
+      resolveGate({ sessionLoading: false, session, profileLoading: false, profile: null }),
+    ).toBe('username');
+  });
+
+  it('is onboarding when onboarded_at is null', () => {
+    expect(
+      resolveGate({
+        sessionLoading: false,
+        session,
+        profileLoading: false,
+        profile: { username: 'sage', onboarded_at: null },
+      }),
+    ).toBe('onboarding');
+  });
+
+  it('is app when username and onboarded_at are set', () => {
+    expect(
+      resolveGate({ sessionLoading: false, session, profileLoading: false, profile: done }),
+    ).toBe('app');
+  });
+});
+
+describe('body metric checks', () => {
+  it('treats blank as null', () => {
+    expect(checkHeightCm('  ')).toEqual({ ok: true, value: null });
+  });
+
+  it('accepts values in range, with a decimal comma', () => {
+    expect(checkHeightCm('172.5')).toEqual({ ok: true, value: 172.5 });
+    expect(checkWeightKg('64,2')).toEqual({ ok: true, value: 64.2 });
+    expect(checkBirthYear('1990', 2026)).toEqual({ ok: true, value: 1990 });
+  });
+
+  it('rejects out-of-range and non-numeric values', () => {
+    expect(checkHeightCm('20')).toEqual({ ok: false, message: 'Enter 100–250 cm' });
+    expect(checkWeightKg('abc')).toEqual({ ok: false, message: 'Enter a number' });
+    expect(checkBirthYear('2020', 2026)).toEqual({ ok: false, message: 'Enter 1900–2013' });
+    expect(checkBirthYear('1990.5', 2026)).toEqual({ ok: false, message: 'Enter a whole number' });
+  });
+});
+
+describe('onboardingToProfileUpdate', () => {
+  const answers: OnboardingAnswers = {
+    cycleTracking: true,
+    country: 'AU',
+    dietFlags: ['vegan'],
+    goal: 'maintain',
+    activityLevel: 'moderate',
+    heightCm: '170',
+    weightKg: '',
+    birthYear: '1995',
+    trainingDays: 4,
+  };
+  const ctx = { nowIso: '2026-12-16T10:00:00.000Z', currentYear: 2026 };
+
+  it('maps every field and stamps onboarded_at', () => {
+    expect(onboardingToProfileUpdate(answers, ctx)).toEqual({
+      cycle_tracking: true,
+      country: 'AU',
+      diet_flags: ['vegan'],
+      goal: 'maintain',
+      activity_level: 'moderate',
+      height_cm: 170,
+      weight_kg: null,
+      birth_year: 1995,
+      training_days_per_week: 4,
+      onboarded_at: '2026-12-16T10:00:00.000Z',
+    });
+  });
+
+  it('defaults an unanswered cycle question to off', () => {
+    expect(onboardingToProfileUpdate({ ...answers, cycleTracking: null }, ctx).cycle_tracking).toBe(
+      false,
+    );
+  });
+
+  it('throws on an invalid number', () => {
+    expect(() => onboardingToProfileUpdate({ ...answers, heightCm: '999' }, ctx)).toThrow(
+      'Enter 100–250 cm',
+    );
+  });
+});
+
+describe('countries', () => {
+  it('has unique ISO-2 codes', () => {
+    const codes = COUNTRIES.map((c) => c.code);
+    expect(new Set(codes).size).toBe(codes.length);
+    for (const code of codes) expect(code).toMatch(/^[A-Z]{2}$/);
+  });
+
+  it('pins AU, NZ, GB, US, CA in order', () => {
+    expect(PINNED_COUNTRIES.map((c) => c.code)).toEqual(['AU', 'NZ', 'GB', 'US', 'CA']);
+  });
+
+  it('searches by name (accent-insensitive) and by code', () => {
+    expect(searchCountries('zeal').map((c) => c.code)).toEqual(['NZ']);
+    expect(searchCountries('cote').map((c) => c.code)).toContain('CI');
+    expect(searchCountries('gb').map((c) => c.code)).toEqual(['GB']);
+    expect(countryName('au')).toBe('Australia');
+  });
+});

@@ -16,7 +16,7 @@ export const DEFAULT_THEME: Pick<ThemeState, 'themeId' | 'mode'> = {
   mode: 'system',
 };
 
-// TODO(task 4): sync with profile.theme_id/theme_mode
+// Synced with profile.theme_id/theme_mode by useThemeProfileSync in src/data.
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set) => ({

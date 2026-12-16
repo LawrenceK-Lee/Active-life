@@ -35,7 +35,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const themeId = useThemeStore((s) => s.themeId);
   const mode = useThemeStore((s) => s.mode);
   const system = useColorScheme();
-  // TODO(task 4): sync with profile.theme_id/theme_mode
+  // The signed-in profile's theme_id/theme_mode is synced into the store by useThemeProfileSync (src/data).
 
   const scheme: ColorScheme = mode === 'system' ? (system === 'dark' ? 'dark' : 'light') : mode;
   const colors = PALETTES[themeId][scheme];

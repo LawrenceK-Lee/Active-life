@@ -6,14 +6,53 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AuthProvider, signOut, useGate, useThemeProfileSync } from '@/data';
 import { ThemeProvider, useTheme } from '@/theme';
+import { Button, Card, LoadingScreen, Screen, Text } from '@/ui';
+
+function ProfileError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <Screen edges={['top', 'bottom', 'left', 'right']} className="justify-center">
+      <Card className="gap-3">
+        <Text variant="heading">Couldn&apos;t load your profile</Text>
+        <Text variant="caption" muted>
+          {message}
+        </Text>
+        <Button label="Try again" onPress={onRetry} />
+        <Button label="Sign out" variant="ghost" onPress={() => void signOut().catch(() => {})} />
+      </Card>
+    </Screen>
+  );
+}
 
 function ThemedStack() {
   // Native headers and the StatusBar can't take className, so they read raw theme colours.
   const { colors, scheme } = useTheme();
+  const { gate, error, retry } = useGate();
+  useThemeProfileSync();
+
+  const statusBar = <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />;
+  if (error) {
+    return (
+      <>
+        {statusBar}
+        <ProfileError message={error.message} onRetry={retry} />
+      </>
+    );
+  }
+  if (gate === 'loading') {
+    return (
+      <>
+        {statusBar}
+        <LoadingScreen />
+      </>
+    );
+  }
+
+  // Exactly one group is reachable for each gate; expo-router redirects away from the rest.
   return (
     <>
-      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      {statusBar}
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colors.surface },
@@ -23,8 +62,26 @@ function ThemedStack() {
           contentStyle: { backgroundColor: colors.bg },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Protected guard={gate === 'app'}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        </Stack.Protected>
+        <Stack.Protected guard={gate === 'auth'}>
+          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={gate === 'username'}>
+          {/* Can't be skipped or backed out of: no header, no swipe-back. Sign out is the exit. */}
+          <Stack.Screen
+            name="create-username"
+            options={{ headerShown: false, gestureEnabled: false }}
+          />
+        </Stack.Protected>
+        <Stack.Protected guard={gate === 'onboarding'}>
+          <Stack.Screen
+            name="(onboarding)"
+            options={{ headerShown: false, gestureEnabled: false }}
+          />
+        </Stack.Protected>
       </Stack>
     </>
   );
@@ -36,10 +93,12 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
-        {/* TODO(task 4): sync with profile.theme_id/theme_mode */}
-        <ThemeProvider>
-          <ThemedStack />
-        </ThemeProvider>
+        <AuthProvider>
+          {/* Profile ↔ theme sync lives in src/data (useThemeProfileSync), not in src/theme. */}
+          <ThemeProvider>
+            <ThemedStack />
+          </ThemeProvider>
+        </AuthProvider>
       </SafeAreaProvider>
     </QueryClientProvider>
   );

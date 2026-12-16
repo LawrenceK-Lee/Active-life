@@ -3,6 +3,12 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import SettingsScreen from '../../app/settings';
 import { DEFAULT_THEME, ThemeProvider, useThemeStore } from '@/theme';
 
+jest.mock('@/data', () => ({
+  useSession: () => ({ session: { user: { id: 'u1', email: 'lia@example.com' } }, loading: false }),
+  useProfile: () => ({ data: { username: 'sage.lifter' } }),
+  signOut: jest.fn(() => Promise.resolve()),
+}));
+
 describe('SettingsScreen', () => {
   beforeEach(() => {
     useThemeStore.setState(DEFAULT_THEME);
@@ -20,6 +26,19 @@ describe('SettingsScreen', () => {
     expect(screen.getByText('Light')).toBeTruthy();
     expect(screen.getByText('Dark')).toBeTruthy();
     expect(screen.getByText('System')).toBeTruthy();
+  });
+
+  it('shows the account card with username, email and Sign out', async () => {
+    await render(
+      <ThemeProvider>
+        <SettingsScreen />
+      </ThemeProvider>,
+    );
+    expect(screen.getByText('Account')).toBeTruthy();
+    expect(screen.getByText('@sage.lifter')).toBeTruthy();
+    expect(screen.getByText('lia@example.com')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeTruthy();
+    expect(screen.getByText('Cycle & partner')).toBeTruthy();
   });
 
   it('selects Clay in the store when its tile is pressed', async () => {

@@ -6,3 +6,5 @@ export { Input, type InputProps } from './Input';
 export { Screen, type ScreenProps } from './Screen';
 export { Text, type TextProps, type TextVariant } from './Text';
 export { Toggle, type ToggleProps } from './Toggle';
+export { LoadingScreen } from './LoadingScreen';
+export { OnboardingStep, type OnboardingStepProps } from './OnboardingStep';
