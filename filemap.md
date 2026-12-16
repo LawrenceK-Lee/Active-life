@@ -48,6 +48,13 @@
 - `src/data/exercisePick.ts` — library pick-mode handoff
 - `src/ui/train/` — BodyHeatMap, ExerciseImage, ExerciseDetailView, SessionExerciseCard, RestTimerBar, TrainingSettingsSheet, Sheet, ListRow, confirm
 - `supabase/migrations/…130000_training_prefs.sql`, `…130100_workout_session_title.sql` — profiles.training_level/equipment; workout_sessions.title
+- `app/(tabs)/eat.tsx` — Eat tab: Plan | Recipes segments (segment table)
+- `app/recipe/[id].tsx`, `app/recipe/edit.tsx` — recipe detail (servings, Show macros) + editor (ingredient lookup, tags, photo, manual macros)
+- `src/domain/nutrition/units.ts` — toGrams (g/ml/tsp/tbsp/cup/oz/lb/piece via portions), densityFromPortions
+- `src/domain/nutrition/macros.ts` — ingredient/recipe totals, coverage, per serving, attribution, rounding
+- `src/data/recipes.ts` — recipes/tags/partner hooks, save payload, image upload
+- `src/ui/recipes/` — recipe cards, filters, ingredient row/search, macros panel, recipeForm (zod)
+- `supabase/migrations/…140000_recipe_images.sql` — `recipe-images` bucket (owner-folder writes)
 - `app/(tabs)/cycle.tsx` — Cycle tab (placeholder)
 - `app/(tabs)/train.tsx` — Train tab (placeholder)
 - `app/(tabs)/eat.tsx` — Eat tab (placeholder)
