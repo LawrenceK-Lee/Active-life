@@ -23,6 +23,64 @@ export type Database = {
   };
   public: {
     Tables: {
+      access_code_redemptions: {
+        Row: {
+          code: string;
+          redeemed_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          redeemed_at?: string;
+          user_id: string;
+        };
+        Update: {
+          code?: string;
+          redeemed_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'access_code_redemptions_code_fkey';
+            columns: ['code'];
+            isOneToOne: false;
+            referencedRelation: 'access_codes';
+            referencedColumns: ['code'];
+          },
+        ];
+      };
+      access_codes: {
+        Row: {
+          code: string;
+          created_at: string;
+          expires_at: string | null;
+          grant_days: number | null;
+          max_uses: number | null;
+          note: string | null;
+          uses: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          created_at?: string;
+          expires_at?: string | null;
+          grant_days?: number | null;
+          max_uses?: number | null;
+          note?: string | null;
+          uses?: number;
+        };
+        Update: {
+          code?: string;
+          created_at?: string;
+          expires_at?: string | null;
+          grant_days?: number | null;
+          max_uses?: number | null;
+          note?: string | null;
+          uses?: number;
+        };
+        Relationships: [];
+      };
       cycle_days: {
         Row: {
           created_at: string;
@@ -60,6 +118,40 @@ export type Database = {
         };
         Relationships: [];
       };
+      entitlements: {
+        Row: {
+          created_at: string;
+          expires_at: string | null;
+          id: string;
+          note: string | null;
+          revoked_at: string | null;
+          source: string;
+          starts_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          note?: string | null;
+          revoked_at?: string | null;
+          source: string;
+          starts_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string | null;
+          id?: string;
+          note?: string | null;
+          revoked_at?: string | null;
+          source?: string;
+          starts_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       exercises: {
         Row: {
           category: string | null;
@@ -69,6 +161,9 @@ export type Database = {
           force: string | null;
           form_cues: string[];
           id: string;
+          illustration_credit: string | null;
+          illustration_end: string | null;
+          illustration_start: string | null;
           image_end: string | null;
           image_start: string | null;
           instructions: string[];
@@ -89,6 +184,9 @@ export type Database = {
           force?: string | null;
           form_cues?: string[];
           id?: string;
+          illustration_credit?: string | null;
+          illustration_end?: string | null;
+          illustration_start?: string | null;
           image_end?: string | null;
           image_start?: string | null;
           instructions?: string[];
@@ -108,6 +206,9 @@ export type Database = {
           force?: string | null;
           form_cues?: string[];
           id?: string;
+          illustration_credit?: string | null;
+          illustration_end?: string | null;
+          illustration_start?: string | null;
           image_end?: string | null;
           image_start?: string | null;
           instructions?: string[];
@@ -713,6 +814,11 @@ export type Database = {
           username: string;
         }[];
       };
+      grant_comp_access: {
+        Args: { p_days?: number; p_note?: string; p_username: string };
+        Returns: string;
+      };
+      has_pro: { Args: Record<PropertyKey, never>; Returns: boolean };
       invite_by_username: { Args: { name: string }; Returns: string };
       pending_invites: {
         Args: Record<PropertyKey, never>;
@@ -725,6 +831,8 @@ export type Database = {
           other_username: string;
         }[];
       };
+      redeem_access_code: { Args: { p_code: string }; Returns: string };
+      revoke_comp_access: { Args: { p_username: string }; Returns: number };
       search_foods: {
         Args: { lim?: number; providers: string[]; q: string };
         Returns: {

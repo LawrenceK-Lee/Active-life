@@ -11,6 +11,7 @@ import {
   type TrainingLevel,
   type WeekPlan,
 } from '@/domain/training';
+import { exerciseMedia, thumbnailPath, type ExerciseMedia } from '@/domain/training/media';
 import type { FinishPayload } from '@/domain/training/session';
 
 import { useSession } from './auth';
@@ -43,11 +44,14 @@ export function mondayOf(iso: string): string {
 
 export type ExerciseListItem = ExerciseLite & {
   id: string;
+  /** List thumbnail: the 3D illustration's first frame when there is one, else the photo. */
   imageStart: string | null;
 };
 
 export type ExerciseDetail = ExerciseListItem & {
   imageEnd: string | null;
+  /** Pictures to show: 3D illustrations when present, else the dataset photos. */
+  media: ExerciseMedia;
   mechanic: string | null;
   force: string | null;
   instructions: string[];
@@ -56,7 +60,7 @@ export type ExerciseDetail = ExerciseListItem & {
 };
 
 const LIGHT_COLUMNS =
-  'id, slug, name, primary_muscles, secondary_muscles, equipment, level, category, image_start';
+  'id, slug, name, primary_muscles, secondary_muscles, equipment, level, category, image_start, illustration_start';
 
 type LightRow = Pick<
   Tables<'exercises'>,
@@ -69,6 +73,7 @@ type LightRow = Pick<
   | 'level'
   | 'category'
   | 'image_start'
+  | 'illustration_start'
 >;
 
 function toListItem(row: LightRow): ExerciseListItem {
@@ -81,7 +86,10 @@ function toListItem(row: LightRow): ExerciseListItem {
     equipment: row.equipment,
     level: row.level ?? 'beginner',
     category: row.category ?? '',
-    imageStart: row.image_start,
+    imageStart: thumbnailPath({
+      imageStart: row.image_start,
+      illustrationStart: row.illustration_start,
+    }),
   };
 }
 
@@ -130,6 +138,13 @@ export function useExercise(slug: string | undefined) {
       return {
         ...toListItem(data),
         imageEnd: data.image_end,
+        media: exerciseMedia({
+          imageStart: data.image_start,
+          imageEnd: data.image_end,
+          illustrationStart: data.illustration_start,
+          illustrationEnd: data.illustration_end,
+          illustrationCredit: data.illustration_credit,
+        }),
         mechanic: data.mechanic,
         force: data.force,
         instructions: data.instructions ?? [],

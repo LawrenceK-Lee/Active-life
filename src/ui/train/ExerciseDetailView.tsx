@@ -44,10 +44,8 @@ function Bullets({ items }: { items: string[] }) {
 export function ExerciseDetailView({ exercise }: { exercise: ExerciseDetail }) {
   const [enlarged, setEnlarged] = useState<{ path: string | null; label: string } | null>(null);
   const load = muscleLoad([{ exercise, sets: 1 }]);
-  const images = [
-    { label: 'Start', path: exercise.imageStart },
-    { label: 'End', path: exercise.imageEnd },
-  ];
+  const images = exercise.media.frames;
+  const is3d = exercise.media.kind === '3d';
 
   return (
     <>
@@ -61,11 +59,11 @@ export function ExerciseDetailView({ exercise }: { exercise: ExerciseDetail }) {
               onPress={() => setEnlarged(img)}
               disabled={!img.path}
               accessibilityRole="button"
-              accessibilityLabel={`${img.label} position. Tap to enlarge.`}
+              accessibilityLabel={`${img.label === 'Movement' ? 'Movement' : `${img.label} position`}. Tap to enlarge.`}
             >
               <ExerciseImage
                 path={img.path}
-                label={`${exercise.name}, ${img.label.toLowerCase()} position`}
+                label={`${exercise.name}, ${is3d ? '3D illustration, ' : ''}${img.label.toLowerCase()}${img.label === 'Movement' ? '' : ' position'}`}
                 className="aspect-square w-full rounded-input"
                 placeholderText="No image"
               />
@@ -75,6 +73,11 @@ export function ExerciseDetailView({ exercise }: { exercise: ExerciseDetail }) {
             </Pressable>
           ))}
         </View>
+        {exercise.media.credit ? (
+          <Text variant="caption" muted>
+            {exercise.media.credit}
+          </Text>
+        ) : null}
         <View className="flex-row flex-wrap gap-1.5" accessibilityLabel="Details">
           {exercise.primaryMuscles.map((m) => (
             <Tag key={`p-${m}`} label={muscleLabel(m)} accent />

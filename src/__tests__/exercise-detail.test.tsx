@@ -15,6 +15,14 @@ const BASE: ExerciseDetail = {
   category: 'strength',
   imageStart: 'barbell_squat/0.jpg',
   imageEnd: null,
+  media: {
+    kind: 'photo',
+    frames: [
+      { label: 'Start', path: 'barbell_squat/0.jpg' },
+      { label: 'End', path: null },
+    ],
+    credit: null,
+  },
   mechanic: 'compound',
   force: 'push',
   instructions: ['Set the bar on your upper back.', 'Squat down.', 'Stand up.'],
@@ -31,6 +39,21 @@ async function renderDetail(exercise: ExerciseDetail) {
 }
 
 describe('ExerciseDetailView', () => {
+  it('shows a 3D illustration loop as one Movement frame with its credit', async () => {
+    await renderDetail({
+      ...BASE,
+      media: {
+        kind: '3d',
+        frames: [{ label: 'Movement', path: '3d/barbell_squat.gif' }],
+        credit: '3D render © Example Studio',
+      },
+    });
+    expect(screen.getByText('Movement')).toBeTruthy();
+    expect(screen.queryByText('Start')).toBeNull();
+    expect(screen.getByText('3D render © Example Studio')).toBeTruthy();
+    expect(screen.getByLabelText('Barbell Squat, 3D illustration, movement')).toBeTruthy();
+  });
+
   it('shows every section in order when the data has them', async () => {
     await renderDetail(BASE);
     expect(screen.getByText('Barbell Squat')).toBeTruthy();

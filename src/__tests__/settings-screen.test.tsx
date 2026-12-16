@@ -12,6 +12,14 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn(), replace: jest.fn() }),
 }));
 
+jest.mock('@/data/entitlements', () => ({
+  useProStatus: () => ({
+    status: { active: false, source: null, expiresAt: null },
+    isPending: false,
+  }),
+  useRedeemAccessCode: () => ({ mutate: jest.fn(), isPending: false }),
+}));
+
 jest.mock('@/data', () => ({
   useSession: () => ({ session: { user: { id: 'u1', email: 'lia@example.com' } }, loading: false }),
   useProfile: () => ({ data: { username: 'sage.lifter', show_partner_cycle: true } }),

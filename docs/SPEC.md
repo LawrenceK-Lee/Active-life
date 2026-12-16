@@ -104,7 +104,12 @@ Interface `search(query, country) → FoodHit[]`, `get(id) → nutrients per 100
 
 Results are cached in foods_cache. Users can override any ingredient's nutrients or a recipe's per-serving macros.
 
-## 8. Themes (Earthy family)
+## 7a. Recipe import and eaten-out meals
+- **Recipe import** (Edge Function `recipe-import`, Eat → Recipes → Import, or the editor's "Import from link or photo"). Links: the page's schema.org/Recipe JSON-LD is read first (no AI). Pages without it, and photos (camera or library), are read by Claude (`claude-opus-5-5`, structured output). Only nutrition the source prints is taken; each ingredient line is parsed (`src/domain/nutrition/ingredientLine.ts`) and linked to the best food for the user's country, and every macro the source leaves out is calculated from those foods. The result fills the editor; nothing is saved until the user saves. URLs must be public http(s) hosts (no IPs, localhost or private names; every redirect is re-checked).
+- **Eaten-out meals** (Edge Function `meal-lookup`, Eat → slot → Custom entry → "Look up nutrition"). First the food databases with a per-serving size (USDA Branded + FNDDS fast food, Open Food Facts). If nothing is found, or the user taps "Search the web", Claude searches the web for the restaurant's published nutrition, else gives an estimate marked as such. Picking a result fills the fields for one serving; typing calories by hand always works.
+- Secrets: `ANTHROPIC_API_KEY` (and `USDA_API_KEY`) as Edge Function secrets. `PRO_REQUIRED_FOR_AI=true` limits the AI paths to Pro users (docs/MONETIZATION.md).
+
+## 8. Themes
 Each palette has light and dark variants. Tokens: `bg, surface, surface-2, border, text, text-muted, primary, primary-contrast, accent, success, warning, danger, period, fertile`.
 
 | Palette | Light | Dark |
@@ -112,6 +117,8 @@ Each palette has light and dark variants. Tokens: `bg, surface, surface-2, borde
 | **Sage** (default) | bg #F6F3EE · surface #FFFFFF · primary #7C9A7E · accent #D08C60 · text #2F2A25 | bg #1C1F1B · surface #262A25 · primary #9DB89F · accent #E0A27A · text #EDE8E0 |
 | **Clay** | bg #F7F1EA · primary #B5735A · accent #8A8F5C · text #33261F | bg #211A16 · primary #D08F75 · accent #ABB07A |
 | **Moss** | bg #F2F1EC · primary #5E7153 · accent #C9A24B · text #262922 | bg #181B16 · primary #85997A · accent #DDBA6A |
+
+Since v1.1 the picker also offers warm (**Coral**, **Rose**, **Honey**) and cool (**Ocean**, **Lagoon**, **Lavender**) palettes, each pairing its primary with a complementary accent, grouped Earthy · Warm · Cool in Settings.
 
 Final, contrast-checked values live in `src/theme/palettes.ts` (some SPEC values were adjusted for ≥4.5:1, e.g. dark text on Sage primary). Period colour #C2665A (light) / #D9837A (dark); fertile window colour #C9A24B. All text pairs ≥ 4.5:1 contrast.
 
@@ -132,8 +139,9 @@ Settings → **Cycle tracking** (on/off), also asked in onboarding; it can be ch
 
 ## 10. Design decisions
 Mockups: `docs/design/mockups.html`. The approved look is recorded here after review.
-- Bottom tabs: Today · Cycle · Train · Eat · Calendar. Settings is reached from the avatar on Today. With cycle tracking off, the tabs are Today · Train · Eat · Calendar.
+- Bottom tabs: Today · Cycle · Train · Eat · Calendar. Settings is reached from the gear at the top right of every tab. With cycle tracking off, the tabs are Today · Train · Eat · Calendar.
 - Cards on `surface` over `bg`, one primary action per screen, a pill-shaped primary button.
+- Exercise pictures: 3D illustrations (`exercises.illustration_*`, uploaded with `scripts/upload-exercise-illustrations.mjs`) are shown instead of the dataset photos wherever an exercise has them; one file shows as a single "Movement" frame, two as Start/End, with the licence credit underneath.
 - Exercise detail order: Start/End images (side by side, tap to enlarge) → description chips (muscles, equipment, level) → numbered steps → Form cues → Common mistakes → safety note → mini heat map.
 - Recipe detail: hero image, tags, servings stepper, "Show macros" toggle (default from profile.show_macros) revealing kcal/P/C/F/iron per serving.
 - Disclaimer on onboarding and on the Cycle screen: "Predictions are estimates and not medical or contraceptive advice."
