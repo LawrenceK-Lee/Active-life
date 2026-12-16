@@ -125,6 +125,8 @@ describe('CalendarScreen', () => {
     expect(screen.getByText('Meals finalised · 1,980 kcal')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Upper body · 48 min · 14 sets' }));
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/workout/[id]', params: { id: 's1' } });
+    await fireEvent.press(screen.getByTestId('day-detail-meals'));
+    expect(mockPush).toHaveBeenCalledWith({ pathname: '/eat', params: { date: '2026-12-12' } });
   });
 
   it('changes month and returns to the current one from the title', async () => {

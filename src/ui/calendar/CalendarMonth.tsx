@@ -57,17 +57,17 @@ function DayCell({
           >
             {cell.day}
           </Text>
-          <View className="h-[5px] flex-row gap-[3px]">
+          <View className="h-[6px] flex-row gap-[3px]">
             {cell.workout ? (
               <View
                 testID={`cal-dot-workout-${cell.date}`}
-                className="h-[5px] w-[5px] rounded-pill bg-primary"
+                className="h-[6px] w-[6px] rounded-pill border-[1.5px] border-surface bg-primary"
               />
             ) : null}
             {cell.mealsFinalised ? (
               <View
                 testID={`cal-dot-meals-${cell.date}`}
-                className="h-[5px] w-[5px] rounded-pill bg-accent"
+                className="h-[6px] w-[6px] rounded-pill border-[1.5px] border-surface bg-accent"
               />
             ) : null}
           </View>

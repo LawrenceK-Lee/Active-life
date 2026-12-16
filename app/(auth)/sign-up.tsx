@@ -2,8 +2,8 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { signUpWithPassword } from '@/data';
-import { Button, Card, Input, Screen, Text } from '@/ui';
+import { resendSignUpCode, signUpWithPassword, verifySignUpCode } from '@/data';
+import { Button, Card, CodeEntry, Input, Screen, Text } from '@/ui';
 
 const MIN_PASSWORD = 6;
 
@@ -12,7 +12,9 @@ export default function SignUpScreen() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
-  const [checkEmail, setCheckEmail] = useState(false);
+  // The email the confirmation code went to (set when sign-up returns no session).
+  const [codeSentTo, setCodeSentTo] = useState<string | null>(null);
+  const [code, setCode] = useState('');
 
   const emailOk = /\S+@\S+\.\S+/.test(email.trim());
   const passwordError =
@@ -20,13 +22,11 @@ export default function SignUpScreen() {
       ? `At least ${MIN_PASSWORD} characters`
       : undefined;
 
-  const submit = async () => {
+  const run = async (action: () => Promise<void>) => {
     setBusy(true);
     setError(undefined);
     try {
-      const signedIn = await signUpWithPassword(email, password);
-      // With a session the gate moves on by itself; otherwise the email needs confirming.
-      if (!signedIn) setCheckEmail(true);
+      await action();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong.');
     } finally {
@@ -34,12 +34,33 @@ export default function SignUpScreen() {
     }
   };
 
+  const submit = () =>
+    run(async () => {
+      const signedIn = await signUpWithPassword(email, password);
+      // With a session the gate moves on by itself; otherwise the email holds a code to confirm.
+      if (!signedIn) setCodeSentTo(email.trim());
+    });
+
   return (
     <Screen scroll edges={['top', 'bottom', 'left', 'right']} className="pt-10">
       <Text variant="title">Create an account</Text>
       <Card className="gap-3">
-        {checkEmail ? (
-          <Text>Check your email to confirm your account, then sign in.</Text>
+        {codeSentTo ? (
+          <>
+            <Text variant="heading">Check your email</Text>
+            <CodeEntry
+              message={`We sent a 6-digit code to ${codeSentTo}.`}
+              code={code}
+              onChangeCode={setCode}
+              submitLabel="Confirm"
+              busy={busy}
+              // On success the session starts and the gates route to Create username.
+              onSubmit={() => run(() => verifySignUpCode(codeSentTo, code))}
+              secondaryLabel="Resend code"
+              secondaryDisabled={busy}
+              onSecondary={() => run(() => resendSignUpCode(codeSentTo))}
+            />
+          </>
         ) : (
           <>
             <Input

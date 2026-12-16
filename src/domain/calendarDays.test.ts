@@ -136,6 +136,11 @@ describe('day detail copy', () => {
     expect(mealsLine(false, null, null)).toBe('Meals planned');
   });
 
+  it('shows "<1 min" for a session under a minute with sets', () => {
+    expect(workoutLine('Push B', 0, 2)).toBe('Push B · <1 min · 2 sets');
+    expect(workoutLine('Push B', 0, 0)).toBe('Push B · 0 min · 0 sets');
+  });
+
   it('formats the cycle line, skipping unknown parts', () => {
     expect(cycleLine({ phaseLabel: 'Luteal', cycleDay: 26, flow: null, extras: ['Tired'] })).toBe(
       'Luteal · day 26 · Tired',

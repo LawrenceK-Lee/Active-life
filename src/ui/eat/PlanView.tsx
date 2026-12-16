@@ -41,17 +41,28 @@ import { WeekStrip } from './WeekStrip';
 export interface PlanViewProps {
   /** Switch to the Recipes segment, pre-filtered to a meal type when given. */
   onShowRecipes: (slot?: Slot) => void;
+  /** A valid YYYY-MM-DD to open on (its week in the strip; default today); changes re-focus. */
+  focusDate?: string;
 }
 
 type SheetState = { kind: 'actions' | 'swap' | 'pick' | 'custom'; slot: Slot } | null;
 
 /** The Plan segment of the Eat tab (mockup 7). */
-export function PlanView({ onShowRecipes }: PlanViewProps) {
+export function PlanView({ onShowRecipes, focusDate }: PlanViewProps) {
   const router = useRouter();
   const { colors } = useTheme();
   const today = todayIso();
-  const [weekStart, setWeekStart] = useState(() => mondayOf(today));
-  const [selected, setSelected] = useState(today);
+  const [weekStart, setWeekStart] = useState(() => mondayOf(focusDate ?? today));
+  const [selected, setSelected] = useState(focusDate ?? today);
+
+  // Re-focus when the route's date changes (dropping it, e.g. Today's meals card, means today).
+  const focusTarget = focusDate ?? today;
+  const [focused, setFocused] = useState(focusTarget);
+  if (focused !== focusTarget) {
+    setFocused(focusTarget);
+    setSelected(focusTarget);
+    setWeekStart(mondayOf(focusTarget));
+  }
   const [sheet, setSheet] = useState<SheetState>(null);
 
   const plans = useMealPlansRange(weekStart, addDays(weekStart, 6));

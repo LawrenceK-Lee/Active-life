@@ -124,6 +124,22 @@ export async function verifyEmailCode(email: string, token: string): Promise<voi
   fail(error);
 }
 
+/** Confirms a new account with the 6-digit code from the sign-up email (starts a session). */
+export async function verifySignUpCode(email: string, token: string): Promise<void> {
+  const { error } = await getSupabase().auth.verifyOtp({
+    email: email.trim(),
+    token: token.trim(),
+    type: 'signup',
+  });
+  fail(error);
+}
+
+/** Sends the sign-up confirmation email (with its code) again. */
+export async function resendSignUpCode(email: string): Promise<void> {
+  const { error } = await getSupabase().auth.resend({ type: 'signup', email: email.trim() });
+  fail(error);
+}
+
 export async function signOut(): Promise<void> {
   const { error } = await getSupabase().auth.signOut();
   fail(error);

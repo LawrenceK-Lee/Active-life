@@ -92,7 +92,7 @@ jest.mock('expo-router', () => ({
 
 jest.mock('@/data', () => ({
   todayIso: () => '2026-12-16',
-  mondayOf: () => '2026-12-14',
+  mondayOf: (iso: string) => (iso < '2026-12-14' ? '2026-12-07' : '2026-12-14'),
   useCycleEnabled: () => true,
   useDayContext: () => ({ ctx: mockCtx, isLoading: false }),
   useDayNotes: () => mockState.notes,
@@ -112,10 +112,10 @@ jest.mock('@/data', () => ({
   }),
 }));
 
-function renderPlan(onShowRecipes = jest.fn()) {
+function renderPlan(onShowRecipes = jest.fn(), focusDate?: string) {
   return render(
     <ThemeProvider>
-      <PlanView onShowRecipes={onShowRecipes} />
+      <PlanView onShowRecipes={onShowRecipes} focusDate={focusDate} />
     </ThemeProvider>,
   );
 }
@@ -181,5 +181,23 @@ describe('PlanView', () => {
     expect(screen.getByTestId('slot-actions-dinner')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Suggest my day' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Finalise day' })).toBeTruthy();
+  });
+});
+
+describe('PlanView focusDate', () => {
+  it('opens on the given date with its week in the strip', async () => {
+    await renderPlan(jest.fn(), '2026-12-09');
+    expect(screen.getByTestId('week-day-2026-12-07')).toBeTruthy();
+    expect(screen.getByTestId('week-day-2026-12-09').props.accessibilityState).toMatchObject({
+      selected: true,
+    });
+    expect(screen.queryByTestId('week-day-2026-12-16')).toBeNull();
+  });
+
+  it('opens on today without one', async () => {
+    await renderPlan();
+    expect(screen.getByTestId('week-day-2026-12-16').props.accessibilityState).toMatchObject({
+      selected: true,
+    });
   });
 });

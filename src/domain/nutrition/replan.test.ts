@@ -91,6 +91,81 @@ describe('replanAfterChange', () => {
   });
 });
 
+describe('replanAfterChange servings vs the kcal target', () => {
+  // The day from the end-to-end check: 820 + 520 + 640 + 260 = 2,240 kcal against 2,190.
+  const B = recipe('b-820', macros(820, 40, 90, 30), ['breakfast']);
+  const L = recipe('l-520', macros(520, 30, 60, 15), ['lunch']);
+  const D = recipe('d-640', macros(640, 45, 60, 22), ['dinner']);
+  const S = recipe('s-260', macros(260, 12, 30, 9), ['snack']);
+  const targets = { kcal: 2190, protein_g: 150, carbs_g: 240, fat_g: 70, fibre_g: 25, iron_mg: 18 };
+  const input = baseInput({ recipes: [B, L, D, S], targets });
+  const suggested = (r: typeof B, servings = 1): PlanItem => ({
+    kind: 'suggested',
+    recipe: r,
+    servings,
+    score: 0,
+  });
+  const dayPlan = (items: Partial<Record<Slot, PlanItem>>) => ({
+    ...recommendDay(input),
+    items,
+  });
+  const servingsOf = (item: PlanItem | undefined) =>
+    item && (item.kind === 'suggested' || item.kind === 'recipe') ? item.servings : null;
+
+  it('skipping lunch never pushes the day further over target (2,240 → not 2,360)', () => {
+    const plan = dayPlan({
+      breakfast: { kind: 'recipe', recipe: B, servings: 1 },
+      lunch: suggested(L),
+      snack: suggested(S),
+      dinner: suggested(D),
+    });
+    const next = replanAfterChange(plan, { kind: 'skipped', slot: 'lunch' }, input);
+    expect(next.items.breakfast).toEqual({ kind: 'recipe', recipe: B, servings: 1 });
+    expect(recipeId(next.items.dinner)).toBe(D.id);
+    expect(recipeId(next.items.snack)).toBe(S.id);
+    expect(next.totals.kcal).toBeLessThanOrEqual(2190);
+    // Closest to 2,190 without going over: 820 + 260 + 640 × 1.5 = 2,040.
+    expect(servingsOf(next.items.dinner)).toBe(1.5);
+    expect(servingsOf(next.items.snack)).toBe(1);
+    expect(next.totals.kcal).toBeCloseTo(2040);
+    expect(next.reasons.dinner).toContain('1.5 servings');
+    expect(next.reasons.dinner).not.toContain('2 servings');
+  });
+
+  it('scales up when the rest of the day falls well short', () => {
+    const plan = dayPlan({
+      breakfast: suggested(B),
+      lunch: suggested(L),
+      snack: suggested(S),
+      dinner: suggested(D),
+    });
+    const next = replanAfterChange(plan, { kind: 'skipped', slot: 'breakfast' }, input);
+    // 2,190 left for lunch + snack + dinner (1,420 at one serving each). The closest combination
+    // not over target is 520 + 260 + 640 × 2 = 2,060.
+    expect(next.totals.kcal).toBeCloseTo(2060);
+    expect(servingsOf(next.items.dinner)).toBe(2);
+    const scaledUp = (['lunch', 'snack', 'dinner'] as Slot[]).some(
+      (s) => (servingsOf(next.items[s]) ?? 0) > 1,
+    );
+    expect(scaledUp).toBe(true);
+  });
+
+  it('leaves eaten and pinned items alone even when the day is over target', () => {
+    const plan = dayPlan({
+      breakfast: { kind: 'recipe', recipe: B, servings: 2 },
+      lunch: suggested(L),
+      snack: { kind: 'recipe', recipe: S, servings: 2 },
+      dinner: { kind: 'recipe', recipe: D, servings: 2 },
+    });
+    const next = replanAfterChange(plan, { kind: 'eaten', slot: 'lunch' }, input);
+    expect(next.items.breakfast).toEqual({ kind: 'recipe', recipe: B, servings: 2 });
+    expect(next.items.lunch).toEqual({ kind: 'recipe', recipe: L, servings: 1 });
+    expect(next.items.snack).toEqual({ kind: 'recipe', recipe: S, servings: 2 });
+    expect(next.items.dinner).toEqual({ kind: 'recipe', recipe: D, servings: 2 });
+    expect(next.totals.kcal).toBeCloseTo(1640 + 520 + 520 + 1280);
+  });
+});
+
 describe('swapOptions', () => {
   const extra = [
     recipe('d-2', macros(690, 33, 80, 23), ['dinner']),

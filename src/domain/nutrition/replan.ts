@@ -10,6 +10,7 @@ import {
   nutrientsToMacros,
   rankCandidates,
   recommendDay,
+  servingOptions,
   subMacros,
   zeroMacros,
   type DayPlan,
@@ -87,6 +88,7 @@ export function replanAfterChange(
   }
 
   const next = recommendDay({ ...input, slots, locked });
+  capServingsToTarget(next, input.targets.kcal);
   for (const [slot, item] of pinned) {
     next.items[slot] = item;
     next.reasons[slot] = plan.reasons[slot];
@@ -96,6 +98,81 @@ export function replanAfterChange(
   next.totals = computeTotals(next.items, input.targets);
   return next;
 }
+
+/** How far above the day's kcal target a re-plan may rescale servings to (none: the target). */
+export const REPLAN_KCAL_TOLERANCE = 0;
+
+/**
+ * Re-picks the servings of the plan's newly suggested items (its open slots: neither locked nor
+ * kept from the earlier plan) so the day's kcal comes closest to `targetKcal` without going
+ * over it (+ REPLAN_KCAL_TOLERANCE). When every combination goes over, the smallest one is
+ * kept, so rescaling never leaves the day further above target than the minimum servings would.
+ * Ties keep the servings closest to the recommender's choice. Hints reserve their slot's kcal;
+ * recipes with unknown kcal are left as they are. Mutates `plan` (items, reasons, totals).
+ */
+function capServingsToTarget(plan: DayPlan, targetKcal: number): void {
+  const open = DAY_ORDER.filter((s) => plan.slotTargets[s] && !isLocked(plan.items[s]));
+  const adjustable: { slot: Slot; kcal: number; chosen: number; options: readonly number[] }[] = [];
+  let fixed = 0;
+  for (const slot of DAY_ORDER) {
+    const item = plan.items[slot];
+    if (!item) continue;
+    const isOpen = open.includes(slot);
+    if (item.kind === 'hint') {
+      if (isOpen) fixed += plan.slotTargets[slot]?.kcal ?? 0;
+      continue;
+    }
+    if (item.kind === 'suggested') {
+      const kcal = item.recipe.perServing.kcal;
+      if (isOpen && kcal != null && Number.isFinite(kcal)) {
+        adjustable.push({ slot, kcal, chosen: item.servings, options: servingOptions(slot) });
+        continue;
+      }
+      fixed += nutrientsToMacros(item.recipe.perServing, item.servings).kcal;
+      continue;
+    }
+    fixed += lockedContribution(item, slot, plan.targets).kcal;
+  }
+  if (adjustable.length === 0) return;
+
+  const cap = targetKcal + REPLAN_KCAL_TOLERANCE;
+  let best: { servings: number[]; total: number; drift: number } | null = null;
+  const consider = (servings: number[]) => {
+    const total = fixed + servings.reduce((sum, n, i) => sum + n * adjustable[i].kcal, 0);
+    const drift = servings.reduce((sum, n, i) => sum + Math.abs(n - adjustable[i].chosen), 0);
+    if (!best) {
+      best = { servings, total, drift };
+      return;
+    }
+    const fits = total <= cap + EPS_KCAL;
+    const bestFits = best.total <= cap + EPS_KCAL;
+    let better: boolean;
+    if (fits !== bestFits) better = fits;
+    else if (Math.abs(total - best.total) > EPS_KCAL)
+      better = fits ? total > best.total : total < best.total;
+    else better = drift < best.drift;
+    if (better) best = { servings, total, drift };
+  };
+  const walk = (i: number, acc: number[]) => {
+    if (i === adjustable.length) return consider(acc);
+    for (const n of adjustable[i].options) walk(i + 1, [...acc, n]);
+  };
+  walk(0, []);
+
+  const chosen = (best as { servings: number[] } | null)?.servings;
+  if (!chosen) return;
+  adjustable.forEach(({ slot, chosen: was }, i) => {
+    const servings = chosen[i];
+    const item = plan.items[slot];
+    if (servings === was || item?.kind !== 'suggested') return;
+    plan.items[slot] = { ...item, servings };
+    const reasons = (plan.reasons[slot] ?? []).filter((r) => !/servings$/.test(r));
+    if (servings !== 1) reasons.push(`${servings} servings`);
+    plan.reasons[slot] = reasons;
+  });
+}
+
+const EPS_KCAL = 1e-6;
 
 export type SwapOption = ScoredOption;
 

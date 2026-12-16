@@ -162,7 +162,7 @@ export function DayDetailCard({ date, today, entry, cycleDays }: DayDetailCardPr
           dot="accent"
           label={meals}
           testID="day-detail-meals"
-          onPress={() => router.push('/eat')}
+          onPress={() => router.push({ pathname: '/eat', params: { date } })}
         />
       ) : null}
       {cycle ? <DetailRow dot="muted" label={cycle} testID="day-detail-cycle" /> : null}

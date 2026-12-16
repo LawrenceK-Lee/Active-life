@@ -113,9 +113,10 @@ const thousands = (n: number) =>
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-/** "Upper body · 48 min · 14 sets". */
+/** "Upper body · 48 min · 14 sets"; a session under a minute with sets reads "<1 min". */
 export function workoutLine(title: string, minutes: number, sets: number): string {
-  return `${title} · ${minutes} min · ${sets} ${sets === 1 ? 'set' : 'sets'}`;
+  const time = minutes === 0 && sets > 0 ? '<1 min' : `${minutes} min`;
+  return `${title} · ${time} · ${sets} ${sets === 1 ? 'set' : 'sets'}`;
 }
 
 /** "Meals finalised · 1,980 kcal · P 118 g" (or "Meals planned …" before finalising). */

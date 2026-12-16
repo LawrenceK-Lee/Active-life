@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { sendEmailCode, signInWithPassword, verifyEmailCode } from '@/data';
-import { Button, Card, Input, Screen, Text } from '@/ui';
+import { Button, Card, CodeEntry, Input, Screen, Text } from '@/ui';
 
 type Mode = 'password' | 'code';
 
@@ -70,31 +70,16 @@ export default function SignInScreen() {
             />
           </>
         ) : codeSentTo ? (
-          <>
-            <Text variant="caption" muted>
-              We emailed a 6-digit code to {codeSentTo}.
-            </Text>
-            <Input
-              label="6-digit code"
-              value={code}
-              onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 6))}
-              keyboardType="number-pad"
-              autoComplete="one-time-code"
-              textContentType="oneTimeCode"
-              maxLength={6}
-            />
-            <Button
-              label="Verify"
-              loading={busy}
-              disabled={code.length !== 6}
-              onPress={() => run(() => verifyEmailCode(codeSentTo, code))}
-            />
-            <Button
-              label="Use a different email"
-              variant="ghost"
-              onPress={() => switchMode('code')}
-            />
-          </>
+          <CodeEntry
+            message={`We emailed a 6-digit code to ${codeSentTo}.`}
+            code={code}
+            onChangeCode={setCode}
+            submitLabel="Verify"
+            busy={busy}
+            onSubmit={() => run(() => verifyEmailCode(codeSentTo, code))}
+            secondaryLabel="Use a different email"
+            onSecondary={() => switchMode('code')}
+          />
         ) : (
           <Button
             label="Send code"

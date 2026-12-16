@@ -1,9 +1,10 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { MealType } from '@/data';
+import { isValidIsoDate } from '@/domain/dates';
 import { Button } from '@/ui';
 import { PlanView } from '@/ui/eat/PlanView';
 import { RecipeBrowser } from '@/ui/recipes/RecipeBrowser';
@@ -20,7 +21,16 @@ const ADD_BUTTON_SPACE = 72;
 
 export default function EatScreen() {
   const router = useRouter();
+  // `?date=YYYY-MM-DD` (e.g. from a Calendar meal row) opens the Plan on that day; invalid → ignored.
+  const params = useLocalSearchParams<{ date?: string | string[] }>();
+  const rawDate = Array.isArray(params.date) ? params.date[0] : params.date;
+  const focusDate = rawDate && isValidIsoDate(rawDate) ? rawDate : undefined;
   const [segment, setSegment] = useState<EatSegment>('plan');
+  const [seenDate, setSeenDate] = useState(focusDate);
+  if (seenDate !== focusDate) {
+    setSeenDate(focusDate);
+    if (focusDate) setSegment('plan');
+  }
   // A planner hint's "Find a recipe" opens Recipes pre-filtered to its meal type.
   const [recipeFilter, setRecipeFilter] = useState<{ key: number; mealTypes: MealType[] }>({
     key: 0,
@@ -34,7 +44,7 @@ export default function EatScreen() {
 
   // One renderer per segment.
   const body: Record<EatSegment, () => ReactNode> = {
-    plan: () => <PlanView onShowRecipes={showRecipes} />,
+    plan: () => <PlanView onShowRecipes={showRecipes} focusDate={focusDate} />,
     recipes: () => (
       <RecipeBrowser
         key={recipeFilter.key}
