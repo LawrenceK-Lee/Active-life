@@ -1,9 +1,11 @@
-import { Text, View } from 'react-native';
+import { Screen, Text } from '@/ui';
 
+// Settings is reached from the header-right button set in app/(tabs)/_layout.tsx.
 export default function TodayScreen() {
   return (
-    <View className="flex-1 items-center justify-center">
-      <Text className="text-2xl font-bold">Today</Text>
-    </View>
+    <Screen>
+      <Text variant="title">Today</Text>
+      <Text muted>Coming soon.</Text>
+    </Screen>
   );
 }

@@ -1,9 +1,10 @@
-import { Text, View } from 'react-native';
+import { Screen, Text } from '@/ui';
 
 export default function EatScreen() {
   return (
-    <View className="flex-1 items-center justify-center">
-      <Text className="text-2xl font-bold">Eat</Text>
-    </View>
+    <Screen>
+      <Text variant="title">Eat</Text>
+      <Text muted>Coming soon.</Text>
+    </Screen>
   );
 }

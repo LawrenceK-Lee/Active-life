@@ -113,7 +113,7 @@ Each palette has light and dark variants. Tokens: `bg, surface, surface-2, borde
 | **Clay** | bg #F7F1EA · primary #B5735A · accent #8A8F5C · text #33261F | bg #211A16 · primary #D08F75 · accent #ABB07A |
 | **Moss** | bg #F2F1EC · primary #5E7153 · accent #C9A24B · text #262922 | bg #181B16 · primary #85997A · accent #DDBA6A |
 
-Period colour #C2665A (light) / #D9837A (dark); fertile window colour #C9A24B. All text pairs ≥ 4.5:1 contrast.
+Final, contrast-checked values live in `src/theme/palettes.ts` (some SPEC values were adjusted for ≥4.5:1, e.g. dark text on Sage primary). Period colour #C2665A (light) / #D9837A (dark); fertile window colour #C9A24B. All text pairs ≥ 4.5:1 contrast.
 
 Typography: system font. Sizes 28/22/17/15/13, radius 16 for cards and 12 for inputs, spacing scale 4/8/12/16/24/32.
 

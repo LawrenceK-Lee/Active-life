@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Fallback values (Sage light) for anything rendered outside <ThemeProvider>.
+   Source of truth: src/theme/palettes.ts; ThemeProvider overrides these at runtime. */
+:root {
+  --bg: 246 243 238;
+  --surface: 255 255 255;
+  --surface-2: 239 234 226;
+  --border: 227 220 209;
+  --text: 47 42 37;
+  --text-muted: 116 109 99;
+  --primary: 124 154 126;
+  --primary-contrast: 28 31 27;
+  --accent: 208 140 96;
+  --accent-contrast: 47 42 37;
+  --success: 110 155 114;
+  --warning: 201 138 46;
+  --danger: 181 72 60;
+  --period: 187 85 72;
+  --period-contrast: 255 255 255;
+  --fertile: 201 162 75;
+}

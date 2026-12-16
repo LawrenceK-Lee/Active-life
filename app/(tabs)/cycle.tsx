@@ -1,9 +1,10 @@
-import { Text, View } from 'react-native';
+import { Screen, Text } from '@/ui';
 
 export default function CycleScreen() {
   return (
-    <View className="flex-1 items-center justify-center">
-      <Text className="text-2xl font-bold">Cycle</Text>
-    </View>
+    <Screen>
+      <Text variant="title">Cycle</Text>
+      <Text muted>Coming soon.</Text>
+    </Screen>
   );
 }
