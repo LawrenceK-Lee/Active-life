@@ -65,6 +65,15 @@ function ThemedStack() {
         <Stack.Protected guard={gate === 'app'}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+          <Stack.Screen name="exercise/index" options={{ title: 'Exercise library' }} />
+          <Stack.Screen name="exercise/[slug]" options={{ title: 'Exercise' }} />
+          <Stack.Screen name="routines/index" options={{ title: 'My routines' }} />
+          <Stack.Screen name="routines/[id]" options={{ title: 'Routine' }} />
+          <Stack.Screen name="workout/session" options={{ title: 'Workout' }} />
+          <Stack.Screen name="workout/history" options={{ title: 'History' }} />
+          <Stack.Screen name="workout/[id]" options={{ title: 'Workout' }} />
+          <Stack.Screen name="recipe/[id]" options={{ title: 'Recipe' }} />
+          <Stack.Screen name="recipe/edit" options={{ title: 'Recipe' }} />
         </Stack.Protected>
         <Stack.Protected guard={gate === 'auth'}>
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />

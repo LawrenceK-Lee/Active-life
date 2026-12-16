@@ -13,7 +13,7 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 | 7 | Exercise seed import | medium | 3 | [x] |
 | 8 | Exercise form guides | medium | 7 | [x] |
 | 9 | Training engine | careful | 5,7 | [x] |
-| 10 | Train UI | careful | 4,9 | [ ] |
+| 10 | Train UI | careful | 4,9 | [x] |
 | 11 | Nutrition providers | heavy | 3 | [x] (USDA needs a real API key; DEMO_KEY rate-limited) |
 | 12 | Recipes feature | medium | 4,11 | [ ] |
 | 13 | Nutrition engine | careful | 5,9,12 | [ ] |

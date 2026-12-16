@@ -1,0 +1,58 @@
+import { render, screen } from '@testing-library/react-native';
+
+import type { ExerciseDetail } from '@/data';
+import { ThemeProvider } from '@/theme';
+import { ExerciseDetailView, SAFETY_NOTE } from '@/ui/train/ExerciseDetailView';
+
+const BASE: ExerciseDetail = {
+  id: 'x1',
+  slug: 'barbell_squat',
+  name: 'Barbell Squat',
+  primaryMuscles: ['quadriceps'],
+  secondaryMuscles: ['glutes', 'hamstrings'],
+  equipment: 'barbell',
+  level: 'beginner',
+  category: 'strength',
+  imageStart: 'barbell_squat/0.jpg',
+  imageEnd: null,
+  mechanic: 'compound',
+  force: 'push',
+  instructions: ['Set the bar on your upper back.', 'Squat down.', 'Stand up.'],
+  formCues: ['Brace your core'],
+  commonMistakes: ['Knees caving in'],
+};
+
+async function renderDetail(exercise: ExerciseDetail) {
+  await render(
+    <ThemeProvider>
+      <ExerciseDetailView exercise={exercise} />
+    </ThemeProvider>,
+  );
+}
+
+describe('ExerciseDetailView', () => {
+  it('shows every section in order when the data has them', async () => {
+    await renderDetail(BASE);
+    expect(screen.getByText('Barbell Squat')).toBeTruthy();
+    expect(screen.getByText('Start')).toBeTruthy();
+    expect(screen.getByText('End')).toBeTruthy();
+    expect(screen.getByText('Quads')).toBeTruthy();
+    expect(screen.getByText('Barbell')).toBeTruthy();
+    expect(screen.getByText('Beginner')).toBeTruthy();
+    expect(screen.getByText('How to do it')).toBeTruthy();
+    expect(screen.getByText('2.')).toBeTruthy();
+    expect(screen.getByText('Form cues')).toBeTruthy();
+    expect(screen.getByText('Common mistakes')).toBeTruthy();
+    expect(screen.getByText(SAFETY_NOTE)).toBeTruthy();
+    // Missing end image falls back to the themed placeholder.
+    expect(screen.getByLabelText('Barbell Squat, end position (no image)')).toBeTruthy();
+  });
+
+  it('hides empty form-cue and mistake sections', async () => {
+    await renderDetail({ ...BASE, formCues: [], commonMistakes: [] });
+    expect(screen.queryByText('Form cues')).toBeNull();
+    expect(screen.queryByText('Common mistakes')).toBeNull();
+    expect(screen.queryByTestId('form-cues')).toBeNull();
+    expect(screen.getByText(SAFETY_NOTE)).toBeTruthy();
+  });
+});

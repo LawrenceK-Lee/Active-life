@@ -36,6 +36,18 @@
 - `app/_layout.tsx` — root Stack; QueryClientProvider + SafeAreaProvider; imports global.css
 - `app/(tabs)/_layout.tsx` — tab navigator: Today, Cycle, Train, Eat, Calendar
 - `app/(tabs)/index.tsx` — Today tab (placeholder)
+- `app/(tabs)/train.tsx` — This week plan, today's suggestion, training settings sheet, links
+- `app/exercise/index.tsx`, `[slug].tsx` — library (search/filter, pick mode) + exercise detail
+- `app/routines/index.tsx`, `[id].tsx` — routine list/editor
+- `app/workout/session.tsx`, `history.tsx`, `[id].tsx` — live session, history, session detail
+- `src/domain/training/session.ts` — pure session reducer, timestamp-based rest timer, finish payload, summary
+- `src/data/training.ts` — exercises, week plan, routines, sessions, last sets hooks
+- `src/data/cyclePhase.ts` — usePhaseFor() (null when cycle tracking off)
+- `src/data/workoutSession.ts` — persisted active-session Zustand store
+- `src/data/restNotifications.ts` — rest-end local notifications (no-op on web)
+- `src/data/exercisePick.ts` — library pick-mode handoff
+- `src/ui/train/` — BodyHeatMap, ExerciseImage, ExerciseDetailView, SessionExerciseCard, RestTimerBar, TrainingSettingsSheet, Sheet, ListRow, confirm
+- `supabase/migrations/…130000_training_prefs.sql`, `…130100_workout_session_title.sql` — profiles.training_level/equipment; workout_sessions.title
 - `app/(tabs)/cycle.tsx` — Cycle tab (placeholder)
 - `app/(tabs)/train.tsx` — Train tab (placeholder)
 - `app/(tabs)/eat.tsx` — Eat tab (placeholder)

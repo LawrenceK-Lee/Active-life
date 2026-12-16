@@ -128,6 +128,7 @@ export type Database = {
           id: string;
           name: string;
           nutrients: NonNullable<Json>;
+          portions: NonNullable<Json>;
           provider: string;
           provider_food_id: string;
           updated_at: string;
@@ -139,6 +140,7 @@ export type Database = {
           id?: string;
           name: string;
           nutrients?: NonNullable<Json>;
+          portions?: NonNullable<Json>;
           provider: string;
           provider_food_id: string;
           updated_at?: string;
@@ -149,6 +151,7 @@ export type Database = {
           id?: string;
           name?: string;
           nutrients?: NonNullable<Json>;
+          portions?: NonNullable<Json>;
           provider?: string;
           provider_food_id?: string;
           updated_at?: string;
@@ -295,6 +298,8 @@ export type Database = {
           theme_id: string;
           theme_mode: string;
           training_days_per_week: number | null;
+          training_equipment: string;
+          training_level: string;
           updated_at: string;
           username: string | null;
           weight_kg: number | null;
@@ -319,6 +324,8 @@ export type Database = {
           theme_id?: string;
           theme_mode?: string;
           training_days_per_week?: number | null;
+          training_equipment?: string;
+          training_level?: string;
           updated_at?: string;
           username?: string | null;
           weight_kg?: number | null;
@@ -342,6 +349,8 @@ export type Database = {
           theme_id?: string;
           theme_mode?: string;
           training_days_per_week?: number | null;
+          training_equipment?: string;
+          training_level?: string;
           updated_at?: string;
           username?: string | null;
           weight_kg?: number | null;
@@ -571,6 +580,7 @@ export type Database = {
           notes: string | null;
           routine_id: string | null;
           started_at: string;
+          title: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -583,6 +593,7 @@ export type Database = {
           notes?: string | null;
           routine_id?: string | null;
           started_at?: string;
+          title?: string | null;
           updated_at?: string;
           user_id?: string;
         };
@@ -594,6 +605,7 @@ export type Database = {
           notes?: string | null;
           routine_id?: string | null;
           started_at?: string;
+          title?: string | null;
           updated_at?: string;
           user_id?: string;
         };
@@ -705,6 +717,19 @@ export type Database = {
           invite_code: string;
           link_id: string;
           other_username: string;
+        }[];
+      };
+      search_foods: {
+        Args: { lim?: number; providers: string[]; q: string };
+        Returns: {
+          country: string;
+          name: string;
+          nutrients: Json;
+          portions: Json;
+          provider: string;
+          provider_food_id: string;
+          score: number;
+          updated_at: string;
         }[];
       };
       set_username: { Args: { name: string }; Returns: string };
