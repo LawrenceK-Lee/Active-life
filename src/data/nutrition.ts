@@ -27,7 +27,11 @@ export const foodKeys = {
   detail: (ref: string | null) => ['foods', 'detail', ref] as const,
 };
 
-async function messageOf(error: unknown): Promise<string> {
+/** The `{ error }` message an Edge Function returned, else the error's own message. */
+export async function functionErrorMessage(
+  error: unknown,
+  fallback = 'Food lookup failed.',
+): Promise<string> {
   if (error instanceof FunctionsHttpError) {
     try {
       const body: unknown = await (error.context as Response).json();
@@ -39,12 +43,12 @@ async function messageOf(error: unknown): Promise<string> {
       // Not JSON: fall back to the generic message.
     }
   }
-  return error instanceof Error ? error.message : 'Food lookup failed.';
+  return error instanceof Error ? error.message : fallback;
 }
 
 async function invoke<T>(body: Record<string, unknown>): Promise<T> {
   const { data, error } = await getSupabase().functions.invoke<T>(NUTRITION_FUNCTION, { body });
-  if (error) throw new Error(await messageOf(error));
+  if (error) throw new Error(await functionErrorMessage(error));
   if (data === null || data === undefined) throw new Error('Food lookup returned nothing.');
   return data;
 }

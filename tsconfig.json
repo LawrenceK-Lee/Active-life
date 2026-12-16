@@ -16,6 +16,7 @@
     "jest.config.js",
     "android",
     "ios",
-    "supabase/functions/**/index.ts"
+    "supabase/functions/**/index.ts",
+    "supabase/functions/_shared/deno/**"
   ]
 }
