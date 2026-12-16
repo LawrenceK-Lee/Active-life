@@ -1,3 +1,54 @@
 # scripts
 
 Dataset import scripts (exercises, CoFID, AFCD). See docs/SPEC.md §4.
+
+## Exercises (free-exercise-db)
+
+Source: [yuhonas/free-exercise-db](https://github.com/yuhonas/free-exercise-db), public domain
+(Unlicense). Raw downloads are cached in `data/raw/free-exercise-db/` (gitignored).
+Shared helpers live in `scripts/lib/free-exercise-db.mjs`.
+
+### Order
+
+```sh
+node scripts/import-exercises.mjs          # 1. regenerate supabase/seed/02_exercises.sql
+npx supabase db reset                      # 2. apply migrations (incl. exercise-images bucket) + seeds
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \
+  node scripts/upload-exercise-images.mjs  # 3. upload images to the bucket
+```
+
+### `import-exercises.mjs [--refresh]`
+
+- Downloads `dist/exercises.json` (uses the cached copy unless `--refresh`).
+- Writes `supabase/seed/02_exercises.sql`: one upsert per 500 rows, sorted by slug, deterministic.
+  `on conflict (slug)` updates every column **except** `form_cues` / `common_mistakes`, so the
+  form-guide seed is never clobbered.
+- `slug` is the dataset id **lowercased** (e.g. `3_4_Sit-Up` → `3_4_sit-up`) because
+  `exercises.slug` must match `^[a-z0-9][a-z0-9_-]*$`.
+- `image_start` / `image_end` are storage object paths (`<slug>/0.jpg`, `<slug>/1.jpg`) in the
+  `exercise-images` bucket, or null when the dataset has no images. Build URLs with
+  `exerciseImageUrl()` from `src/data/exerciseImages.ts`.
+- Needs no env vars.
+
+### `upload-exercise-images.mjs [--limit N] [--refresh]`
+
+- Env vars:
+  - `SUPABASE_URL`: locally the `API_URL` from `npx supabase status`; in production the
+    project URL from the dashboard (Project Settings > API).
+  - `SUPABASE_SERVICE_ROLE_KEY`: locally the `SERVICE_ROLE_KEY` from `npx supabase status`; in
+    production the service role key from the dashboard (Project Settings > API keys). Never ship
+    it in the app or in `EXPO_PUBLIC_*`.
+- Downloads each image from GitHub (cached in `data/raw/free-exercise-db/images/`) and uploads it
+  to `exercise-images/<slug>/<n>.jpg` (`upsert: true`, `image/jpeg`). Concurrency 8, retries
+  with backoff, progress line.
+- Skips images already in the bucket (one list call per exercise), so re-runs are cheap.
+- `--limit N` processes only the first N exercises by slug (up to 2N images).
+- 1746 images in total; a full local run takes a few minutes.
+- If images go missing after `npx supabase db reset`, re-run the upload (it skips what is there).
+
+Git Bash one-liner for local:
+
+```sh
+eval "$(npx supabase status -o env | grep -E '^(API_URL|SERVICE_ROLE_KEY)=')"
+SUPABASE_URL=$API_URL SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY node scripts/upload-exercise-images.mjs
+```

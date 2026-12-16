@@ -123,7 +123,11 @@ select is(
 
 -- ---- exercises / foods_cache: read-only for clients --------------------------
 set local role authenticated;
-select is((select count(*) from public.exercises), 1::bigint, 'authed users read exercises');
+-- The exercise seed (supabase/seed/02_exercises.sql) may also be loaded, so check the fixture row.
+select is(
+  (select count(*) from public.exercises where id = 'e0000000-0000-0000-0000-000000000001'),
+  1::bigint, 'authed users read exercises'
+);
 select is((select count(*) from public.foods_cache), 1::bigint, 'authed users read foods_cache');
 select throws_ok(
   $$ insert into public.exercises (slug, name) values ('fake', 'Fake') $$,
