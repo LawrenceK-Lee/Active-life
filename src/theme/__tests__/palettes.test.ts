@@ -45,8 +45,30 @@ describe.each(combos)('%s / %s palette', (id, scheme) => {
 });
 
 describe('theme metadata', () => {
-  it('lists the three themes with swatches from their light palettes', () => {
-    expect(THEMES.map((t) => t.id)).toEqual(['sage', 'clay', 'moss']);
+  it('lists every theme, grouped earthy → warm → cool, with swatches from their light palettes', () => {
+    expect(THEMES.map((t) => t.id)).toEqual([
+      'sage',
+      'clay',
+      'moss',
+      'coral',
+      'rose',
+      'honey',
+      'ocean',
+      'lagoon',
+      'lavender',
+    ]);
+    expect(THEMES.map((t) => t.family)).toEqual([
+      'earthy',
+      'earthy',
+      'earthy',
+      'warm',
+      'warm',
+      'warm',
+      'cool',
+      'cool',
+      'cool',
+    ]);
+    expect(Object.keys(PALETTES).sort()).toEqual([...THEME_IDS].sort());
     for (const t of THEMES) {
       expect(t.swatch.primary).toBe(PALETTES[t.id].light.primary);
       expect(t.swatch.accent).toBe(PALETTES[t.id].light.accent);

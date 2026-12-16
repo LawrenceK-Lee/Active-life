@@ -101,7 +101,7 @@
 - `src/domain/password.ts` — PASSWORD_RULES (8+ chars, lower, upper, digit), checkPassword, weakPasswordMessage
 - `src/ui/*.tsx` — themed primitives (className tokens only; Text takes `colorClassName` to swap colour)
 - `src/theme/index.ts` — theme barrel
-- `src/theme/palettes.ts` — Sage/Clay/Moss × light/dark token values (source of truth for colours), THEMES, THEME_MODES
+- `src/theme/palettes.ts` — 9 themes (earthy Sage/Clay/Moss, warm Coral/Rose/Honey, cool Ocean/Lagoon/Lavender) × light/dark token values (source of truth for colours), THEMES, THEME_MODES
 - `src/theme/contrast.ts` — WCAG contrast helpers
 - `src/theme/themeStore.ts` — Zustand persisted { themeId, mode }
 - `src/theme/ThemeProvider.tsx` — applies CSS vars via NativeWind `vars()`; `useTheme()` gives raw colours for nav/SVG

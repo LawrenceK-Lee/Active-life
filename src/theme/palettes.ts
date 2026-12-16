@@ -1,7 +1,18 @@
-// Earthy palettes (docs/SPEC.md §8). Hex values live only here; components use theme classes.
+// Palettes (docs/SPEC.md §8): earthy (Sage, Clay, Moss), warm (Coral, Rose, Honey) and cool
+// (Ocean, Lagoon, Lavender). Each pairs its primary with a complementary accent. Hex values live only here; components use theme classes.
 // Every palette × scheme is checked by src/theme/__tests__/palettes.test.ts for WCAG AA contrast.
 
-export type ThemeId = 'sage' | 'clay' | 'moss';
+export type ThemeId =
+  | 'sage'
+  | 'clay'
+  | 'moss'
+  | 'coral'
+  | 'rose'
+  | 'honey'
+  | 'ocean'
+  | 'lagoon'
+  | 'lavender';
+export type ThemeFamily = 'earthy' | 'warm' | 'cool';
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ColorScheme = 'light' | 'dark';
 
@@ -142,22 +153,277 @@ export const PALETTES: Record<ThemeId, Record<ColorScheme, Palette>> = {
       fertile: '#DDBA6A',
     },
   },
+  coral: {
+    light: {
+      bg: '#FBF3EF',
+      surface: '#FFFFFF',
+      surface2: '#F5E6DF',
+      border: '#EBD7CE',
+      text: '#33221D',
+      textMuted: '#7A6058',
+      primary: '#D9674F',
+      primaryContrast: '#1F1310',
+      accent: '#2F7A75',
+      accentContrast: '#FFFFFF',
+      success: '#4E6E51',
+      warning: '#916321',
+      danger: '#AC4439',
+      period: '#BB5548',
+      periodContrast: '#FFFFFF',
+      fertile: '#C9A24B',
+    },
+    dark: {
+      bg: '#221816',
+      surface: '#2D211E',
+      surface2: '#382A26',
+      border: '#463530',
+      text: '#F5E8E3',
+      textMuted: '#B39C94',
+      primary: '#EE8A73',
+      primaryContrast: '#221816',
+      accent: '#6CB8B2',
+      accentContrast: '#221816',
+      success: '#8DBA90',
+      warning: '#E0B45E',
+      danger: '#E07A6E',
+      period: '#D9837A',
+      periodContrast: '#221816',
+      fertile: '#DDBA6A',
+    },
+  },
+  rose: {
+    light: {
+      bg: '#FAF3F4',
+      surface: '#FFFFFF',
+      surface2: '#F3E5E8',
+      border: '#E8D5DA',
+      text: '#33232A',
+      textMuted: '#775F67',
+      primary: '#B0506A',
+      primaryContrast: '#FFFFFF',
+      accent: '#7C9A7E',
+      accentContrast: '#1C1F1B',
+      success: '#4E6E51',
+      warning: '#916321',
+      danger: '#AC4439',
+      period: '#BB5548',
+      periodContrast: '#FFFFFF',
+      fertile: '#C9A24B',
+    },
+    dark: {
+      bg: '#211A1C',
+      surface: '#2C2326',
+      surface2: '#372C30',
+      border: '#44363B',
+      text: '#F3E6EA',
+      textMuted: '#B09CA3',
+      primary: '#DC8DA0',
+      primaryContrast: '#211A1C',
+      accent: '#9DB89F',
+      accentContrast: '#211A1C',
+      success: '#8DBA90',
+      warning: '#E0B45E',
+      danger: '#E07A6E',
+      period: '#D9837A',
+      periodContrast: '#211A1C',
+      fertile: '#DDBA6A',
+    },
+  },
+  honey: {
+    light: {
+      bg: '#FAF5EA',
+      surface: '#FFFFFF',
+      surface2: '#F2E9D6',
+      border: '#E6DAC1',
+      text: '#30271A',
+      textMuted: '#726650',
+      primary: '#D99A2B',
+      primaryContrast: '#2A2010',
+      accent: '#3F6499',
+      accentContrast: '#FFFFFF',
+      success: '#4E6E51',
+      warning: '#916321',
+      danger: '#AC4439',
+      period: '#BB5548',
+      periodContrast: '#FFFFFF',
+      fertile: '#C9A24B',
+    },
+    dark: {
+      bg: '#1F1A12',
+      surface: '#2A241A',
+      surface2: '#352E22',
+      border: '#42392B',
+      text: '#F2EADB',
+      textMuted: '#ADA08A',
+      primary: '#E8B04F',
+      primaryContrast: '#1F1A12',
+      accent: '#86A8D8',
+      accentContrast: '#1F1A12',
+      success: '#8DBA90',
+      warning: '#E0B45E',
+      danger: '#E07A6E',
+      period: '#D9837A',
+      periodContrast: '#1F1A12',
+      fertile: '#DDBA6A',
+    },
+  },
+  ocean: {
+    light: {
+      bg: '#F1F5F8',
+      surface: '#FFFFFF',
+      surface2: '#E3EBF1',
+      border: '#D3DEE7',
+      text: '#1E2A33',
+      textMuted: '#5C6B77',
+      primary: '#2F6FA3',
+      primaryContrast: '#FFFFFF',
+      accent: '#E3A857',
+      accentContrast: '#1E2A33',
+      success: '#4E6E51',
+      warning: '#916321',
+      danger: '#AC4439',
+      period: '#BB5548',
+      periodContrast: '#FFFFFF',
+      fertile: '#C9A24B',
+    },
+    dark: {
+      bg: '#141C23',
+      surface: '#1C262F',
+      surface2: '#25313B',
+      border: '#2F3D49',
+      text: '#E4ECF2',
+      textMuted: '#96A6B3',
+      primary: '#7DB0DA',
+      primaryContrast: '#141C23',
+      accent: '#EDBB75',
+      accentContrast: '#141C23',
+      success: '#8DBA90',
+      warning: '#E0B45E',
+      danger: '#E07A6E',
+      period: '#D9837A',
+      periodContrast: '#141C23',
+      fertile: '#DDBA6A',
+    },
+  },
+  lagoon: {
+    light: {
+      bg: '#EFF6F5',
+      surface: '#FFFFFF',
+      surface2: '#E0EEEC',
+      border: '#CFE2DF',
+      text: '#1B2B2A',
+      textMuted: '#586E6C',
+      primary: '#287A75',
+      primaryContrast: '#FFFFFF',
+      accent: '#E07A5F',
+      accentContrast: '#1B2B2A',
+      success: '#4E6E51',
+      warning: '#916321',
+      danger: '#AC4439',
+      period: '#BB5548',
+      periodContrast: '#FFFFFF',
+      fertile: '#C9A24B',
+    },
+    dark: {
+      bg: '#121D1C',
+      surface: '#1A2827',
+      surface2: '#233332',
+      border: '#2D3F3D',
+      text: '#E2EFED',
+      textMuted: '#93AAA7',
+      primary: '#6CC2BA',
+      primaryContrast: '#121D1C',
+      accent: '#EE9A82',
+      accentContrast: '#121D1C',
+      success: '#8DBA90',
+      warning: '#E0B45E',
+      danger: '#E07A6E',
+      period: '#D9837A',
+      periodContrast: '#121D1C',
+      fertile: '#DDBA6A',
+    },
+  },
+  lavender: {
+    light: {
+      bg: '#F5F3FA',
+      surface: '#FFFFFF',
+      surface2: '#EAE6F4',
+      border: '#DCD6EB',
+      text: '#26223A',
+      textMuted: '#67627C',
+      primary: '#6E5FB5',
+      primaryContrast: '#FFFFFF',
+      accent: '#D9A65B',
+      accentContrast: '#26223A',
+      success: '#4E6E51',
+      warning: '#916321',
+      danger: '#AC4439',
+      period: '#BB5548',
+      periodContrast: '#FFFFFF',
+      fertile: '#C9A24B',
+    },
+    dark: {
+      bg: '#1A1824',
+      surface: '#23202F',
+      surface2: '#2D2A3B',
+      border: '#383448',
+      text: '#ECE8F5',
+      textMuted: '#A7A1B9',
+      primary: '#ADA2E6',
+      primaryContrast: '#1A1824',
+      accent: '#E6BD7E',
+      accentContrast: '#1A1824',
+      success: '#8DBA90',
+      warning: '#E0B45E',
+      danger: '#E07A6E',
+      period: '#D9837A',
+      periodContrast: '#1A1824',
+      fertile: '#DDBA6A',
+    },
+  },
 };
 
 export interface ThemeMeta {
   id: ThemeId;
   label: string;
+  family: ThemeFamily;
   /** Picker tile colours: the light palette's primary and accent. */
   swatch: { primary: string; accent: string };
 }
 
-export const THEME_IDS: readonly ThemeId[] = ['sage', 'clay', 'moss'];
+export const THEME_IDS: readonly ThemeId[] = [
+  'sage',
+  'clay',
+  'moss',
+  'coral',
+  'rose',
+  'honey',
+  'ocean',
+  'lagoon',
+  'lavender',
+];
 
-const LABELS: Record<ThemeId, string> = { sage: 'Sage', clay: 'Clay', moss: 'Moss' };
+const META: Record<ThemeId, { label: string; family: ThemeFamily }> = {
+  sage: { label: 'Sage', family: 'earthy' },
+  clay: { label: 'Clay', family: 'earthy' },
+  moss: { label: 'Moss', family: 'earthy' },
+  coral: { label: 'Coral', family: 'warm' },
+  rose: { label: 'Rose', family: 'warm' },
+  honey: { label: 'Honey', family: 'warm' },
+  ocean: { label: 'Ocean', family: 'cool' },
+  lagoon: { label: 'Lagoon', family: 'cool' },
+  lavender: { label: 'Lavender', family: 'cool' },
+};
+
+export const THEME_FAMILIES: readonly { id: ThemeFamily; label: string }[] = [
+  { id: 'earthy', label: 'Earthy' },
+  { id: 'warm', label: 'Warm' },
+  { id: 'cool', label: 'Cool' },
+];
 
 export const THEMES: readonly ThemeMeta[] = THEME_IDS.map((id) => ({
   id,
-  label: LABELS[id],
+  ...META[id],
   swatch: { primary: PALETTES[id].light.primary, accent: PALETTES[id].light.accent },
 }));
 

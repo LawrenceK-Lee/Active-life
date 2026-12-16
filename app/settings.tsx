@@ -11,7 +11,7 @@ import {
   useSession,
   useUpdateProfile,
 } from '@/data';
-import { THEME_MODES, THEMES, useThemeStore, type ThemeMeta } from '@/theme';
+import { THEME_FAMILIES, THEME_MODES, THEMES, useThemeStore, type ThemeMeta } from '@/theme';
 import { Button, Card, Chip, Screen, Text, Toggle } from '@/ui';
 import { MacrosCard } from '@/ui/eat/MacrosCard';
 import { ProfileGoalsCard } from '@/ui/settings/ProfileGoalsCard';
@@ -179,14 +179,23 @@ export default function SettingsScreen() {
     <Screen scroll>
       <Card className="gap-3">
         <Text variant="heading">Theme</Text>
-        <View accessibilityRole="radiogroup" className="flex-row gap-3">
-          {THEMES.map((t) => (
-            <ThemeTile
-              key={t.id}
-              theme={t}
-              selected={t.id === themeId}
-              onPress={() => setThemeId(t.id)}
-            />
+        <View accessibilityRole="radiogroup" className="gap-3">
+          {THEME_FAMILIES.map((family) => (
+            <View key={family.id} className="gap-1.5">
+              <Text variant="caption" muted>
+                {family.label}
+              </Text>
+              <View className="flex-row flex-wrap gap-3">
+                {THEMES.filter((t) => t.family === family.id).map((t) => (
+                  <ThemeTile
+                    key={t.id}
+                    theme={t}
+                    selected={t.id === themeId}
+                    onPress={() => setThemeId(t.id)}
+                  />
+                ))}
+              </View>
+            </View>
           ))}
         </View>
         <View className="flex-row flex-wrap gap-1.5">

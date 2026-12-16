@@ -2,7 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ComponentProps } from 'react';
-import { type ColorValue, Pressable, Text } from 'react-native';
+import { type ColorValue, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useCycleEnabled } from '@/data';
@@ -24,17 +24,19 @@ function tabIcon(inactive: IconName, focusedName: IconName) {
   return TabIcon;
 }
 
+/** Gear in every tab's header, so Settings is one tap away wherever you are. */
 function SettingsHeaderButton() {
   const { colors } = useTheme();
   return (
     <Link href="/settings" asChild>
       <Pressable
+        testID="header-settings"
         accessibilityRole="button"
         accessibilityLabel="Settings"
         hitSlop={8}
-        style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 }}
+        style={{ minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center', marginRight: 8 }}
       >
-        <Text style={{ color: colors.primary, fontSize: 15, fontWeight: '600' }}>Settings</Text>
+        <Ionicons name="settings-outline" size={22} color={colors.text} />
       </Pressable>
     </Link>
   );
@@ -65,6 +67,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 11, lineHeight: 14, fontWeight: '600' },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
+        headerRight: () => <SettingsHeaderButton />,
       }}
     >
       <Tabs.Screen
@@ -72,7 +75,6 @@ export default function TabsLayout() {
         options={{
           title: 'Today',
           tabBarIcon: tabIcon('today-outline', 'today'),
-          headerRight: () => <SettingsHeaderButton />,
         }}
       />
       <Tabs.Screen
