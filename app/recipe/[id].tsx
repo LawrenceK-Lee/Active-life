@@ -4,8 +4,11 @@ import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
+  mondayOf,
+  todayIso,
   totalMinutes,
   useDeleteRecipe,
+  useMealPlanMutations,
   usePartner,
   useProfile,
   useRecipe,
@@ -14,6 +17,8 @@ import {
 } from '@/data';
 import { attributionLine, formatQty, PARTIAL_COVERAGE, scaleQty } from '@/domain/nutrition/macros';
 import { Button, Card, LoadingScreen, Screen, Text, Toggle } from '@/ui';
+import { AddToPlanSheet } from '@/ui/eat/AddToPlanSheet';
+import { dayLabel, SLOT_LABEL } from '@/ui/eat/format';
 import { confirmDestructive } from '@/ui/recipes/confirm';
 import { MacroGrid } from '@/ui/recipes/MacroGrid';
 import { RecipeImage } from '@/ui/recipes/RecipeImage';
@@ -36,6 +41,9 @@ export default function RecipeDetailScreen() {
   const { data: partner } = usePartner();
   const updateProfile = useUpdateProfile();
   const del = useDeleteRecipe();
+  const { setSlot } = useMealPlanMutations();
+  const [planOpen, setPlanOpen] = useState(false);
+  const [added, setAdded] = useState<string | null>(null);
 
   const recipe = recipeQuery.data;
   const [servings, setServings] = useState<number | null>(null);
@@ -148,7 +156,12 @@ export default function RecipeDetailScreen() {
             ) : null}
           </Card>
 
-          <Button label="Add to plan (soon)" disabled />
+          <Button label="Add to plan" testID="add-to-plan" onPress={() => setPlanOpen(true)} />
+          {added ? (
+            <Text variant="caption" colorClassName="text-success" accessibilityLiveRegion="polite">
+              {added}
+            </Text>
+          ) : null}
 
           <Text variant="heading" className="pt-2">
             Ingredients
@@ -214,6 +227,27 @@ export default function RecipeDetailScreen() {
           ) : null}
         </View>
       </ScrollView>
+      <AddToPlanSheet
+        visible={planOpen}
+        recipeTitle={recipe.title}
+        mealTypes={recipe.meal_types}
+        today={todayIso()}
+        weekStart={mondayOf(todayIso())}
+        saving={setSlot.isPending}
+        error={setSlot.error?.message}
+        onClose={() => setPlanOpen(false)}
+        onAdd={({ date, slot, servings }) =>
+          setSlot.mutate(
+            { date, slot, recipeId: recipe.id, servings, pinned: true },
+            {
+              onSuccess: () => {
+                setPlanOpen(false);
+                setAdded(`Added to your plan: ${SLOT_LABEL[slot]}, ${dayLabel(date)}.`);
+              },
+            },
+          )
+        }
+      />
     </SafeAreaView>
   );
 }

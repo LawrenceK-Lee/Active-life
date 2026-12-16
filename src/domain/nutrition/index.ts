@@ -8,3 +8,4 @@ export * from './diet';
 export * from './recommend';
 export * from './replan';
 export * from './week';
+export * from './planItems';

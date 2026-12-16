@@ -48,7 +48,12 @@
 - `src/data/exercisePick.ts` — library pick-mode handoff
 - `src/ui/train/` — BodyHeatMap, ExerciseImage, ExerciseDetailView, SessionExerciseCard, RestTimerBar, TrainingSettingsSheet, Sheet, ListRow, confirm
 - `supabase/migrations/…130000_training_prefs.sql`, `…130100_workout_session_title.sql` — profiles.training_level/equipment; workout_sessions.title
-- `app/(tabs)/eat.tsx` — Eat tab: Plan | Recipes segments (segment table)
+- `app/(tabs)/eat.tsx` — Eat tab: Plan | Recipes segments (opens on Plan)
+- `src/ui/eat/` — meal planner UI: WeekStrip, DayProgressCard, SlotRow, HintCard, Swap/RecipePicker/CustomEntry/SlotActions/AddToPlan sheets, ServingsStepper, MacrosCard (Settings), PlanView, format
+- `src/data/mealPlans.ts` — meal plan hooks: range query, suggest day/week, swap, eaten/skipped/custom, servings, finalise/unfinalise
+- `src/data/dayContext.ts` — useDayContext: targets + phase + season + training load for a date
+- `src/domain/nutrition/planItems.ts` — plan item ↔ engine mapping, day totals, pinned handling
+- `supabase/migrations/…160000_meal_planner.sql` — meal_plan_items.pinned, profiles.sex
 - `app/recipe/[id].tsx`, `app/recipe/edit.tsx` — recipe detail (servings, Show macros) + editor (ingredient lookup, tags, photo, manual macros)
 - `src/domain/nutrition/index.ts` — barrel for the nutrition engine
 - `src/domain/nutrition/targets.ts` — dailyTargets (Mifflin-St Jeor, goal/training/luteal adjustments, iron by cycle)

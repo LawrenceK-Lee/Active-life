@@ -13,6 +13,7 @@ import {
 } from '@/data';
 import { THEME_MODES, THEMES, useThemeStore, type ThemeMeta } from '@/theme';
 import { Button, Card, Chip, Screen, Text, Toggle } from '@/ui';
+import { MacrosCard } from '@/ui/eat/MacrosCard';
 
 const TILE = 52;
 
@@ -203,13 +204,7 @@ export default function SettingsScreen() {
 
       <CyclePartnerCard />
 
-      {/* Placeholder: macros settings arrive in task 4+. */}
-      <Card className="gap-1">
-        <Text variant="heading">Macros</Text>
-        <Text variant="caption" muted>
-          Coming soon.
-        </Text>
-      </Card>
+      <MacrosCard />
     </Screen>
   );
 }

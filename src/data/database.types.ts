@@ -164,6 +164,7 @@ export type Database = {
           custom_nutrients: Json | null;
           custom_text: string | null;
           id: string;
+          pinned: boolean;
           plan_id: string;
           recipe_id: string | null;
           servings: number;
@@ -177,6 +178,7 @@ export type Database = {
           custom_nutrients?: Json | null;
           custom_text?: string | null;
           id?: string;
+          pinned?: boolean;
           plan_id: string;
           recipe_id?: string | null;
           servings?: number;
@@ -189,6 +191,7 @@ export type Database = {
           custom_nutrients?: Json | null;
           custom_text?: string | null;
           id?: string;
+          pinned?: boolean;
           plan_id?: string;
           recipe_id?: string | null;
           servings?: number;
@@ -291,6 +294,7 @@ export type Database = {
           height_cm: number | null;
           id: string;
           onboarded_at: string | null;
+          sex: string | null;
           share_cycle: boolean;
           share_recipes: boolean;
           show_macros: boolean;
@@ -317,6 +321,7 @@ export type Database = {
           height_cm?: number | null;
           id: string;
           onboarded_at?: string | null;
+          sex?: string | null;
           share_cycle?: boolean;
           share_recipes?: boolean;
           show_macros?: boolean;
@@ -342,6 +347,7 @@ export type Database = {
           height_cm?: number | null;
           id?: string;
           onboarded_at?: string | null;
+          sex?: string | null;
           share_cycle?: boolean;
           share_recipes?: boolean;
           show_macros?: boolean;

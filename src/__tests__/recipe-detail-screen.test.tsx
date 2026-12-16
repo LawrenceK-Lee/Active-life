@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/theme';
 import RecipeDetailScreen from '../../app/recipe/[id]';
 
 const mockUpdateProfile = jest.fn();
+const mockSetSlot = jest.fn();
 const mockState = {
   uid: 'me',
   showMacros: false,
@@ -23,6 +24,11 @@ jest.mock('@/data', () => {
   const actual = jest.requireActual('@/data/recipes');
   return {
     totalMinutes: actual.totalMinutes,
+    todayIso: () => '2026-12-16',
+    mondayOf: () => '2026-12-14',
+    useMealPlanMutations: () => ({
+      setSlot: { mutate: mockSetSlot, isPending: false, error: null },
+    }),
     useSession: () => ({ session: { user: { id: mockState.uid } }, loading: false }),
     useRecipe: () => ({ isPending: false, isError: false, data: mockState.recipe }),
     useProfile: () => ({
@@ -78,6 +84,7 @@ function recipe(overrides: Partial<Recipe> = {}): Recipe {
 
 beforeEach(() => {
   mockUpdateProfile.mockReset();
+  mockSetSlot.mockReset();
   mockState.uid = 'me';
   mockState.showMacros = false;
   mockState.recipe = recipe();
@@ -121,7 +128,8 @@ describe('RecipeDetailScreen', () => {
   it('scales ingredient quantities with the servings stepper', async () => {
     await renderScreen();
     expect(screen.getByText('300 g')).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText('More servings'));
+    const more = screen.getAllByLabelText('More servings');
+    await fireEvent.press(more[more.length - 1]); // the sheet's stepper
     expect(screen.getByText('450 g')).toBeTruthy();
   });
 
@@ -139,9 +147,21 @@ describe('RecipeDetailScreen', () => {
     expect(screen.queryByText('Delete')).toBeNull();
   });
 
-  it('keeps Add to plan disabled for now', async () => {
+  it('Add to plan creates a pinned planned item for the chosen day, slot and servings', async () => {
+    mockState.recipe = recipe();
     await renderScreen();
-    expect(screen.getByRole('button', { name: 'Add to plan (soon)' })).toBeDisabled();
+    await fireEvent.press(screen.getByTestId('add-to-plan'));
+    // Defaults: today and the recipe's first meal type.
+    expect(screen.getByTestId('plan-slot-dinner').props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(screen.getByTestId('plan-day-2026-12-22'));
+    await fireEvent.press(screen.getByTestId('plan-slot-lunch'));
+    const more = screen.getAllByLabelText('More servings');
+    await fireEvent.press(more[more.length - 1]); // the sheet's stepper
+    await fireEvent.press(screen.getByTestId('add-to-plan-confirm'));
+    expect(mockSetSlot).toHaveBeenCalledWith(
+      { date: '2026-12-22', slot: 'lunch', recipeId: 'r1', servings: 1.5, pinned: true },
+      expect.anything(),
+    );
   });
 });
 

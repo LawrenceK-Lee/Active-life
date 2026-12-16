@@ -42,10 +42,16 @@ export interface RecipeBrowserProps {
   onOpen: (id: string) => void;
   /** Bottom padding so the last card clears a floating button. */
   bottomInset?: number;
+  /** Meal-type chips selected when the browser mounts (e.g. from a planner hint). */
+  initialMealTypes?: readonly MealType[];
 }
 
 /** Recipes segment of the Eat tab: search, filter chips and the card list. */
-export function RecipeBrowser({ onOpen, bottomInset = 0 }: RecipeBrowserProps) {
+export function RecipeBrowser({
+  onOpen,
+  bottomInset = 0,
+  initialMealTypes = [],
+}: RecipeBrowserProps) {
   const { colors } = useTheme();
   const { session } = useSession();
   const uid = session?.user.id;
@@ -54,7 +60,7 @@ export function RecipeBrowser({ onOpen, bottomInset = 0 }: RecipeBrowserProps) {
   const tagsQuery = useTags();
 
   const [search, setSearch] = useState('');
-  const [mealTypes, setMealTypes] = useState<MealType[]>([]);
+  const [mealTypes, setMealTypes] = useState<MealType[]>(() => [...initialMealTypes]);
   const [tags, setTags] = useState<string[]>([]);
   const [owner, setOwner] = useState<OwnerFilter>('both');
   const debouncedSearch = useDebouncedValue(search, 300);

@@ -3,7 +3,9 @@ import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button, Card, Text } from '@/ui';
+import type { MealType } from '@/data';
+import { Button } from '@/ui';
+import { PlanView } from '@/ui/eat/PlanView';
 import { RecipeBrowser } from '@/ui/recipes/RecipeBrowser';
 import { SegmentedControl } from '@/ui/recipes/SegmentedControl';
 
@@ -14,30 +16,29 @@ const SEGMENTS: readonly { key: EatSegment; label: string }[] = [
   { key: 'recipes', label: 'Recipes' },
 ];
 
-function PlanPlaceholder() {
-  return (
-    <View className="px-4 pt-3">
-      <Card className="gap-1">
-        <Text className="font-semibold">Meal planner coming soon</Text>
-        <Text variant="caption" muted>
-          Plan your week from your recipes here.
-        </Text>
-      </Card>
-    </View>
-  );
-}
-
 const ADD_BUTTON_SPACE = 72;
 
 export default function EatScreen() {
   const router = useRouter();
-  const [segment, setSegment] = useState<EatSegment>('recipes');
+  const [segment, setSegment] = useState<EatSegment>('plan');
+  // A planner hint's "Find a recipe" opens Recipes pre-filtered to its meal type.
+  const [recipeFilter, setRecipeFilter] = useState<{ key: number; mealTypes: MealType[] }>({
+    key: 0,
+    mealTypes: [],
+  });
 
-  // One renderer per segment; the meal planner (task 14) replaces PlanPlaceholder.
+  const showRecipes = (slot?: MealType) => {
+    setRecipeFilter((f) => ({ key: f.key + 1, mealTypes: slot ? [slot] : [] }));
+    setSegment('recipes');
+  };
+
+  // One renderer per segment.
   const body: Record<EatSegment, () => ReactNode> = {
-    plan: () => <PlanPlaceholder />,
+    plan: () => <PlanView onShowRecipes={showRecipes} />,
     recipes: () => (
       <RecipeBrowser
+        key={recipeFilter.key}
+        initialMealTypes={recipeFilter.mealTypes}
         onOpen={(id) => router.push({ pathname: '/recipe/[id]', params: { id } })}
         bottomInset={ADD_BUTTON_SPACE}
       />
