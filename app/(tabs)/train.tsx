@@ -9,9 +9,7 @@ import {
   useExerciseMap,
   useFinishedDates,
   useNow,
-  useSession,
   useWeekPlan,
-  useWorkoutStore,
   type TrainingPrefs,
 } from '@/data';
 import { PHASE_INFO } from '@/domain/cycle';
@@ -34,6 +32,7 @@ import {
   weekdayShort,
 } from '@/ui/train/labels';
 import { TrainingSettingsSheet } from '@/ui/train/TrainingSettingsSheet';
+import { useStartWorkout } from '@/ui/train/useStartWorkout';
 
 function ResumeBar() {
   const router = useRouter();
@@ -187,28 +186,16 @@ function prefsSummary(prefs: TrainingPrefs): string {
 
 export default function TrainScreen() {
   const router = useRouter();
-  const { session: auth } = useSession();
   const today = todayLocalIso();
   const weekStart = mondayOf(today);
   const { plan, prefs } = useWeekPlan(weekStart);
   const done = useFinishedDates(weekStart, addDays(weekStart, 6));
-  const active = useActiveSession();
-  const start = useWorkoutStore((s) => s.start);
+  const onStart = useStartWorkout();
   const [settingsOpen, setSettingsOpen] = useState(false);
   // Warm the exercise cache for names in the session and library.
   useExerciseMap();
 
   if (!prefs || !plan) return <LoadingScreen />;
-
-  const onStart = (input: StartInput) => {
-    if (!auth) return;
-    if (active) {
-      router.push('/workout/session');
-      return;
-    }
-    start(input, auth.user.id);
-    router.push('/workout/session');
-  };
 
   const day = suggestForDate(plan, today);
 

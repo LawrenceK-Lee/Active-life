@@ -3,8 +3,11 @@ import {
   checkHeightCm,
   checkUsername,
   checkWeightKg,
+  DEFAULT_TRAINING_DAYS,
   onboardingStepAllowed,
   onboardingToProfileUpdate,
+  profileGoalsForm,
+  profileGoalsPatch,
   resolveGate,
   usernameSchema,
   type OnboardingAnswers,
@@ -199,5 +202,78 @@ describe('countries', () => {
     expect(searchCountries('cote').map((c) => c.code)).toContain('CI');
     expect(searchCountries('gb').map((c) => c.code)).toEqual(['GB']);
     expect(countryName('au')).toBe('Australia');
+  });
+});
+
+describe('profile & goals form', () => {
+  const row = {
+    sex: 'female',
+    birth_year: 1994,
+    height_cm: 168,
+    weight_kg: 62.5,
+    goal: 'maintain',
+    activity_level: 'moderate',
+    diet_flags: ['vegetarian', 'unknown'],
+    country: 'AU',
+    training_days_per_week: 4,
+  };
+
+  it('maps a profile row to form values, dropping unknown values', () => {
+    expect(profileGoalsForm(row)).toEqual({
+      sex: 'female',
+      birthYear: '1994',
+      heightCm: '168',
+      weightKg: '62.5',
+      goal: 'maintain',
+      activityLevel: 'moderate',
+      dietFlags: ['vegetarian'],
+      country: 'AU',
+      trainingDays: 4,
+    });
+    const blank = profileGoalsForm({
+      ...row,
+      sex: 'other',
+      birth_year: null,
+      height_cm: null,
+      weight_kg: null,
+      goal: 'x',
+      activity_level: null,
+      diet_flags: null,
+      training_days_per_week: null,
+    });
+    expect(blank.sex).toBeNull();
+    expect(blank.goal).toBeNull();
+    expect(blank.heightCm).toBe('');
+    expect(blank.dietFlags).toEqual([]);
+    expect(blank.trainingDays).toBe(DEFAULT_TRAINING_DAYS);
+  });
+
+  it('round-trips to a profile update', () => {
+    const check = profileGoalsPatch(profileGoalsForm(row), 2026);
+    expect(check).toEqual({
+      ok: true,
+      patch: {
+        sex: 'female',
+        birth_year: 1994,
+        height_cm: 168,
+        weight_kg: 62.5,
+        goal: 'maintain',
+        activity_level: 'moderate',
+        diet_flags: ['vegetarian'],
+        country: 'AU',
+        training_days_per_week: 4,
+      },
+    });
+  });
+
+  it('clears empty numbers and reports out-of-range ones per field', () => {
+    const f = { ...profileGoalsForm(row), heightCm: '', weightKg: '500', birthYear: '2020' };
+    const check = profileGoalsPatch(f, 2026);
+    expect(check.ok).toBe(false);
+    if (!check.ok) {
+      expect(Object.keys(check.errors).sort()).toEqual(['birthYear', 'weightKg']);
+    }
+    const ok = profileGoalsPatch({ ...f, weightKg: '', birthYear: '' }, 2026);
+    expect(ok.ok && ok.patch.height_cm).toBeNull();
   });
 });

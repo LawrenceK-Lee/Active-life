@@ -15,6 +15,7 @@ import type { FinishPayload } from '@/domain/training/session';
 
 import { useSession } from './auth';
 import { usePhaseForState } from './cyclePhase';
+import { invalidateDayLog } from './dayLog';
 import type { Tables } from './database.types';
 import { useProfile } from './profile';
 import { getSupabase } from './supabase';
@@ -433,7 +434,11 @@ export function useSaveSession() {
       }
       return data.id;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: sessionsKey(uid) }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: sessionsKey(uid) }),
+        invalidateDayLog(queryClient, uid),
+      ]),
   });
 }
 

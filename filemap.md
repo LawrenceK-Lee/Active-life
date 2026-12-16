@@ -46,7 +46,7 @@
 - `src/data/workoutSession.ts` — persisted active-session Zustand store
 - `src/data/restNotifications.ts` — rest-end local notifications (no-op on web)
 - `src/data/exercisePick.ts` — library pick-mode handoff
-- `src/ui/train/` — BodyHeatMap, ExerciseImage, ExerciseDetailView, SessionExerciseCard, RestTimerBar, TrainingSettingsSheet, Sheet, ListRow, confirm
+- `src/ui/train/` — BodyHeatMap, ExerciseImage, ExerciseDetailView, SessionExerciseCard, RestTimerBar, TrainingSettingsSheet, Sheet, ListRow, confirm, useStartWorkout (shared by Train and Today)
 - `supabase/migrations/…130000_training_prefs.sql`, `…130100_workout_session_title.sql` — profiles.training_level/equipment; workout_sessions.title
 - `app/(tabs)/eat.tsx` — Eat tab: Plan | Recipes segments (opens on Plan)
 - `src/ui/eat/` — meal planner UI: WeekStrip, DayProgressCard, SlotRow, HintCard, Swap/RecipePicker/CustomEntry/SlotActions/AddToPlan sheets, ServingsStepper, MacrosCard (Settings), PlanView, format

@@ -53,4 +53,9 @@ export type CalendarMark = {
   phase?: Phase;
 };
 
-export type PhaseInfo = { label: string; shortAdvice: string };
+export type PhaseInfo = {
+  label: string;
+  shortAdvice: string;
+  /** One neutral, non-medical line for the Today phase card. */
+  tip: string;
+};

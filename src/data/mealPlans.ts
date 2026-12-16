@@ -33,6 +33,7 @@ import { useSession } from './auth';
 import { useCycleEnabled } from './cycle';
 import { usePhaseForState } from './cyclePhase';
 import { buildDayContext, recentRange, seedFor, type DayContext } from './dayContext';
+import { invalidateDayLog } from './dayLog';
 import type { Json } from './database.types';
 import { useProfile } from './profile';
 import { useRecipes } from './recipes';
@@ -358,7 +359,12 @@ export function useMealPlanMutations() {
   const qc = useQueryClient();
   const { session } = useSession();
   const uid = session?.user.id;
-  const invalidate = () => qc.invalidateQueries({ queryKey: mealPlanKeys.all(uid) });
+  // day_log carries the plan's kcal and finalised flag, so it refreshes with every plan change.
+  const invalidate = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: mealPlanKeys.all(uid) }),
+      invalidateDayLog(qc, uid),
+    ]);
 
   async function load(date: string) {
     const planId = await ensurePlan(date);

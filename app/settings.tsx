@@ -14,6 +14,7 @@ import {
 import { THEME_MODES, THEMES, useThemeStore, type ThemeMeta } from '@/theme';
 import { Button, Card, Chip, Screen, Text, Toggle } from '@/ui';
 import { MacrosCard } from '@/ui/eat/MacrosCard';
+import { ProfileGoalsCard } from '@/ui/settings/ProfileGoalsCard';
 
 const TILE = 52;
 
@@ -203,6 +204,8 @@ export default function SettingsScreen() {
       <AccountCard />
 
       <CyclePartnerCard />
+
+      <ProfileGoalsCard />
 
       <MacrosCard />
     </Screen>

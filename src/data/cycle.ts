@@ -6,6 +6,7 @@ import { predict, type CycleDayInput, type CycleSnapshot, type Flow } from '@/do
 
 import { useSession } from './auth';
 import type { Tables } from './database.types';
+import { invalidateDayLog } from './dayLog';
 import { useProfile } from './profile';
 import { getSupabase } from './supabase';
 import { todayIso } from './today';
@@ -103,7 +104,11 @@ export function useUpsertCycleDay() {
     onError: (_e, _day, context) => {
       if (context) queryClient.setQueryData(key, context.previous);
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        invalidateDayLog(queryClient, uid),
+      ]),
   });
 }
 
@@ -133,7 +138,11 @@ export function useDeleteCycleDay() {
     onError: (_e, _date, context) => {
       if (context) queryClient.setQueryData(key, context.previous);
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: key }),
+        invalidateDayLog(queryClient, uid),
+      ]),
   });
 }
 

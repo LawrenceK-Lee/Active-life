@@ -188,12 +188,17 @@ describe('calendarMarks', () => {
 });
 
 describe('PHASE_INFO', () => {
-  it('has a label and short advice for every phase', () => {
-    expect(PHASE_INFO).toEqual({
-      menstrual: { label: 'Menstrual', shortAdvice: 'Go easy today' },
-      follicular: { label: 'Follicular', shortAdvice: 'Energy building: good for progress' },
-      ovulatory: { label: 'Ovulatory', shortAdvice: 'Peak energy: warm up well' },
-      luteal: { label: 'Luteal', shortAdvice: 'Steady and moderate' },
+  it('has a label, short advice and a tip for every phase', () => {
+    expect(Object.fromEntries(Object.entries(PHASE_INFO).map(([k, v]) => [k, v.label]))).toEqual({
+      menstrual: 'Menstrual',
+      follicular: 'Follicular',
+      ovulatory: 'Ovulatory',
+      luteal: 'Luteal',
     });
+    expect(PHASE_INFO.menstrual.shortAdvice).toBe('Go easy today');
+    expect(PHASE_INFO.follicular.shortAdvice).toBe('Energy building: good for progress');
+    expect(PHASE_INFO.ovulatory.shortAdvice).toBe('Peak energy: warm up well');
+    expect(PHASE_INFO.luteal.shortAdvice).toBe('Steady and moderate');
+    for (const info of Object.values(PHASE_INFO)) expect(info.tip.length).toBeGreaterThan(0);
   });
 });
