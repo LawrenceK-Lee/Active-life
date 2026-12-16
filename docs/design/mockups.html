@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Life — Mockups (Sage)</title>
+<style>
+  :root{
+    --bg:#F6F3EE; --surface:#FFFFFF; --surface2:#EFEAE2; --border:#E3DCD1;
+    --text:#2F2A25; --muted:#7A7268; --primary:#7C9A7E; --primary-c:#FFFFFF;
+    --accent:#D08C60; --success:#6E9B72; --period:#C2665A; --fertile:#C9A24B;
+  }
+  body.dark{
+    --bg:#1C1F1B; --surface:#262A25; --surface2:#30352F; --border:#3A4038;
+    --text:#EDE8E0; --muted:#A39B90; --primary:#9DB89F; --primary-c:#1C1F1B;
+    --accent:#E0A27A; --success:#8DBA90; --period:#D9837A; --fertile:#DDBA6A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#D9D4CB;color:var(--text);padding:32px}
+  body.dark{background:#0d0f0c}
+  header{max-width:1400px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;color:#2F2A25}
+  body.dark header{color:#EDE8E0}
+  header h1{font-size:22px;margin:0}
+  header button{border:0;border-radius:999px;padding:8px 16px;background:#2F2A25;color:#fff;cursor:pointer}
+  .grid{display:flex;flex-wrap:wrap;gap:32px;max-width:1400px;margin:0 auto}
+  .item{display:flex;flex-direction:column;gap:8px}
+  .label{font-size:13px;font-weight:600;color:#5a5249}
+  body.dark .label{color:#A39B90}
+  .phone{width:320px;height:660px;background:var(--bg);border-radius:40px;border:10px solid #1a1a1a;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .status{height:28px;font-size:11px;display:flex;justify-content:space-between;padding:8px 20px 0;color:var(--muted)}
+  .content{flex:1;overflow:hidden;padding:8px 16px 0;display:flex;flex-direction:column;gap:12px}
+  .tabs{height:60px;background:var(--surface);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;font-size:10px;color:var(--muted)}
+  .tabs div{display:flex;flex-direction:column;align-items:center;gap:3px}
+  .tabs .on{color:var(--primary);font-weight:700}
+  .dot{width:20px;height:20px;border-radius:6px;background:currentColor;opacity:.25}
+  .tabs .on .dot{opacity:1}
+  h2{font-size:22px;margin:4px 0 0}
+  h3{font-size:15px;margin:0}
+  .muted{color:var(--muted);font-size:13px}
+  .card{background:var(--surface);border-radius:16px;padding:14px;border:1px solid var(--border)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--surface2);color:var(--text)}
+  .chip.on{background:var(--primary);color:var(--primary-c)}
+  .chip.acc{background:var(--accent);color:#fff}
+  .btn{background:var(--primary);color:var(--primary-c);border-radius:999px;padding:12px;text-align:center;font-weight:600;font-size:15px}
+  .btn.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+  .input{border:1.5px solid var(--border);border-radius:12px;padding:12px;font-size:15px;background:var(--surface)}
+  .input.ok{border-color:var(--success)}
+  .ok-t{color:var(--success);font-size:12px}
+  .bar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--primary)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center}
+  .cal span{padding:6px 0;border-radius:8px;position:relative}
+  .cal .h{color:var(--muted);font-weight:600}
+  .cal .p{background:var(--period);color:#fff}
+  .cal .pp{border:1.5px dashed var(--period)}
+  .cal .f{background:color-mix(in srgb,var(--fertile) 30%,transparent)}
+  .cal .t{outline:2px solid var(--primary)}
+  .cal .sel{background:var(--primary);color:var(--primary-c)}
+  .marks{display:flex;gap:2px;justify-content:center;margin-top:2px;height:4px}
+  .marks b{width:4px;height:4px;border-radius:50%}
+  .mw{background:var(--primary)} .mm{background:var(--accent)} .mp{background:var(--period)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:6px 4px;text-align:center}
+  th{color:var(--muted);font-weight:600;font-size:11px}
+  .check{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--border);display:inline-block}
+  .check.on{background:var(--success);border-color:var(--success)}
+  .img{background:var(--surface2);border-radius:12px;display:flex;align-items:flex-end;justify-content:flex-start;color:var(--muted);font-size:11px;padding:6px}
+  ol,ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
+  .slot{display:flex;gap:10px;align-items:center}
+  .thumb{width:44px;height:44px;border-radius:10px;background:var(--surface2);flex:none}
+  .macro{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+  .macro div{background:var(--surface2);border-radius:10px;padding:8px 0}
+  .macro b{display:block;font-size:15px}
+  .macro span{font-size:10px;color:var(--muted)}
+  .toggle{width:40px;height:24px;border-radius:12px;background:var(--primary);position:relative}
+  .toggle::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:11px;text-align:center}
+  .week div{padding:6px 0;border-radius:10px;background:var(--surface)}
+  .week .sel{background:var(--primary);color:var(--primary-c)}
+  .hint{border:1.5px dashed var(--accent);border-radius:12px;padding:10px;font-size:12px}
+  .timer{background:var(--accent);color:#fff;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+  .timer b{font-size:26px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <h1>Active Life — key screens · Sage palette</h1>
+  <button onclick="document.body.classList.toggle('dark')">Toggle light / dark</button>
+</header>
+<div class="grid">
+
+<!-- 1 Create username -->
+<div class="item"><div class="label">1 · Create username (after first sign-in)</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="content" style="padding-top:40px;gap:16px">
+  <h2>Pick a username</h2>
+  <div class="muted">This is how your partner finds you and how your recipes are labelled. You can't skip this step.</div>
+  <div>
+    <div class="input ok">@sage.lifter</div>
+    <div class="ok-t" style="margin-top:6px">✓ Available</div>
+  </div>
+  <div class="muted" style="font-size:12px">3–20 characters · letters, numbers, _ and .</div>
+  <div style="flex:1"></div>
+  <div class="btn" style="margin-bottom:24px">Continue</div>
+</div></div></div>
+
+<!-- 2 Today -->
+<div class="item"><div class="label">2 · Today</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="content">
+  <div class="row"><div><div class="muted">Tuesday 16 Dec</div><h2>Morning, Lia</h2></div><div class="avatar">L</div></div>
+  <div class="card" style="background:var(--period);color:#fff;border:0">
+    <div class="row"><div><div style="font-size:12px;opacity:.85">Menstrual phase · day 2</div><h3 style="font-size:17px">Go easy today</h3></div><div style="font-size:26px">◔</div></div>
+    <div style="font-size:12px;margin-top:6px;opacity:.9">Iron-rich meals and lighter training are suggested.</div>
+  </div>
+  <div class="card">
+    <div class="row"><h3>Today's workout</h3><span class="chip">Suggested</span></div>
+    <div class="muted" style="margin:4px 0 10px">Lower body · light · 35 min · 5 exercises</div>
+    <div class="btn">Start workout</div>
+  </div>
+  <div class="card">
+    <div class="row"><h3>Meals</h3><span class="muted">1,240 / 1,950 kcal</span></div>
+    <div class="bar" style="margin:8px 0"><i style="width:64%"></i></div>
+    <div class="slot"><div class="thumb"></div><div style="flex:1"><div style="font-size:13px;font-weight:600">Spinach &amp; lentil dhal</div><div class="muted" style="font-size:11px">Lunch · 9 mg iron</div></div><span class="check on"></span></div>
+  </div>
+  <div class="card" style="padding:10px 14px"><div class="row"><span class="muted">Partner · @sam.cooks</span><span class="chip">Luteal · day 22</span></div></div>
+</div>
+<div class="tabs"><div class="on"><i class="dot"></i>Today</div><div><i class="dot"></i>Cycle</div><div><i class="dot"></i>Train</div><div><i class="dot"></i>Eat</div><div><i class="dot"></i>Calendar</div></div>
+</div></div>
+
+<!-- 3 Cycle -->
+<div class="item"><div class="label">3 · Cycle + log sheet</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="content">
+  <h2>Cycle</h2>
+  <div class="card" style="display:flex;align-items:center;gap:14px">
+    <svg width="96" height="96" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="var(--surface2)" stroke-width="12"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="var(--period)" stroke-width="12" stroke-dasharray="45 251" transform="rotate(-90 50 50)"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="var(--fertile)" stroke-width="12" stroke-dasharray="27 251" stroke-dashoffset="-108" transform="rotate(-90 50 50)"/>
+      <text x="50" y="47" text-anchor="middle" font-size="20" font-weight="700" fill="var(--text)">2</text>
+      <text x="50" y="63" text-anchor="middle" font-size="10" fill="var(--muted)">of ~29</text>
+    </svg>
+    <div><h3>Menstrual</h3><div class="muted">Fertile window in ~9 days</div><div class="muted">Next period ~13 Jan</div></div>
+  </div>
+  <div class="card" style="gap:10px;display:flex;flex-direction:column">
+    <div class="row"><h3>Log · Today</h3><span class="muted">16 Dec</span></div>
+    <div class="muted" style="font-size:12px">Flow</div>
+    <div class="chips"><span class="chip">None</span><span class="chip">Spotting</span><span class="chip">Light</span><span class="chip on">Medium</span><span class="chip">Heavy</span></div>
+    <div class="muted" style="font-size:12px">Symptoms</div>
+    <div class="chips"><span class="chip on">Cramps</span><span class="chip">Headache</span><span class="chip on">Bloating</span><span class="chip">Back pain</span><span class="chip">Acne</span><span class="chip">+</span></div>
+    <div class="muted" style="font-size:12px">Mood</div>
+    <div class="chips"><span class="chip">Calm</span><span class="chip on">Tired</span><span class="chip">Irritable</span><span class="chip">Happy</span><span class="chip">Anxious</span></div>
+    <div class="btn">Save</div>
+  </div>
+  <div class="muted" style="font-size:11px;text-align:center">Predictions are estimates and not medical or contraceptive advice.</div>
+</div>
+<div class="tabs"><div><i class="dot"></i>Today</div><div class="on"><i class="dot"></i>Cycle</div><div><i class="dot"></i>Train</div><div><i class="dot"></i>Eat</div><div><i class="dot"></i>Calendar</div></div>
+</div></div>
+
+<!-- 4 Workout session -->
+<div class="item"><div class="label">4 · Workout session (timer + heat map)</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="content">
+  <div class="row"><div><div class="muted">Lower body · light</div><h2>24:10</h2></div><div class="btn" style="padding:8px 16px;font-size:13px">Finish</div></div>
+  <div class="timer"><div><div style="font-size:11px;opacity:.9">Rest</div><b>1:12</b></div><div class="chips"><span class="chip" style="background:rgba(255,255,255,.25);color:#fff">−15s</span><span class="chip" style="background:rgba(255,255,255,.25);color:#fff">+15s</span><span class="chip" style="background:#fff;color:var(--accent)">Skip</span></div></div>
+  <div class="card">
+    <div class="row"><h3>Goblet Squat</h3><span class="muted">ⓘ</span></div>
+    <table><tr><th>SET</th><th>PREV</th><th>KG</th><th>REPS</th><th></th></tr>
+      <tr><td>1</td><td class="muted">16×10</td><td>16</td><td>10</td><td><span class="check on"></span></td></tr>
+      <tr><td>2</td><td class="muted">16×10</td><td>16</td><td>10</td><td><span class="check on"></span></td></tr>
+      <tr><td>3</td><td class="muted">16×8</td><td>16</td><td>—</td><td><span class="check"></span></td></tr></table>
+    <div class="muted" style="text-align:center;font-size:12px">+ Add set</div>
+  </div>
+  <div class="card row">
+    <svg width="120" height="150" viewBox="0 0 120 150">
+      <g fill="var(--surface2)">
+        <circle cx="30" cy="14" r="9"/><rect x="18" y="26" width="24" height="40" rx="8"/>
+        <rect x="8" y="28" width="8" height="34" rx="4"/><rect x="44" y="28" width="8" height="34" rx="4"/>
+        <rect x="19" y="68" width="10" height="60" rx="5"/><rect x="31" y="68" width="10" height="60" rx="5"/>
+        <circle cx="90" cy="14" r="9"/><rect x="78" y="26" width="24" height="40" rx="8"/>
+        <rect x="68" y="28" width="8" height="34" rx="4"/><rect x="104" y="28" width="8" height="34" rx="4"/>
+        <rect x="79" y="68" width="10" height="60" rx="5"/><rect x="91" y="68" width="10" height="60" rx="5"/>
+      </g>
+      <rect x="19" y="70" width="10" height="28" rx="5" fill="var(--accent)"/><rect x="31" y="70" width="10" height="28" rx="5" fill="var(--accent)"/>
+      <rect x="79" y="66" width="22" height="14" rx="6" fill="var(--accent)"/>
+      <rect x="79" y="82" width="10" height="22" rx="5" fill="var(--accent)" opacity=".55"/><rect x="91" y="82" width="10" height="22" rx="5" fill="var(--accent)" opacity=".55"/>
+      <rect x="19" y="106" width="10" height="18" rx="5" fill="var(--accent)" opacity=".3"/><rect x="31" y="106" width="10" height="18" rx="5" fill="var(--accent)" opacity=".3"/>
+      <text x="30" y="146" text-anchor="middle" font-size="9" fill="var(--muted)">Front</text><text x="90" y="146" text-anchor="middle" font-size="9" fill="var(--muted)">Back</text>
+    </svg>
+    <div style="font-size:12px;line-height:1.7"><b>Targets</b><br><span style="color:var(--accent)">■</span> Quads, glutes<br><span style="color:var(--accent);opacity:.55">■</span> Hamstrings<br><span style="color:var(--accent);opacity:.3">■</span> Calves</div>
+  </div>
+</div>
+<div class="tabs"><div><i class="dot"></i>Today</div><div><i class="dot"></i>Cycle</div><div class="on"><i class="dot"></i>Train</div><div><i class="dot"></i>Eat</div><div><i class="dot"></i>Calendar</div></div>
+</div></div>
+
+<!-- 5 Exercise detail -->
+<div class="item"><div class="label">5 · Exercise detail</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="content">
+  <div class="muted">‹ Library</div>
+  <h2>Barbell Romanian Deadlift</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="img" style="height:120px">Start</div><div class="img" style="height:120px">End</div>
+  </div>
+  <div class="chips"><span class="chip acc">Hamstrings</span><span class="chip">Glutes</span><span class="chip">Lower back</span><span class="chip">Barbell</span><span class="chip">Intermediate</span></div>
+  <div class="card" style="padding:12px">
+    <h3>How to do it</h3>
+    <ol><li>Stand tall holding the bar at hip height, feet hip-width.</li><li>Push hips back, keeping the bar close to your legs.</li><li>Lower until you feel a hamstring stretch.</li><li>Drive hips forward to stand back up.</li></ol>
+  </div>
+  <div class="card" style="padding:12px">
+    <h3>Form cues</h3>
+    <ul><li>Soft knees, not locked</li><li>Neutral spine, chest proud</li><li>Bar stays in contact with thighs</li></ul>
+    <h3 style="margin-top:8px">Common mistakes</h3>
+    <ul><li>Rounding the lower back</li><li>Turning it into a squat</li></ul>
+  </div>
+  <div class="muted" style="font-size:11px">Use a weight you can control; stop if you feel pain.</div>
+</div></div></div>
+
+<!-- 6 Recipe detail -->
+<div class="item"><div class="label">6 · Recipe detail (macros toggle)</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="img" style="height:150px;border-radius:0;margin:0">Photo</div>
+<div class="content">
+  <div><h2>Beef &amp; Broccoli Stir-fry</h2><div class="muted">by @sam.cooks · 25 min</div></div>
+  <div class="chips"><span class="chip">dinner</span><span class="chip">asian</span><span class="chip acc">high-iron</span><span class="chip">high-protein</span></div>
+  <div class="card row" style="padding:10px 14px"><span style="font-size:14px">Servings</span><div class="chips"><span class="chip">−</span><b>2</b><span class="chip">+</span></div></div>
+  <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:10px">
+    <div class="row"><h3>Show macros</h3><div class="toggle"></div></div>
+    <div class="macro"><div><b>520</b><span>kcal</span></div><div><b>42g</b><span>protein</span></div><div><b>38g</b><span>carbs</span></div><div><b>19g</b><span>fat</span></div><div><b>6.1</b><span>iron mg</span></div></div>
+    <div class="muted" style="font-size:11px">Per serving · AFCD (Australia)</div>
+  </div>
+  <div class="row"><div class="btn ghost" style="flex:1">Ingredients</div><div class="btn" style="flex:1">Add to plan</div></div>
+</div></div></div>
+
+<!-- 7 Weekly meal planner -->
+<div class="item"><div class="label">7 · Eat · weekly planner</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="content">
+  <div class="row"><h2>Eat</h2><div class="chips"><span class="chip on">Plan</span><span class="chip">Recipes</span></div></div>
+  <div class="week"><div>M<br>15</div><div class="sel">T<br>16</div><div>W<br>17</div><div>T<br>18</div><div>F<br>19</div><div>S<br>20</div><div>S<br>21</div></div>
+  <div class="card" style="padding:10px 14px">
+    <div class="row" style="font-size:12px"><span>1,240 / 1,950 kcal</span><span class="muted">P 86/110 · Fe 11/18</span></div>
+    <div class="bar" style="margin-top:6px"><i style="width:64%"></i></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:10px;padding:12px">
+    <div class="slot"><div class="thumb"></div><div style="flex:1"><div class="muted" style="font-size:11px">Breakfast</div><div style="font-size:13px;font-weight:600">Overnight oats</div></div><span class="chip" style="font-size:10px">Skipped</span></div>
+    <div class="slot"><div class="thumb"></div><div style="flex:1"><div class="muted" style="font-size:11px">Lunch</div><div style="font-size:13px;font-weight:600">Spinach &amp; lentil dhal</div></div><span class="check on"></span></div>
+    <div class="slot"><div class="thumb"></div><div style="flex:1"><div class="muted" style="font-size:11px">Dinner · suggested</div><div style="font-size:13px;font-weight:600">Beef &amp; broccoli stir-fry</div></div><span class="muted">⇄</span></div>
+    <div class="hint"><b>Snack:</b> no recipe fits. Find a ~250 kcal snack with ~20 g protein (e.g. Greek yoghurt, edamame, tuna).</div>
+  </div>
+  <div class="row"><div class="btn ghost" style="flex:1;font-size:13px">Suggest my day</div><div class="btn" style="flex:1;font-size:13px">Finalise day</div></div>
+</div>
+<div class="tabs"><div><i class="dot"></i>Today</div><div><i class="dot"></i>Cycle</div><div><i class="dot"></i>Train</div><div class="on"><i class="dot"></i>Eat</div><div><i class="dot"></i>Calendar</div></div>
+</div></div>
+
+<!-- 8 Calendar -->
+<div class="item"><div class="label">8 · Calendar</div>
+<div class="phone"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="content">
+  <div class="row"><h2>December</h2><span class="muted">‹ ›</span></div>
+  <div class="cal">
+    <span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span>
+    <span>1<div class="marks"><b class="mw"></b><b class="mm"></b></div></span><span>2<div class="marks"><b class="mm"></b></div></span><span>3<div class="marks"><b class="mw"></b><b class="mm"></b></div></span><span>4<div class="marks"></div></span><span class="f">5<div class="marks"><b class="mw"></b></div></span><span class="f">6<div class="marks"><b class="mm"></b></div></span><span class="f">7<div class="marks"></div></span>
+    <span>8<div class="marks"><b class="mw"></b><b class="mm"></b></div></span><span>9<div class="marks"><b class="mm"></b></div></span><span>10<div class="marks"><b class="mw"></b></div></span><span>11<div class="marks"><b class="mm"></b></div></span><span>12<div class="marks"><b class="mw"></b><b class="mm"></b></div></span><span>13<div class="marks"></div></span><span>14<div class="marks"><b class="mm"></b></div></span>
+    <span class="p">15<div class="marks"><b class="mm"></b></div></span><span class="p t">16<div class="marks"></div></span><span class="pp">17<div class="marks"></div></span><span class="pp">18<div class="marks"></div></span><span class="pp">19<div class="marks"></div></span><span>20<div class="marks"></div></span><span>21<div class="marks"></div></span>
+    <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+  </div>
+  <div class="chips" style="font-size:11px;gap:12px;color:var(--muted)"><span>● <span style="color:var(--primary)">workout</span></span><span>● <span style="color:var(--accent)">meals finalised</span></span><span style="color:var(--period)">■ period</span><span style="color:var(--fertile)">■ fertile</span></div>
+  <div class="card" style="padding:12px">
+    <h3>Fri 12 Dec</h3>
+    <div class="slot" style="margin-top:8px"><span style="color:var(--primary)">●</span><div style="flex:1;font-size:13px">Upper body · 48 min · 14 sets</div><span class="muted">›</span></div>
+    <div class="slot" style="margin-top:6px"><span style="color:var(--accent)">●</span><div style="flex:1;font-size:13px">Meals finalised · 1,980 kcal · P 118 g</div><span class="muted">›</span></div>
+    <div class="slot" style="margin-top:6px"><span style="color:var(--muted)">●</span><div style="flex:1;font-size:13px">Luteal · day 26 · tired</div></div>
+  </div>
+</div>
+<div class="tabs"><div><i class="dot"></i>Today</div><div><i class="dot"></i>Cycle</div><div><i class="dot"></i>Train</div><div><i class="dot"></i>Eat</div><div class="on"><i class="dot"></i>Calendar</div></div>
+</div></div>
+
+</div>
+</body>
+</html>
