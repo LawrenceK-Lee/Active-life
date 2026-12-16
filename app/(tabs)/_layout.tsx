@@ -2,6 +2,8 @@ import { Link } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { Pressable, Text } from 'react-native';
 
+import { useCycleEnabled } from '@/data';
+import { visibleTabs } from '@/domain/tabs';
 import { useTheme } from '@/theme';
 
 function SettingsHeaderButton() {
@@ -23,6 +25,8 @@ function SettingsHeaderButton() {
 export default function TabsLayout() {
   // The tab bar and headers can't take className, so they read raw theme colours.
   const { colors } = useTheme();
+  // SPEC §9a: with cycle tracking off the Cycle tab is hidden (the route still explains itself).
+  const showCycle = visibleTabs(useCycleEnabled()).includes('cycle');
   return (
     <Tabs
       screenOptions={{
@@ -40,7 +44,7 @@ export default function TabsLayout() {
         name="index"
         options={{ title: 'Today', headerRight: () => <SettingsHeaderButton /> }}
       />
-      <Tabs.Screen name="cycle" options={{ title: 'Cycle' }} />
+      <Tabs.Screen name="cycle" options={{ title: 'Cycle', href: showCycle ? undefined : null }} />
       <Tabs.Screen name="train" options={{ title: 'Train' }} />
       <Tabs.Screen name="eat" options={{ title: 'Eat' }} />
       <Tabs.Screen name="calendar" options={{ title: 'Calendar' }} />

@@ -3,15 +3,43 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import SettingsScreen from '../../app/settings';
 import { DEFAULT_THEME, ThemeProvider, useThemeStore } from '@/theme';
 
+const mockUpdate = jest.fn();
+let mockCycleEnabled = true;
+
 jest.mock('@/data', () => ({
   useSession: () => ({ session: { user: { id: 'u1', email: 'lia@example.com' } }, loading: false }),
-  useProfile: () => ({ data: { username: 'sage.lifter' } }),
+  useProfile: () => ({ data: { username: 'sage.lifter', show_partner_cycle: true } }),
+  useCycleEnabled: () => mockCycleEnabled,
+  useUpdateProfile: () => ({ mutate: mockUpdate, isPending: false, error: null }),
   signOut: jest.fn(() => Promise.resolve()),
 }));
 
 describe('SettingsScreen', () => {
   beforeEach(() => {
     useThemeStore.setState(DEFAULT_THEME);
+    mockUpdate.mockClear();
+    mockCycleEnabled = true;
+  });
+
+  it('shows the cycle & partner toggles and turns tracking off via the profile only', async () => {
+    await render(
+      <ThemeProvider>
+        <SettingsScreen />
+      </ThemeProvider>,
+    );
+    expect(
+      screen.getByText('Off hides the Cycle tab and all period info. Your data is kept.'),
+    ).toBeTruthy();
+    expect(screen.getByText("Your partner's phase card on Today")).toBeTruthy();
+    expect(screen.getByText('Coming soon')).toBeTruthy();
+    const cycle = screen.getByTestId('toggle-cycle-tracking');
+    expect(cycle.props.value).toBe(true);
+    expect(screen.getByTestId('toggle-show-partner-cycle').props.value).toBe(true);
+
+    await fireEvent(cycle, 'valueChange', false);
+    expect(mockUpdate).toHaveBeenCalledWith({ cycle_tracking: false });
+    await fireEvent(screen.getByTestId('toggle-show-partner-cycle'), 'valueChange', false);
+    expect(mockUpdate).toHaveBeenCalledWith({ show_partner_cycle: false });
   });
 
   it('renders the three theme tiles and the mode chips', async () => {

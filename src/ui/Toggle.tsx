@@ -1,4 +1,4 @@
-import { Switch } from 'react-native';
+import { Switch, type SwitchProps } from 'react-native';
 
 import { useTheme } from '../theme/ThemeProvider';
 
@@ -32,6 +32,8 @@ export function Toggle({
       trackColor={{ false: colors.border, true: colors.primary }}
       thumbColor={colors.surface}
       ios_backgroundColor={colors.border}
+      // react-native-web colours the "on" thumb with its own default teal unless told otherwise.
+      {...({ activeThumbColor: colors.surface } as Partial<SwitchProps>)}
     />
   );
 }

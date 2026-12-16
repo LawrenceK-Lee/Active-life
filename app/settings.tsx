@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import Svg, { Polygon } from 'react-native-svg';
 
-import { signOut, useProfile, useSession } from '@/data';
+import { signOut, useCycleEnabled, useProfile, useSession, useUpdateProfile } from '@/data';
 import { THEME_MODES, THEMES, useThemeStore, type ThemeMeta } from '@/theme';
-import { Button, Card, Chip, Screen, Text } from '@/ui';
+import { Button, Card, Chip, Screen, Text, Toggle } from '@/ui';
 
 const TILE = 52;
 
@@ -73,6 +73,82 @@ function AccountCard() {
   );
 }
 
+function SettingRow({
+  title,
+  caption,
+  children,
+}: {
+  title: string;
+  caption?: string;
+  children: ReactNode;
+}) {
+  return (
+    <View className="flex-row items-center gap-3">
+      <View className="flex-1 gap-0.5">
+        <Text className="font-semibold">{title}</Text>
+        {caption ? (
+          <Text variant="caption" muted>
+            {caption}
+          </Text>
+        ) : null}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+function CyclePartnerCard() {
+  const cycleEnabled = useCycleEnabled();
+  const { data: profile } = useProfile();
+  // One mutation per toggle, so each shows its own pending value while saving.
+  const cycleUpdate = useUpdateProfile();
+  const partnerUpdate = useUpdateProfile();
+  const cycleValue = cycleUpdate.isPending
+    ? (cycleUpdate.variables.cycle_tracking ?? cycleEnabled)
+    : cycleEnabled;
+  const showPartner = profile?.show_partner_cycle ?? false;
+  const partnerValue = partnerUpdate.isPending
+    ? (partnerUpdate.variables.show_partner_cycle ?? showPartner)
+    : showPartner;
+  const error = cycleUpdate.error?.message ?? partnerUpdate.error?.message;
+
+  return (
+    <Card className="gap-3">
+      <Text variant="heading">Cycle & partner</Text>
+      <SettingRow
+        title="Cycle tracking"
+        caption="Off hides the Cycle tab and all period info. Your data is kept."
+      >
+        {/* Turning tracking off only flips the profile flag: cycle_days are never deleted. */}
+        <Toggle
+          testID="toggle-cycle-tracking"
+          accessibilityLabel="Cycle tracking"
+          value={cycleValue}
+          onValueChange={(v) => cycleUpdate.mutate({ cycle_tracking: v })}
+        />
+      </SettingRow>
+      <SettingRow title="Show partner's cycle" caption="Your partner's phase card on Today">
+        <Toggle
+          testID="toggle-show-partner-cycle"
+          accessibilityLabel="Show partner's cycle"
+          value={partnerValue}
+          onValueChange={(v) => partnerUpdate.mutate({ show_partner_cycle: v })}
+        />
+      </SettingRow>
+      <SettingRow title="Partner">
+        <Text variant="caption" muted>
+          Coming soon
+        </Text>
+      </SettingRow>
+      {error ? (
+        <Text variant="caption" colorClassName="text-danger" accessibilityLiveRegion="polite">
+          {error}
+        </Text>
+      ) : null}
+    </Card>
+  );
+}
+
 export default function SettingsScreen() {
   const themeId = useThemeStore((s) => s.themeId);
   const mode = useThemeStore((s) => s.mode);
@@ -107,13 +183,7 @@ export default function SettingsScreen() {
 
       <AccountCard />
 
-      {/* Placeholder: cycle tracking, partner's cycle and partner settings arrive in tasks 6/15. */}
-      <Card className="gap-1">
-        <Text variant="heading">Cycle & partner</Text>
-        <Text variant="caption" muted>
-          Coming soon.
-        </Text>
-      </Card>
+      <CyclePartnerCard />
 
       {/* Placeholder: macros settings arrive in task 4+. */}
       <Card className="gap-1">
