@@ -4,6 +4,7 @@ export { Card, type CardProps } from './Card';
 export { Chip, type ChipProps } from './Chip';
 export { CodeEntry, type CodeEntryProps } from './CodeEntry';
 export { Input, type InputProps } from './Input';
+export { PasswordChecklist, type PasswordChecklistProps } from './PasswordChecklist';
 export { Screen, type ScreenProps } from './Screen';
 export { Text, type TextProps, type TextVariant } from './Text';
 export { Toggle, type ToggleProps } from './Toggle';

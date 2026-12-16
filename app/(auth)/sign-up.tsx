@@ -3,9 +3,8 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { resendSignUpCode, signUpWithPassword, verifySignUpCode } from '@/data';
-import { Button, Card, CodeEntry, Input, Screen, Text } from '@/ui';
-
-const MIN_PASSWORD = 6;
+import { checkPassword } from '@/domain/password';
+import { Button, Card, CodeEntry, Input, PasswordChecklist, Screen, Text } from '@/ui';
 
 export default function SignUpScreen() {
   const [email, setEmail] = useState('');
@@ -17,10 +16,7 @@ export default function SignUpScreen() {
   const [code, setCode] = useState('');
 
   const emailOk = /\S+@\S+\.\S+/.test(email.trim());
-  const passwordError =
-    password.length > 0 && password.length < MIN_PASSWORD
-      ? `At least ${MIN_PASSWORD} characters`
-      : undefined;
+  const passwordOk = checkPassword(password).ok;
 
   const run = async (action: () => Promise<void>) => {
     setBusy(true);
@@ -79,12 +75,12 @@ export default function SignUpScreen() {
               secureTextEntry
               autoComplete="new-password"
               textContentType="newPassword"
-              error={passwordError}
             />
+            <PasswordChecklist password={password} />
             <Button
               label="Sign up"
               loading={busy}
-              disabled={!emailOk || password.length < MIN_PASSWORD}
+              disabled={!emailOk || !passwordOk}
               onPress={submit}
             />
           </>

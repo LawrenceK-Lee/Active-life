@@ -22,12 +22,13 @@ jest.mock('@/data/supabase', () => ({
 }));
 
 const EMAIL = 'new@example.com';
+const PASSWORD = 'Secret123';
 const METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-async function renderAndSignUp() {
+async function renderScreen() {
   await render(
     <SafeAreaProvider initialMetrics={METRICS}>
       <ThemeProvider>
@@ -35,8 +36,12 @@ async function renderAndSignUp() {
       </ThemeProvider>
     </SafeAreaProvider>,
   );
+}
+
+async function renderAndSignUp() {
+  await renderScreen();
   await fireEvent.changeText(screen.getByLabelText('Email'), EMAIL);
-  await fireEvent.changeText(screen.getByLabelText('Password'), 'secret123');
+  await fireEvent.changeText(screen.getByLabelText('Password'), PASSWORD);
   await fireEvent.press(screen.getByRole('button', { name: 'Sign up' }));
 }
 
@@ -49,7 +54,7 @@ describe('SignUpScreen without a session (email confirmation on)', () => {
 
   it('shows the code entry for the email it was sent to', async () => {
     await renderAndSignUp();
-    expect(mockSignUp).toHaveBeenCalledWith({ email: EMAIL, password: 'secret123' });
+    expect(mockSignUp).toHaveBeenCalledWith({ email: EMAIL, password: PASSWORD });
     expect(screen.getByText('Check your email')).toBeTruthy();
     expect(screen.getByText(`We sent a 6-digit code to ${EMAIL}.`)).toBeTruthy();
     expect(screen.getByLabelText('6-digit code')).toBeTruthy();
@@ -82,5 +87,85 @@ describe('SignUpScreen without a session (email confirmation on)', () => {
     await renderAndSignUp();
     await fireEvent.press(screen.getByRole('button', { name: 'Resend code' }));
     expect(mockResend).toHaveBeenCalledWith({ type: 'signup', email: EMAIL });
+  });
+});
+
+const signUpDisabled = () =>
+  screen.getByRole('button', { name: 'Sign up' }).props.accessibilityState?.disabled;
+
+describe('SignUpScreen password checklist', () => {
+  beforeEach(() => {
+    mockSignUp.mockReset().mockResolvedValue({ data: { session: {}, user: {} }, error: null });
+  });
+
+  it('shows every rule as not met before typing', async () => {
+    await renderScreen();
+    for (const label of [
+      'At least 8 characters',
+      'A lowercase letter',
+      'An uppercase letter',
+      'A number',
+    ]) {
+      expect(screen.getByLabelText(`${label}, not met`)).toBeTruthy();
+    }
+  });
+
+  it('flips rows live as the password changes', async () => {
+    await renderScreen();
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'abc');
+    expect(screen.getByLabelText('A lowercase letter, met')).toBeTruthy();
+    expect(screen.getByLabelText('An uppercase letter, not met')).toBeTruthy();
+    expect(screen.getByLabelText('At least 8 characters, not met')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'Abcdefg1');
+    expect(screen.getByLabelText('At least 8 characters, met')).toBeTruthy();
+    expect(screen.getByLabelText('An uppercase letter, met')).toBeTruthy();
+    expect(screen.getByLabelText('A number, met')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'Abcdefgh');
+    expect(screen.getByLabelText('A number, not met')).toBeTruthy();
+  });
+
+  it('keeps Sign up disabled until the email is valid and every rule is met', async () => {
+    await renderScreen();
+    expect(signUpDisabled()).toBe(true);
+    await fireEvent.changeText(screen.getByLabelText('Email'), EMAIL);
+    expect(signUpDisabled()).toBe(true);
+    await fireEvent.changeText(screen.getByLabelText('Password'), 'abcdefg1');
+    expect(signUpDisabled()).toBe(true);
+    await fireEvent.changeText(screen.getByLabelText('Password'), PASSWORD);
+    expect(signUpDisabled()).toBe(false);
+    await fireEvent.changeText(screen.getByLabelText('Email'), 'not-an-email');
+    expect(signUpDisabled()).toBe(true);
+  });
+
+  it('shows a friendly message for a server weak_password error', async () => {
+    mockSignUp.mockResolvedValue({
+      data: { session: null, user: null },
+      error: {
+        name: 'AuthWeakPasswordError',
+        code: 'weak_password',
+        status: 422,
+        reasons: ['characters'],
+        message:
+          'Password should contain at least one character of each: abcdefghijklmnopqrstuvwxyz, ABCDEFGHIJKLMNOPQRSTUVWXYZ, 0123456789.',
+      },
+    });
+    await renderAndSignUp();
+    expect(
+      screen.getByText('Password needs a lowercase letter, an uppercase letter and a number.'),
+    ).toBeTruthy();
+    expect(screen.queryByText('Check your email')).toBeNull();
+  });
+
+  it('shows a friendly message when the account already exists', async () => {
+    mockSignUp.mockResolvedValue({
+      data: { session: null, user: null },
+      error: { code: 'user_already_exists', status: 422, message: 'User already registered' },
+    });
+    await renderAndSignUp();
+    expect(
+      screen.getByText('An account with this email already exists. Try signing in.'),
+    ).toBeTruthy();
   });
 });

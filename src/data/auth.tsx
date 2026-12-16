@@ -2,6 +2,8 @@ import type { Session } from '@supabase/supabase-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
+import { weakPasswordMessage } from '@/domain/password';
+
 import { useOnboardingStore } from './onboardingStore';
 import { getSupabase, type TypedSupabaseClient } from './supabase';
 
@@ -68,17 +70,43 @@ export function useSession(): SessionState {
 // Auth helpers. Each throws an Error with a user-facing message on failure.
 // ---------------------------------------------------------------------------
 
-function friendlyAuthError(message: string): string {
+export interface AuthErrorLike {
+  message: string;
+  code?: string;
+  status?: number;
+  /** Present on `AuthWeakPasswordError` (e.g. 'length', 'characters', 'pwned'). */
+  reasons?: readonly string[];
+}
+
+/** Maps a Supabase auth error to a user-facing message. */
+export function friendlyAuthError(error: AuthErrorLike): string {
+  const { message, code } = error;
   const m = message.toLowerCase();
-  if (m.includes('invalid login credentials')) return 'Wrong email or password.';
-  if (m.includes('already registered')) return 'An account with this email already exists.';
+  if (code === 'weak_password' || error.reasons) {
+    return weakPasswordMessage(message, error.reasons);
+  }
+  if (code === 'invalid_credentials' || m.includes('invalid login credentials')) {
+    return 'Email or password is incorrect.';
+  }
   if (
-    (m.includes('token') || m.includes('otp')) &&
-    (m.includes('expired') || m.includes('invalid'))
+    code === 'user_already_exists' ||
+    code === 'email_exists' ||
+    m.includes('already registered')
+  ) {
+    return 'An account with this email already exists. Try signing in.';
+  }
+  if (
+    code === 'otp_expired' ||
+    ((m.includes('token') || m.includes('otp')) && (m.includes('expired') || m.includes('invalid')))
   ) {
     return 'That code is wrong or has expired.';
   }
-  if (m.includes('rate limit') || m.includes('security purposes')) {
+  if (
+    code === 'over_request_rate_limit' ||
+    code === 'over_email_send_rate_limit' ||
+    m.includes('rate limit') ||
+    m.includes('security purposes')
+  ) {
     return 'Too many attempts. Please wait a moment and try again.';
   }
   if (m.includes('network') || m.includes('fetch')) {
@@ -87,8 +115,8 @@ function friendlyAuthError(message: string): string {
   return message;
 }
 
-function fail(error: { message: string } | null): void {
-  if (error) throw new Error(friendlyAuthError(error.message));
+function fail(error: AuthErrorLike | null): void {
+  if (error) throw new Error(friendlyAuthError(error));
 }
 
 /** Returns true when a session started straight away (false when email confirmation is needed). */
@@ -102,24 +130,6 @@ export async function signInWithPassword(email: string, password: string): Promi
   const { error } = await getSupabase().auth.signInWithPassword({
     email: email.trim(),
     password,
-  });
-  fail(error);
-}
-
-/** Emails a 6-digit sign-in code (creates the account if it doesn't exist). */
-export async function sendEmailCode(email: string): Promise<void> {
-  const { error } = await getSupabase().auth.signInWithOtp({
-    email: email.trim(),
-    options: { shouldCreateUser: true },
-  });
-  fail(error);
-}
-
-export async function verifyEmailCode(email: string, token: string): Promise<void> {
-  const { error } = await getSupabase().auth.verifyOtp({
-    email: email.trim(),
-    token: token.trim(),
-    type: 'email',
   });
   fail(error);
 }

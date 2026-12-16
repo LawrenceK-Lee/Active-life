@@ -2,17 +2,12 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { sendEmailCode, signInWithPassword, verifyEmailCode } from '@/data';
-import { Button, Card, CodeEntry, Input, Screen, Text } from '@/ui';
-
-type Mode = 'password' | 'code';
+import { signInWithPassword } from '@/data';
+import { Button, Card, Input, Screen, Text } from '@/ui';
 
 export default function SignInScreen() {
-  const [mode, setMode] = useState<Mode>('password');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [code, setCode] = useState('');
-  const [codeSentTo, setCodeSentTo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
 
@@ -26,13 +21,6 @@ export default function SignInScreen() {
     } finally {
       setBusy(false);
     }
-  };
-
-  const switchMode = (next: Mode) => {
-    setMode(next);
-    setError(undefined);
-    setCode('');
-    setCodeSentTo(null);
   };
 
   const emailOk = /\S+@\S+\.\S+/.test(email.trim());
@@ -49,63 +37,27 @@ export default function SignInScreen() {
           autoComplete="email"
           keyboardType="email-address"
           textContentType="emailAddress"
-          editable={!codeSentTo}
         />
-
-        {mode === 'password' ? (
-          <>
-            <Input
-              label="Password"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              autoComplete="password"
-              textContentType="password"
-            />
-            <Button
-              label="Sign in"
-              loading={busy}
-              disabled={!emailOk || password.length === 0}
-              onPress={() => run(() => signInWithPassword(email, password))}
-            />
-          </>
-        ) : codeSentTo ? (
-          <CodeEntry
-            message={`We emailed a 6-digit code to ${codeSentTo}.`}
-            code={code}
-            onChangeCode={setCode}
-            submitLabel="Verify"
-            busy={busy}
-            onSubmit={() => run(() => verifyEmailCode(codeSentTo, code))}
-            secondaryLabel="Use a different email"
-            onSecondary={() => switchMode('code')}
-          />
-        ) : (
-          <Button
-            label="Send code"
-            loading={busy}
-            disabled={!emailOk}
-            onPress={() =>
-              run(async () => {
-                await sendEmailCode(email);
-                setCodeSentTo(email.trim());
-              })
-            }
-          />
-        )}
-
+        <Input
+          label="Password"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoComplete="password"
+          textContentType="password"
+        />
+        <Button
+          label="Sign in"
+          loading={busy}
+          disabled={!emailOk || password.length === 0}
+          onPress={() => run(() => signInWithPassword(email, password))}
+        />
         {error ? (
           <Text variant="caption" colorClassName="text-danger" accessibilityLiveRegion="polite">
             {error}
           </Text>
         ) : null}
       </Card>
-
-      <Button
-        label={mode === 'password' ? 'Email me a code instead' : 'Use a password instead'}
-        variant="ghost"
-        onPress={() => switchMode(mode === 'password' ? 'code' : 'password')}
-      />
 
       <View className="flex-row justify-center gap-1">
         <Text variant="caption" muted>

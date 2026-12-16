@@ -118,7 +118,7 @@ Final, contrast-checked values live in `src/theme/palettes.ts` (some SPEC values
 Typography: system font. Sizes 28/22/17/15/13, radius 16 for cards and 12 for inputs, spacing scale 4/8/12/16/24/32.
 
 ## 9. Key flows
-1. Sign up (email + password, or a 6-digit email code: OTP, avoiding deep-link setup) → **Create username** (live availability check, cannot skip) → Onboarding (cycle y/n, country, diet, goal and body metrics, training days/week) → Today.
+1. Sign up (email + password; rules: 8+ chars, lower, upper, digit, shown as a live checklist; a 6-digit confirmation code only when the project has "Confirm email" on) → **Create username** (live availability check, cannot skip) → Onboarding (cycle y/n, country, diet, goal and body metrics, training days/week) → Today.
 2. Cycle: tap today → log flow/symptoms/moods → the phase ring updates the predictions.
 3. Train: Today suggests a workout → start session → log sets, rest timer auto-starts → finish → it appears on the Calendar.
 4. Eat: add a recipe (ingredients looked up against the country DB) → week planner → "Suggest my day" → mark eaten/skipped/custom → finalise the day → it appears on the Calendar.
