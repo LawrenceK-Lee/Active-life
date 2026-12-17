@@ -232,3 +232,16 @@ export function normaliseUsdaFood(json: unknown): FoodDetail {
     attribution: ATTRIBUTION.usda,
   };
 }
+
+/** Restaurant, fast-food and packaged meals: branded foods plus FNDDS ("from fast food"). */
+export const USDA_MEAL_DATA_TYPES = ['Branded', 'Survey (FNDDS)'] as const;
+
+export function usdaMealSearchUrl(query: string, limit: number, apiKey: string): string {
+  const qs = queryString({
+    api_key: apiKey,
+    query,
+    pageSize: String(limit),
+    dataType: USDA_MEAL_DATA_TYPES.join(','),
+  });
+  return `${USDA_BASE_URL}/foods/search?${qs}`;
+}

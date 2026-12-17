@@ -37,3 +37,5 @@ export type {
   TrainingLevel,
   WeekPlan,
 } from './types';
+export { exerciseMedia, thumbnailPath } from './media';
+export type { ExerciseFrame, ExerciseMedia, ExerciseMediaSource } from './media';

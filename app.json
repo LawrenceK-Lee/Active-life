@@ -36,8 +36,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Active Life uses your photos so you can add a picture to a recipe.",
-          "cameraPermission": false,
+          "photosPermission": "Active Life uses your photos so you can add a picture to a recipe or import a recipe from a photo.",
+          "cameraPermission": "Active Life uses the camera so you can photograph a recipe to import it.",
           "microphonePermission": false
         }
       ]

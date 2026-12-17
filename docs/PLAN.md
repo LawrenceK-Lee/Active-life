@@ -22,6 +22,12 @@ Status key: `[ ]` todo · `[~]` in progress · `[x]` accepted. Each task is veri
 | 16 | Today and Calendar | medium | 10,14 | [x] |
 | 18 | Tab bar icons fix | light | 6 | [x] |
 | 17 | GitHub remote push | light | 1 | [x] CI green (manual sha256 checkout) |
+| 19 | Settings gear on every tab | light | 16 | [x] |
+| 20 | Warm and cool themes | light | 2 | [x] |
+| 21 | Recipe import (link, photo) | medium | 12 | [~] code + tests done; needs `ANTHROPIC_API_KEY` secret and a device test |
+| 22 | Eaten-out meal lookup | medium | 14 | [~] code + tests done; needs `ANTHROPIC_API_KEY` secret and a device test |
+| 23 | 3D exercise illustrations | medium | 10 | [~] schema, app and upload script done; needs licensed 3D artwork |
+| 24 | Pro entitlements + complimentary access | medium | 3 | [~] DB, RLS, codes, Settings card done; store billing (RevenueCat) not started |
 
 ## Briefs
 

@@ -34,7 +34,7 @@
 - `assets/images/` — app icon, favicon, splash, Android adaptive icon layers (Expo template)
 - `assets/expo.icon/` — iOS icon bundle (Expo template)
 - `app/_layout.tsx` — root Stack; QueryClientProvider + SafeAreaProvider; imports global.css
-- `app/(tabs)/_layout.tsx` — tab navigator: Today, Cycle, Train, Eat, Calendar
+- `app/(tabs)/_layout.tsx` — tab navigator: Today, Cycle, Train, Eat, Calendar; Settings gear in every tab header
 - `app/(tabs)/index.tsx` — Today tab: greeting, phase card (gated), workout, meals, quick log, partner card
 - `src/ui/today/` — TodayPhaseCard, TodayWorkoutCard, TodayMealsCard, TodayCycleLogSheet
 - `src/domain/greeting.ts` — time-of-day greeting and date line
@@ -101,7 +101,7 @@
 - `src/domain/password.ts` — PASSWORD_RULES (8+ chars, lower, upper, digit), checkPassword, weakPasswordMessage
 - `src/ui/*.tsx` — themed primitives (className tokens only; Text takes `colorClassName` to swap colour)
 - `src/theme/index.ts` — theme barrel
-- `src/theme/palettes.ts` — Sage/Clay/Moss × light/dark token values (source of truth for colours), THEMES, THEME_MODES
+- `src/theme/palettes.ts` — 9 themes (earthy Sage/Clay/Moss, warm Coral/Rose/Honey, cool Ocean/Lagoon/Lavender) × light/dark token values (source of truth for colours), THEMES, THEME_MODES
 - `src/theme/contrast.ts` — WCAG contrast helpers
 - `src/theme/themeStore.ts` — Zustand persisted { themeId, mode }
 - `src/theme/ThemeProvider.tsx` — applies CSS vars via NativeWind `vars()`; `useTheme()` gives raw colours for nav/SVG
@@ -117,3 +117,25 @@
 - `supabase/seed/` — seed SQL
 - `supabase/tests/` — pgTAP SQL/RLS tests
 - `supabase/functions/` — Edge Functions (Deno)
+- `docs/MONETIZATION.md` — what to put behind Pro, pricing, store rules, and how to give people complimentary access
+- `supabase/functions/recipe-import/index.ts` — Edge Function: recipe from a link (JSON-LD, else Claude) or a photo (Claude)
+- `supabase/functions/meal-lookup/index.ts` — Edge Function: eaten-out meal nutrition (USDA/OFF per serving, then Claude web search)
+- `supabase/functions/_shared/deno/` — Deno-only helpers: `claude.ts` (Claude calls), `http.ts` (CORS, auth, Pro gate); not linted or tsc-checked, use `deno check`
+- `supabase/functions/_shared/recipes/` — pure recipe import: types, JSON-LD parser, request/URL validation + tests
+- `supabase/functions/_shared/meals/` — pure meal lookup: types, database hits → per-serving candidates, request parsing + tests
+- `src/domain/nutrition/importTypes.ts` — type-only re-exports of the import/meal types for the app
+- `src/domain/nutrition/ingredientLine.ts` — ingredient line parser ("1 ½ cups (190 g) flour, sifted") + search query + tests
+- `src/data/recipeImport.ts` — recipe-import call, ingredient → food linking (`useImportRecipe`)
+- `src/data/mealLookup.ts` — meal-lookup call (`useMealLookup`)
+- `src/ui/recipes/importForm.ts` — imported recipe → editor form; printed macros kept, gaps filled from linked foods + tests
+- `src/ui/recipes/ImportRecipeSheet.tsx` — Import sheet: link, take photo, choose photo
+- `src/ui/eat/CustomEntrySheet.tsx` — custom entry with "Look up nutrition" / "Search the web" results + tests
+- `src/domain/training/media.ts` — 3D illustration vs photo frames for an exercise + tests
+- `scripts/upload-exercise-illustrations.mjs` — uploads licensed 3D artwork (`<slug>.gif` or `<slug>-start/-end.png`) and sets `exercises.illustration_*`
+- `supabase/migrations/…170000_entitlements.sql` — entitlements, access codes, `has_pro()`, `redeem_access_code()`, owner-only `grant_comp_access()` / `revoke_comp_access()`
+- `supabase/migrations/…170100_exercise_illustrations.sql` — `exercises.illustration_start/end/credit`; bucket accepts PNG/WebP/GIF up to 10 MB
+- `supabase/tests/070_entitlements.test.sql` — Pro access RLS, codes and grants (pgTAP)
+- `src/domain/pro.ts` — Pro features list, `proStatus`, `canUse`, `PAYWALL_ENABLED` (off) + tests
+- `src/data/entitlements.ts` — `useProStatus`, `useRedeemAccessCode`
+- `src/ui/settings/ProCard.tsx` — Settings → Active Life Pro (status; access codes on web only) + tests
+- `supabase/functions/recipe-import/README.md` — setup for recipe-import and meal-lookup (ANTHROPIC_API_KEY secret, deploy)

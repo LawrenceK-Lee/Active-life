@@ -21,6 +21,7 @@ import {
   PARTIAL_COVERAGE,
   perServing,
   recipeTotals,
+  type KeyNutrient,
 } from '@/domain/nutrition/macros';
 import { Button, Card, Chip, Input, LoadingScreen, Screen, Text, Toggle } from '@/ui';
 import { IngredientRow } from '@/ui/recipes/IngredientRow';
@@ -39,6 +40,10 @@ import {
   type RecipeForm,
 } from '@/ui/recipes/recipeForm';
 import { TagPicker } from '@/ui/recipes/TagPicker';
+import { ImportRecipeSheet } from '@/ui/recipes/ImportRecipeSheet';
+import { importedToForm, type ImportedForm } from '@/ui/recipes/importForm';
+import type { RecipeImportResult } from '@/data/recipeImport';
+import type { ImportedRecipe } from '@/domain/nutrition/importTypes';
 
 const MEAL_LABEL: Record<MealType, string> = {
   breakfast: 'Breakfast',
@@ -85,7 +90,7 @@ function ComputedPreview({ form }: { form: RecipeForm }) {
 }
 
 export default function RecipeEditScreen() {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, import: importParam } = useLocalSearchParams<{ id?: string; import?: string }>();
   const { session } = useSession();
   const existing = useRecipe(id);
 
@@ -108,12 +113,61 @@ export default function RecipeEditScreen() {
       key={id ?? 'new'}
       id={id}
       title={title}
+      openImport={!id && importParam === '1'}
       initial={existing.data ? draftToForm(draftFromRecipe(existing.data)) : emptyRecipeForm()}
     />
   );
 }
 
-function RecipeEditor({ id, title, initial }: { id?: string; title: string; initial: RecipeForm }) {
+const NUTRIENT_LABEL: Record<KeyNutrient, string> = {
+  kcal: 'calories',
+  protein_g: 'protein',
+  carbs_g: 'carbs',
+  fat_g: 'fat',
+  iron_mg: 'iron',
+};
+
+function list(keys: KeyNutrient[]): string {
+  return keys.map((k) => NUTRIENT_LABEL[k]).join(', ');
+}
+
+/** What the import did, so the user knows what to check before saving. */
+function importSummary(r: ImportedForm, recipe: ImportedRecipe): string {
+  const from = recipe.sourceUrl
+    ? `Imported from ${hostOf(recipe.sourceUrl)}`
+    : 'Imported from your photo';
+  const parts = [
+    `${from}. ${r.linked} of ${recipe.ingredients.length} ingredients matched to foods.`,
+  ];
+  if (r.fromSource.length > 0) parts.push(`From the recipe: ${list(r.fromSource)}.`);
+  if (r.fromFoods.length > 0) {
+    parts.push(
+      `${r.fromSource.length > 0 ? 'Filled in' : 'Calculated'} from the ingredients: ${list(r.fromFoods)}.`,
+    );
+  }
+  parts.push('Check the amounts and matches before saving.');
+  return parts.join(' ');
+}
+
+function hostOf(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'the web';
+  }
+}
+
+function RecipeEditor({
+  id,
+  title,
+  initial,
+  openImport = false,
+}: {
+  id?: string;
+  title: string;
+  initial: RecipeForm;
+  openImport?: boolean;
+}) {
   const router = useRouter();
   const { data: profile } = useProfile();
   const tags = useTags();
@@ -122,7 +176,18 @@ function RecipeEditor({ id, title, initial }: { id?: string; title: string; init
 
   const [form, setForm] = useState<RecipeForm | null>(initial);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [importOpen, setImportOpen] = useState(openImport);
+  const [imported, setImported] = useState<string | null>(null);
   if (!form) return null;
+
+  const onImported = ({ recipe, links }: RecipeImportResult) => {
+    const result = importedToForm(recipe, links);
+    // Keep any tags or meal types already picked; the rest comes from the import.
+    setForm((f) => ({ ...result.form, tags: f?.tags ?? [], meal_types: f?.meal_types ?? [] }));
+    setErrors({});
+    setImported(importSummary(result, recipe));
+    setImportOpen(false);
+  };
 
   const set = (patch: Partial<RecipeForm>) => setForm((f) => (f ? { ...f, ...patch } : f));
   const setRow = (row: IngredientForm) =>
@@ -162,6 +227,25 @@ function RecipeEditor({ id, title, initial }: { id?: string; title: string; init
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView contentContainerClassName="gap-5 px-4 py-4" keyboardShouldPersistTaps="handled">
+          {!id ? (
+            <Card className="gap-2">
+              <Text className="font-semibold">Have a recipe already?</Text>
+              <Text variant="caption" muted>
+                Import it from a website link or a photo of the recipe.
+              </Text>
+              <Button
+                label="Import from link or photo"
+                variant="ghost"
+                testID="open-import"
+                onPress={() => setImportOpen(true)}
+              />
+              {imported ? (
+                <Text variant="caption" testID="import-summary" accessibilityLiveRegion="polite">
+                  {imported}
+                </Text>
+              ) : null}
+            </Card>
+          ) : null}
           <Input
             label="Title"
             value={form.title}
@@ -296,6 +380,12 @@ function RecipeEditor({ id, title, initial }: { id?: string; title: string; init
           ) : null}
           <Button label="Save recipe" onPress={() => void onSave()} loading={save.isPending} />
         </ScrollView>
+        <ImportRecipeSheet
+          visible={importOpen}
+          country={profile?.country}
+          onImported={onImported}
+          onClose={() => setImportOpen(false)}
+        />
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

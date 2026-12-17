@@ -67,7 +67,13 @@ export default function EatScreen() {
       </View>
       <View className="flex-1">{body[segment]()}</View>
       {segment === 'recipes' ? (
-        <View className="absolute bottom-4 right-4">
+        <View className="absolute bottom-4 right-4 flex-row gap-2">
+          <Button
+            label="Import"
+            variant="ghost"
+            className="bg-surface"
+            onPress={() => router.push({ pathname: '/recipe/edit', params: { import: '1' } })}
+          />
           <Button label="+ Add recipe" onPress={() => router.push('/recipe/edit')} />
         </View>
       ) : null}

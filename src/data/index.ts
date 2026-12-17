@@ -16,3 +16,6 @@ export * from './partner';
 export * from './dayContext';
 export * from './mealPlans';
 export * from './dayLog';
+export * from './recipeImport';
+export * from './mealLookup';
+export * from './entitlements';
