@@ -9,6 +9,15 @@ import { getSupabase } from './supabase';
 
 export const MEAL_LOOKUP_FUNCTION = 'meal-lookup';
 
+/**
+ * The web search needs an AI key on the server (ANTHROPIC_API_KEY). Off unless the build sets
+ * EXPO_PUBLIC_AI_LOOKUPS=true, so without a key the sheet only searches the food databases.
+ * Not a secret: it only shows or hides a button.
+ */
+export function aiLookupsEnabled(): boolean {
+  return process.env.EXPO_PUBLIC_AI_LOOKUPS === 'true';
+}
+
 export async function lookupMeal(
   query: string,
   country: string | null,

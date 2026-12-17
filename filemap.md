@@ -125,8 +125,10 @@
 - `supabase/functions/_shared/meals/` — pure meal lookup: types, database hits → per-serving candidates, request parsing + tests
 - `src/domain/nutrition/importTypes.ts` — type-only re-exports of the import/meal types for the app
 - `src/domain/nutrition/ingredientLine.ts` — ingredient line parser ("1 ½ cups (190 g) flour, sifted") + search query + tests
+- `src/domain/nutrition/recipeText.ts` — recipe from recognised photo text (title, servings, times, ingredients, method, nutrition) + tests
 - `src/data/recipeImport.ts` — recipe-import call, ingredient → food linking (`useImportRecipe`)
-- `src/data/mealLookup.ts` — meal-lookup call (`useMealLookup`)
+- `src/data/recipePhoto.ts` — on-device photo text recognition (`expo-text-extractor`) → recipe + tests
+- `src/data/mealLookup.ts` — meal-lookup call (`useMealLookup`), `aiLookupsEnabled` flag
 - `src/ui/recipes/importForm.ts` — imported recipe → editor form; printed macros kept, gaps filled from linked foods + tests
 - `src/ui/recipes/ImportRecipeSheet.tsx` — Import sheet: link, take photo, choose photo
 - `src/ui/eat/CustomEntrySheet.tsx` — custom entry with "Look up nutrition" / "Search the web" results + tests

@@ -1,7 +1,8 @@
 // recipe-import: a recipe from a web link or a photo (docs/SPEC.md §7a).
 //
 //   POST { action: 'url', url }                       → ImportedRecipe
-//   POST { action: 'photo', image (base64), mediaType } → ImportedRecipe
+//   POST { action: 'photo', image (base64), mediaType } → ImportedRecipe (needs an AI key; the
+//   app reads photos on the device instead and no longer calls this)
 //
 // Links: the page's schema.org/Recipe JSON-LD first (no AI, free); if the page has none, Claude
 // reads the page text. Photos: Claude reads the image. Nutrition is returned only when the source
@@ -12,6 +13,9 @@ import { AiUnavailableError, recipeFromPageText, recipeFromPhoto } from '../_sha
 import { CORS_HEADERS, json, readJson, requirePro, requireUser } from '../_shared/deno/http.ts';
 import { htmlToText, ogImage, recipeFromHtml } from '../_shared/recipes/jsonld.ts';
 import { checkImportUrl, parseImportRequest } from '../_shared/recipes/validate.ts';
+
+const NO_RECIPE_ON_PAGE =
+  'No recipe found on that page. If you have it in print, photograph it instead.';
 
 const FETCH_TIMEOUT_MS = 10_000;
 const MAX_REDIRECTS = 5;
@@ -98,9 +102,15 @@ Deno.serve(async (req) => {
       const gate = await requirePro(user.jwt);
       if (gate) return gate;
       const text = htmlToText(html);
-      if (text.length < 80) return json({ error: 'No recipe found on that page.' }, 404);
-      const recipe = await recipeFromPageText(text, finalUrl, ogImage(html, finalUrl));
-      return recipe ? json(recipe) : json({ error: 'No recipe found on that page.' }, 404);
+      if (text.length < 80) return json({ error: NO_RECIPE_ON_PAGE }, 404);
+      try {
+        const recipe = await recipeFromPageText(text, finalUrl, ogImage(html, finalUrl));
+        return recipe ? json(recipe) : json({ error: NO_RECIPE_ON_PAGE }, 404);
+      } catch (e) {
+        // No AI key on this server: the page simply has no recipe we can read.
+        if (e instanceof AiUnavailableError) return json({ error: NO_RECIPE_ON_PAGE }, 404);
+        throw e;
+      }
     }
     const gate = await requirePro(user.jwt);
     if (gate) return gate;

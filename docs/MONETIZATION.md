@@ -21,12 +21,12 @@ the `PRO_REQUIRED_FOR_AI` secret is `true`.
 |---|---|---|
 | Cycle | Tracking, predictions, calendar, log sheet | Trends over many cycles, phase-vs-training insights, PDF/CSV export for a doctor |
 | Train | Library, routines (up to 3 custom), live session, rest timer, history | **3D exercise animations**, unlimited routines, progress charts (1RM estimates, volume), cycle-phase training suggestions for the whole week |
-| Eat | Recipes typed by hand, link import from sites with structured data (costs nothing), today's suggestions, custom entry with typed calories, food-database lookup | **Photo recipe import**, AI import for sites without structured data, **"Search the web" for restaurant meals**, "Suggest my week", grocery list (future) |
+| Eat | Recipes typed by hand, link import from sites with structured data (costs nothing), today's suggestions, custom entry with typed calories, food-database lookup | **Photo recipe import** (read on the phone, costs nothing to run), AI import for sites without structured data and **"Search the web" for restaurant meals** (only if you add an AI key), "Suggest my week", grocery list (future) |
 | Partner | Link, share cycle/recipes | Shared meal plan and grocery list; one Pro subscription covers both partners |
 | Look | Earthy themes (Sage, Clay, Moss) | Warm and cool themes (Coral, Rose, Honey, Ocean, Lagoon, Lavender) as a small extra |
 
-The strongest paid hooks, in order: photo/AI recipe import, restaurant web lookup, 3D animations,
-week planning, insights. Themes alone won't sell a subscription but make a nice bonus.
+The strongest paid hooks, in order: photo recipe import, 3D animations, week planning, insights
+(plus restaurant web lookup if you ever add an AI key). Themes alone won't sell a subscription but make a nice bonus.
 
 ## Pricing (starting point to test)
 
@@ -34,8 +34,9 @@ week planning, insights. Themes alone won't sell a subscription but make a nice 
   the yearly plan.
 - A **Couples** plan (both linked partners get Pro) at about 1.5× the single price.
 - Apple and Google take 15% under their small-business programmes (30% otherwise).
-- Cost to you per AI use (Claude Opus 5.5 at $4 / $20 per million input/output tokens): a photo
-  import is a few cents; a restaurant web lookup is more, because search results are read as input
+- Photo import runs on the phone and costs you nothing per use.
+- Only if you add an AI key: cost per AI use (Claude Opus 5.5 at $4 / $20 per million input/output
+  tokens): page import is a few cents; a restaurant web lookup is more, because search results are read as input
   and web search has its own per-search fee. Check real numbers in the Claude Console after a week
   of use. If it's too expensive, a cheaper model is a one-line change in
   `supabase/functions/_shared/deno/claude.ts` (your call: it trades some accuracy).

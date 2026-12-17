@@ -23,7 +23,9 @@ const mockMutate = jest.fn(
 );
 
 jest.mock('@/data/profile', () => ({ useProfile: () => ({ data: { country: 'AU' } }) }));
+let mockAi = true;
 jest.mock('@/data/mealLookup', () => ({
+  aiLookupsEnabled: () => mockAi,
   useMealLookup: () => ({
     mutate: mockMutate,
     isPending: false,
@@ -41,7 +43,26 @@ function renderSheet(onSave = jest.fn()) {
 }
 
 describe('CustomEntrySheet lookup', () => {
-  beforeEach(() => mockMutate.mockClear());
+  beforeEach(() => {
+    mockMutate.mockClear();
+    mockAi = true;
+  });
+
+  it('without AI lookups, searches only the databases and asks for calories', async () => {
+    mockAi = false;
+    mockResults = [{ candidates: [], searchedWeb: false }];
+    await renderSheet();
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('e.g. Chicken burrito from Guzman'),
+      'mystery stew',
+    );
+    await fireEvent.press(screen.getByTestId('meal-lookup'));
+    expect(mockMutate.mock.calls.map((c) => c[0])).toEqual([{ query: 'mystery stew', web: false }]);
+    expect(screen.queryByText('Search the web')).toBeNull();
+    expect(
+      screen.getByText('Not in the food databases. Type the calories below, that’s enough.'),
+    ).toBeTruthy();
+  });
 
   it('searches the web when the databases have nothing, and a pick fills the fields', async () => {
     mockResults = [
