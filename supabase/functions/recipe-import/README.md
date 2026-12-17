@@ -1,7 +1,11 @@
 # recipe-import and meal-lookup: setup
 
-Both functions use Claude for the parts that need reading or searching (photo import, pages
-without structured data, restaurant web lookup). The rest works without it.
+The app needs no AI key. Photos are read on the phone (`src/data/recipePhoto.ts`), links with
+schema.org data and the food-database meal lookup work as they are. Deploy with step 3 only.
+
+An AI key is optional. It adds Claude reading pages without structured data and the restaurant web
+lookup (set `EXPO_PUBLIC_AI_LOOKUPS=true` in the app build to show "Search the web"). The function's
+`photo` action also uses it, but the app no longer calls it.
 
 1. Create an API key in the Claude Console (console.anthropic.com → API keys).
 2. Store it as an Edge Function secret (never in `EXPO_PUBLIC_*` or the app):
@@ -18,7 +22,8 @@ without structured data, restaurant web lookup). The rest works without it.
    (see docs/MONETIZATION.md).
 
 Without the key, link import from sites with schema.org data and the food-database meal lookup
-still work; the AI paths answer "AI lookups are not set up on this server."
+still work; pages without schema.org data answer "No recipe found on that page", and the meal web
+search answers "AI lookups are not set up on this server."
 
 Type-check the Deno code with `deno check supabase/functions/recipe-import/index.ts
 supabase/functions/meal-lookup/index.ts` (ESLint and tsc skip it).

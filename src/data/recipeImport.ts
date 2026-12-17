@@ -1,5 +1,6 @@
-// Recipe import (link or photo) through the recipe-import Edge Function, then each ingredient is
-// linked to a food from the user's country databases so missing macros can be calculated.
+// Recipe import: a link goes through the recipe-import Edge Function, a photo is read on the phone
+// (recipePhoto.ts). Then each ingredient is linked to a food from the user's country databases so
+// missing macros can be calculated.
 import { useMutation } from '@tanstack/react-query';
 
 import { ingredientSearchQuery, parseIngredientLine } from '@/domain/nutrition/ingredientLine';
@@ -8,6 +9,7 @@ import { hasAnyNutrient } from '@/domain/nutrition/macros';
 import type { Nutrients, Portion } from '@/domain/nutrition/types';
 
 import { functionErrorMessage, getFood, searchFoods } from './nutrition';
+import { recipeFromPhoto } from './recipePhoto';
 import { getSupabase } from './supabase';
 
 /** A food-database match for one ingredient line. */
@@ -20,19 +22,14 @@ export interface LinkedFood {
 export const RECIPE_IMPORT_FUNCTION = 'recipe-import';
 const LINK_CONCURRENCY = 4;
 
-export type RecipeImportInput =
-  { kind: 'url'; url: string } | { kind: 'photo'; base64: string; mediaType: string };
+/** `photo.uri` is a local image file; its text is read on the device. */
+export type RecipeImportInput = { kind: 'url'; url: string } | { kind: 'photo'; uri: string };
 
 export async function fetchImportedRecipe(input: RecipeImportInput): Promise<ImportedRecipe> {
-  const body =
-    input.kind === 'url'
-      ? { action: 'url', url: input.url }
-      : { action: 'photo', image: input.base64, mediaType: input.mediaType };
+  if (input.kind === 'photo') return recipeFromPhoto(input.uri);
   const { data, error } = await getSupabase().functions.invoke<ImportedRecipe>(
     RECIPE_IMPORT_FUNCTION,
-    {
-      body,
-    },
+    { body: { action: 'url', url: input.url } },
   );
   if (error) throw new Error(await functionErrorMessage(error, 'Import failed.'));
   if (!data) throw new Error('Import returned nothing.');

@@ -10,7 +10,7 @@ export interface ServingNutrition {
   iron_mg?: number;
 }
 
-export type ImportSource = 'structured' | 'ai';
+export type ImportSource = 'structured' | 'ai' | 'text';
 
 /** A recipe pulled from a web page or a photo, before the app links ingredients to foods. */
 export interface ImportedRecipe {
@@ -26,7 +26,10 @@ export interface ImportedRecipe {
   sourceUrl: string | null;
   /** Per serving, only what the source states. Null when it states nothing. */
   nutrition: ServingNutrition | null;
-  /** `structured`: read from the page's schema.org data. `ai`: read by Claude from a photo or page text. */
+  /**
+   * `structured`: read from the page's schema.org data. `ai`: read by Claude from a photo or page
+   * text. `text`: parsed in the app from text recognised in a photo on the device.
+   */
   source: ImportSource;
 }
 

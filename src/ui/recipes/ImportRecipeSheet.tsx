@@ -7,6 +7,7 @@ import {
   type RecipeImportInput,
   type RecipeImportResult,
 } from '@/data/recipeImport';
+import { canReadPhotoText } from '@/data/recipePhoto';
 
 import { Button } from '../Button';
 import { Input } from '../Input';
@@ -22,9 +23,8 @@ export interface ImportRecipeSheetProps {
 
 const PICKER_OPTIONS: ImagePicker.ImagePickerOptions = {
   mediaTypes: ['images'],
-  base64: true,
-  // Enough to read print; keeps the upload well under the function's size limit.
-  quality: 0.5,
+  // Full quality: small print reads better, and the photo never leaves the phone.
+  quality: 1,
 };
 
 /** Import a recipe from a web link or a photo (camera or library). Fills the editor; saves nothing. */
@@ -32,6 +32,7 @@ function ImportRecipeForm({ country, onImported, onClose }: ImportRecipeSheetPro
   const [url, setUrl] = useState('');
   const [pickError, setPickError] = useState<string | null>(null);
   const run = useImportRecipe(country);
+  const photos = canReadPhotoText();
 
   const start = (input: RecipeImportInput) => {
     setPickError(null);
@@ -53,11 +54,7 @@ function ImportRecipeForm({ country, onImported, onClose }: ImportRecipeSheetPro
         : await ImagePicker.launchImageLibraryAsync(PICKER_OPTIONS);
       const asset = result.canceled ? null : result.assets[0];
       if (!asset) return;
-      if (!asset.base64) {
-        setPickError('Couldn’t read that photo. Try another one.');
-        return;
-      }
-      start({ kind: 'photo', base64: asset.base64, mediaType: asset.mimeType ?? 'image/jpeg' });
+      start({ kind: 'photo', uri: asset.uri });
     } catch (e) {
       setPickError(e instanceof Error ? e.message : 'Couldn’t open the photo.');
     }
@@ -69,8 +66,11 @@ function ImportRecipeForm({ country, onImported, onClose }: ImportRecipeSheetPro
   return (
     <Sheet visible title="Import a recipe" onClose={busy ? () => {} : onClose}>
       <Text variant="caption" muted>
-        Paste a link to a recipe page, or photograph a cookbook page or recipe card. Ingredients are
-        matched to foods so the macros can be worked out when the recipe doesn’t list them.
+        {photos
+          ? 'Paste a link to a recipe page, or photograph a cookbook page or recipe card (the text is read on your phone). '
+          : 'Paste a link to a recipe page. '}
+        Ingredients are matched to foods so the macros can be worked out when the recipe doesn’t
+        list them.
       </Text>
       <Input
         label="Recipe link"
@@ -90,26 +90,28 @@ function ImportRecipeForm({ country, onImported, onClose }: ImportRecipeSheetPro
         disabled={busy || url.trim() === ''}
         loading={busy && run.variables?.kind === 'url'}
       />
-      <View className="flex-row gap-2">
-        <Button
-          label="Take photo"
-          variant="ghost"
-          className="flex-1"
-          disabled={busy}
-          loading={busy && run.variables?.kind === 'photo'}
-          onPress={() => void fromPhoto(true)}
-        />
-        <Button
-          label="Choose photo"
-          variant="ghost"
-          className="flex-1"
-          disabled={busy}
-          onPress={() => void fromPhoto(false)}
-        />
-      </View>
+      {photos ? (
+        <View className="flex-row gap-2">
+          <Button
+            label="Take photo"
+            variant="ghost"
+            className="flex-1"
+            disabled={busy}
+            loading={busy && run.variables?.kind === 'photo'}
+            onPress={() => void fromPhoto(true)}
+          />
+          <Button
+            label="Choose photo"
+            variant="ghost"
+            className="flex-1"
+            disabled={busy}
+            onPress={() => void fromPhoto(false)}
+          />
+        </View>
+      ) : null}
       {busy ? (
         <Text variant="caption" muted accessibilityLiveRegion="polite">
-          Reading the recipe and matching ingredients… this can take up to a minute.
+          Reading the recipe and matching ingredients…
         </Text>
       ) : null}
       {error ? (

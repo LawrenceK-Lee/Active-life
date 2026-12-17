@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { useMealLookup } from '@/data/mealLookup';
+import { aiLookupsEnabled, useMealLookup } from '@/data/mealLookup';
 import { useProfile } from '@/data/profile';
 import type { Nutrients, Slot } from '@/domain/nutrition';
 import type { MealCandidate } from '@/domain/nutrition/importTypes';
@@ -135,6 +135,7 @@ function CustomEntryForm({ visible, slot, saving, onSave, onClose }: CustomEntry
   const [searchedWeb, setSearchedWeb] = useState(false);
   const [webError, setWebError] = useState<string | undefined>();
   const [picked, setPicked] = useState<number | null>(null);
+  const webSearch = aiLookupsEnabled();
 
   const runLookup = (web: boolean) => {
     const query = label.trim();
@@ -151,7 +152,7 @@ function CustomEntryForm({ visible, slot, saving, onSave, onClose }: CustomEntry
           setSearchedWeb(r.searchedWeb);
           setWebError(r.webError);
           // Nothing in the food databases: search the web straight away.
-          if (!web && r.candidates.length === 0) {
+          if (!web && webSearch && r.candidates.length === 0) {
             runLookup(true);
             return;
           }
@@ -203,7 +204,7 @@ function CustomEntryForm({ visible, slot, saving, onSave, onClose }: CustomEntry
           disabled={lookup.isPending}
           onPress={() => runLookup(false)}
         />
-        {candidates !== null && !searchedWeb ? (
+        {webSearch && candidates !== null && !searchedWeb ? (
           <Button
             label="Search the web"
             variant="ghost"
@@ -237,7 +238,8 @@ function CustomEntryForm({ visible, slot, saving, onSave, onClose }: CustomEntry
       ) : null}
       {candidates && candidates.length === 0 && !lookup.isPending ? (
         <Text variant="caption" muted accessibilityLiveRegion="polite">
-          {webError ?? 'Couldn’t find that one.'} Type the calories below, that’s enough.
+          {webError ?? (webSearch ? 'Couldn’t find that one.' : 'Not in the food databases.')} Type
+          the calories below, that’s enough.
         </Text>
       ) : null}
       <Text variant="caption" muted>
