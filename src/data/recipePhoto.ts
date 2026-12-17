@@ -1,6 +1,8 @@
 // Photo recipe import, done on the phone: the OS text recogniser (Apple Vision on iOS, ML Kit on
 // Android) reads the photo, then the text parser builds the recipe. Nothing is uploaded and no AI
 // service is involved.
+import { requireOptionalNativeModule } from 'expo';
+
 import { recipeFromText } from '@/domain/nutrition/recipeText';
 import type { ImportedRecipe } from '@/domain/nutrition/importTypes';
 
@@ -14,6 +16,12 @@ let extractor: TextExtractor | null | undefined;
  */
 function loadExtractor(): TextExtractor | null {
   if (extractor === undefined) {
+    // Expo Go and web lack the native module: check first, because requiring the package there
+    // throws inside expo-modules-core and the error is logged even when caught.
+    if (!requireOptionalNativeModule('ExpoTextExtractor')) {
+      extractor = null;
+      return extractor;
+    }
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       extractor = require('expo-text-extractor') as TextExtractor;

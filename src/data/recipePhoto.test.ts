@@ -8,10 +8,25 @@ import {
 const mockExtract = jest.fn<Promise<string[]>, [string]>();
 const mockModule = { isSupported: true, extractTextFromImage: (uri: string) => mockExtract(uri) };
 jest.mock('expo-text-extractor', () => mockModule);
+// Whether the native module is present: true in a dev build, false in Expo Go and on web.
+let mockHasNative = true;
+jest.mock('expo', () => ({ requireOptionalNativeModule: () => (mockHasNative ? {} : null) }));
 
 beforeEach(() => {
   mockExtract.mockReset();
   mockModule.isSupported = true;
+  mockHasNative = true;
+});
+
+describe('without the native module (Expo Go, web)', () => {
+  it('reports no photo reading', () => {
+    jest.isolateModules(() => {
+      mockHasNative = false;
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const mod = require('./recipePhoto') as typeof import('./recipePhoto');
+      expect(mod.canReadPhotoText()).toBe(false);
+    });
+  });
 });
 
 describe('joinRecognisedText', () => {
