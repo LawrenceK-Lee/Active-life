@@ -66,6 +66,8 @@ function ThemedStack() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="settings" options={{ title: 'Settings' }} />
           <Stack.Screen name="partner" options={{ title: 'Partner' }} />
+          <Stack.Screen name="privacy" options={{ title: 'Privacy policy' }} />
+          <Stack.Screen name="delete-account" options={{ title: 'Delete account' }} />
           <Stack.Screen name="exercise/index" options={{ title: 'Exercise library' }} />
           <Stack.Screen name="exercise/[slug]" options={{ title: 'Exercise' }} />
           <Stack.Screen name="routines/index" options={{ title: 'My routines' }} />

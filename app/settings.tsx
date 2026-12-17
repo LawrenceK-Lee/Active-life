@@ -54,6 +54,7 @@ function ThemeTile({
 }
 
 function AccountCard() {
+  const router = useRouter();
   const { session } = useSession();
   const { data: profile } = useProfile();
   const [error, setError] = useState<string | undefined>();
@@ -66,6 +67,18 @@ function AccountCard() {
           {session.user.email}
         </Text>
       ) : null}
+      <Pressable
+        testID="settings-privacy-row"
+        accessibilityRole="link"
+        accessibilityLabel="Privacy policy"
+        onPress={() => router.push('/privacy')}
+        className="min-h-[44px] flex-row items-center gap-3 active:opacity-80"
+      >
+        <Text className="flex-1 font-semibold">Privacy policy</Text>
+        <Text variant="caption" muted>
+          ›
+        </Text>
+      </Pressable>
       <Button
         label="Sign out"
         variant="ghost"
@@ -80,6 +93,12 @@ function AccountCard() {
           {error}
         </Text>
       ) : null}
+      <Button
+        testID="settings-delete-account"
+        label="Delete account"
+        variant="dangerText"
+        onPress={() => router.push('/delete-account')}
+      />
     </Card>
   );
 }

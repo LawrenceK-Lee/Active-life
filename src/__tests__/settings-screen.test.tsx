@@ -98,6 +98,18 @@ describe('SettingsScreen', () => {
     expect(screen.getByText('Cycle & partner')).toBeTruthy();
   });
 
+  it('links to the privacy policy and the delete-account confirmation', async () => {
+    await render(
+      <ThemeProvider>
+        <SettingsScreen />
+      </ThemeProvider>,
+    );
+    await fireEvent.press(screen.getByTestId('settings-privacy-row'));
+    expect(mockPush).toHaveBeenCalledWith('/privacy');
+    await fireEvent.press(screen.getByRole('button', { name: 'Delete account' }));
+    expect(mockPush).toHaveBeenCalledWith('/delete-account');
+  });
+
   it('selects Clay in the store when its tile is pressed', async () => {
     await render(
       <ThemeProvider>

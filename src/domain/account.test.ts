@@ -3,6 +3,7 @@ import {
   checkHeightCm,
   checkUsername,
   checkWeightKg,
+  deleteConfirmationMatches,
   DEFAULT_TRAINING_DAYS,
   onboardingStepAllowed,
   onboardingToProfileUpdate,
@@ -275,5 +276,21 @@ describe('profile & goals form', () => {
     }
     const ok = profileGoalsPatch({ ...f, weightKg: '', birthYear: '' }, 2026);
     expect(ok.ok && ok.patch.height_cm).toBeNull();
+  });
+});
+
+describe('deleteConfirmationMatches', () => {
+  it('matches the username ignoring case, spaces and a leading @', () => {
+    expect(deleteConfirmationMatches('sage.lifter', 'sage.lifter')).toBe(true);
+    expect(deleteConfirmationMatches('  Sage.Lifter ', 'sage.lifter')).toBe(true);
+    expect(deleteConfirmationMatches('@SAGE.LIFTER', 'sage.lifter')).toBe(true);
+  });
+
+  it('rejects anything else', () => {
+    expect(deleteConfirmationMatches('', 'sage.lifter')).toBe(false);
+    expect(deleteConfirmationMatches('sage', 'sage.lifter')).toBe(false);
+    expect(deleteConfirmationMatches('sage.lifter2', 'sage.lifter')).toBe(false);
+    expect(deleteConfirmationMatches('sage.lifter', null)).toBe(false);
+    expect(deleteConfirmationMatches('', '')).toBe(false);
   });
 });

@@ -306,3 +306,17 @@ export function profileGoalsPatch(f: ProfileGoalsForm, currentYear: number): Pro
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Settings → Delete account
+// ---------------------------------------------------------------------------
+
+/** True when the typed text is the user's username (trimmed, case-insensitive, optional "@"). */
+export function deleteConfirmationMatches(
+  typed: string,
+  username: string | null | undefined,
+): boolean {
+  if (!username) return false;
+  const t = typed.trim().replace(/^@/, '').toLowerCase();
+  return t !== '' && t === username.trim().toLowerCase();
+}

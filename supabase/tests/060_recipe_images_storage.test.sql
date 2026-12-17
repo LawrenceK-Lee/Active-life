@@ -36,7 +36,8 @@ select throws_ok(
 set local request.jwt.claims to '{"sub":"bbbbbbbb-0000-0000-0000-0000000000b2","role":"authenticated"}';
 
 select is(
-  (select count(*)::int from storage.objects where bucket_id = 'recipe-images'),
+  (select count(*)::int from storage.objects
+    where bucket_id = 'recipe-images' and name like 'aaaaaaaa-0000-0000-0000-0000000000a1/%'),
   1,
   'any signed-in user can read recipe photos'
 );
@@ -51,7 +52,8 @@ select is(
 reset role;
 set local role anon;
 select is(
-  (select count(*)::int from storage.objects where bucket_id = 'recipe-images'),
+  (select count(*)::int from storage.objects
+    where bucket_id = 'recipe-images' and name like 'aaaaaaaa-0000-0000-0000-0000000000a1/%'),
   1,
   'anon can read recipe photos'
 );

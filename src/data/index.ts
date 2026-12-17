@@ -1,4 +1,5 @@
 // Data layer: Supabase client, auth session, profile hooks, onboarding answers.
+export * from './account';
 export * from './auth';
 export * from './onboardingStore';
 export * from './profile';

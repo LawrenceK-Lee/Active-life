@@ -95,6 +95,13 @@
 - `src/domain/training/index.ts` — training engine (placeholder)
 - `src/domain/nutrition/index.ts` — nutrition engine (placeholder)
 - `src/data/supabase.ts` — lazy `getSupabase()` client (AsyncStorage session; throws only when env missing)
+- `eas.json` — EAS build profiles: development (dev client), preview (installable APK), production (store, auto-increment)
+- `app/delete-account.tsx` — confirm-by-username account deletion screen (Settings → Account)
+- `app/privacy.tsx` — in-app privacy policy
+- `src/data/account.ts` — deleteAccount (delete-account Edge Function), clearLocalAppData
+- `src/domain/privacyPolicy.ts` — privacy policy text, single source; generates docs/privacy-policy.md/.html (`UPDATE_PRIVACY_POLICY=1 npx jest privacyPolicy`)
+- `docs/privacy-policy.md`, `docs/privacy-policy.html` — generated policy for store listings (placeholders: developer name, contact email, region, date)
+- `supabase/functions/delete-account/` — Edge Function: verifies JWT, removes the caller's storage files, deletes the auth user (rows cascade)
 - `src/ui/index.ts` — UI barrel: Screen, Card, Text, Button, Chip, Toggle, Input, CodeEntry, PasswordChecklist
 - `src/ui/CodeEntry.tsx` — 6-digit email code field (sign-up confirmation when "Confirm email" is on)
 - `src/ui/PasswordChecklist.tsx` — live password-rule checklist under the sign-up password field
