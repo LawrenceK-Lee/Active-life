@@ -110,6 +110,8 @@
 - `supabase/seed/custom_exercises.json` — our own Pilates + warm-up exercises (source); `scripts/import-custom-exercises.mjs` → `supabase/seed/04_custom_exercises.sql`
 - `patches/` — patch-package patches applied on install (postinstall). react-native-body-highlighter: no tap handlers unless onBodyPartPress is passed, no `accessible` attr (avoids web console warnings)
 - `src/data/bodyFigure.ts` — useBodyFigure: heat-map figure from profile sex (else female when cycle tracking is on)
+- `public/` — web build template + PWA: index.html (viewport-fit, 16px inputs, 100dvh, .web-hit-44), manifest.json, icons/ (192/512/apple-touch)
+- `README.md` — short readme: web version for testers (export, EAS Hosting deploy, Add to Home Screen)
 - `src/ui/index.ts` — UI barrel: Screen, Card, Text, Button, Chip, Toggle, Input, CodeEntry, PasswordChecklist
 - `src/ui/CodeEntry.tsx` — 6-digit email code field (sign-up confirmation when "Confirm email" is on)
 - `src/ui/PasswordChecklist.tsx` — live password-rule checklist under the sign-up password field

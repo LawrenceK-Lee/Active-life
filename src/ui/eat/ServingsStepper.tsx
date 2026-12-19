@@ -1,6 +1,9 @@
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 
 import { Text } from '../Text';
+
+// react-native-web ignores hitSlop: a centred, invisible 44px hit area (public/index.html) stands in on web.
+const WEB_HIT = Platform.OS === 'web' ? ' web-hit-44' : '';
 
 export interface ServingsStepperProps {
   value: number;
@@ -29,7 +32,7 @@ function StepButton({
       disabled={disabled}
       onPress={onPress}
       hitSlop={6}
-      className={`h-9 w-9 items-center justify-center rounded-pill bg-surface-2 active:opacity-80 ${disabled ? 'opacity-50' : ''}`}
+      className={`h-9 w-9 items-center justify-center rounded-pill bg-surface-2 active:opacity-80 ${disabled ? 'opacity-50' : ''}${WEB_HIT}`}
     >
       <Text className="font-semibold">{symbol}</Text>
     </Pressable>

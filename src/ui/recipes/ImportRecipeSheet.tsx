@@ -1,6 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import {
   useImportRecipe,
@@ -68,7 +68,9 @@ function ImportRecipeForm({ country, onImported, onClose }: ImportRecipeSheetPro
       <Text variant="caption" muted>
         {photos
           ? 'Paste a link to a recipe page, or photograph a cookbook page or recipe card (the text is read on your phone). '
-          : 'Paste a link to a recipe page. '}
+          : Platform.OS === 'web'
+            ? 'Paste a link to a recipe page (importing from a photo needs the phone app). '
+            : 'Paste a link to a recipe page. '}
         Ingredients are matched to foods so the macros can be worked out when the recipe doesn’t
         list them.
       </Text>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover: the app pads itself with env(safe-area-inset-*) via react-native-safe-area-context. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="Active Life: training, meals and cycle in one place." />
+    <!-- Installable web app (Add to Home Screen). Colours: Sage light palette (src/theme/palettes.ts). -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#7C9A7E" />
+    <meta name="application-name" content="Active Life" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Active Life" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+        /* No rubber-band bounce / pull-to-refresh of the whole page; ScrollViews still scroll. */
+        overscroll-behavior: none;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      /* Follow the visible viewport on phones (browser toolbars shown/hidden). */
+      @supports (height: 100dvh) {
+        html,
+        body,
+        #root {
+          height: 100dvh;
+        }
+      }
+    </style>
+    <style id="active-life-mobile-web">
+      /* iOS Safari zooms the page when a focused field's font is under 16px. App inputs use
+         15px (text-body) on native; on the web build they get 16px so focusing doesn't zoom. */
+      input,
+      textarea,
+      select {
+        font-size: 16px !important;
+      }
+      /* react-native-web ignores hitSlop. Small icon buttons add this class on web for an
+         invisible, centred 44x44 tap area; it doesn't change how they look. */
+      .web-hit-44::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+      }
+      /* Removes the double-tap-to-zoom delay on taps. */
+      html {
+        touch-action: manipulation;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+    <script>
+      // Phone browsers: keep a focused field visible above the on-screen keyboard (e.g. workout
+      // set inputs near the bottom). Waits for the keyboard to open, then scrolls only if needed.
+      (function () {
+        if (!('ontouchstart' in window || navigator.maxTouchPoints > 0)) return;
+        document.addEventListener('focusin', function (e) {
+          var el = e.target;
+          if (!el || !el.matches || !el.matches('input, textarea')) return;
+          setTimeout(function () {
+            if (document.activeElement !== el) return;
+            var vv = window.visualViewport;
+            var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+            var top = vv ? vv.offsetTop : 0;
+            var r = el.getBoundingClientRect();
+            if (r.bottom > bottom - 8 || r.top < top) el.scrollIntoView({ block: 'center' });
+          }, 350);
+        });
+      })();
+    </script>
+  </body>
+</html>

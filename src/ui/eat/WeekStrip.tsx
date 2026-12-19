@@ -1,7 +1,10 @@
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 
 import { Text } from '../Text';
 import { dayLabel, dayOfMonth, weekDates, weekdayShort } from './format';
+
+// react-native-web ignores hitSlop: a centred, invisible 44px hit area (public/index.html) stands in on web.
+const WEB_HIT = Platform.OS === 'web' ? ' web-hit-44' : '';
 
 export interface WeekStripProps {
   weekStart: string;
@@ -21,7 +24,7 @@ function Arrow({ symbol, label, onPress }: { symbol: string; label: string; onPr
       accessibilityLabel={label}
       onPress={onPress}
       hitSlop={6}
-      className="h-11 w-8 items-center justify-center active:opacity-80"
+      className={`h-11 w-8 items-center justify-center active:opacity-80${WEB_HIT}`}
     >
       <Text variant="heading" muted>
         {symbol}
