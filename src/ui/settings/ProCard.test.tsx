@@ -28,7 +28,7 @@ describe('ProCard', () => {
   it('redeems a normalised code, and checks its shape first', async () => {
     await renderCard();
     expect(screen.getByTestId('pro-status').props.children).toBe('Free plan');
-    const input = screen.getByPlaceholderText('e.g. FRIENDS-2027');
+    const input = screen.getByLabelText('Have an access code?');
     await fireEvent.changeText(input, 'abc');
     await fireEvent.press(screen.getByText('Redeem'));
     expect(mockMutate).not.toHaveBeenCalled();

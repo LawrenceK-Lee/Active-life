@@ -72,7 +72,6 @@ export function ProCard({ allowCodes = Platform.OS === 'web' }: { allowCodes?: b
             onChangeText={setCode}
             autoCapitalize="characters"
             autoCorrect={false}
-            placeholder="e.g. FRIENDS-2027"
             onSubmitEditing={submit}
           />
           <Button
