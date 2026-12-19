@@ -9,7 +9,16 @@ import {
   tierDistance,
   type CatalogEntry,
 } from './catalog';
-import { PHASE_TIPS, generateWeek, isCompoundEntry } from './split';
+import {
+  PHASE_TIPS,
+  applyPhase,
+  dropsHighImpact,
+  formatReps,
+  generateWeek,
+  isCompoundEntry,
+  phaseIntensity,
+  trainingOffsets,
+} from './split';
 import type {
   Goal,
   GenerateWeekInput,
@@ -514,5 +523,40 @@ describe('generateWeek: cycle phases', () => {
         }
       }
     }
+  });
+});
+
+describe('shared phase helpers', () => {
+  it('trainingOffsets matches the generator weekdays', () => {
+    expect(trainingOffsets(3)).toEqual([0, 2, 4]);
+    expect(trainingOffsets(4)).toEqual([0, 1, 3, 4]);
+    expect(trainingOffsets(0)).toEqual([]);
+    expect(trainingOffsets(9)).toEqual([]);
+  });
+
+  it('applyPhase drops a set on menstrual days but never adds one', () => {
+    const rx = { sets: 3, low: 8, high: 12, unit: 'reps' as const, rest: 60 };
+    expect(applyPhase(rx, false, 'menstrual').sets).toBe(2);
+    expect(applyPhase({ ...rx, sets: 2 }, false, 'menstrual').sets).toBe(2);
+    expect(applyPhase({ ...rx, sets: 1 }, false, 'menstrual').sets).toBe(1);
+    expect(applyPhase(rx, false, 'luteal').high).toBe(10);
+    expect(applyPhase(rx, true, 'luteal').high).toBe(12);
+  });
+
+  it('formatReps writes ranges, fixed counts and times', () => {
+    const rx = { sets: 3, low: 8, high: 10, unit: 'reps' as const, rest: 60 };
+    expect(formatReps(rx)).toBe('8–10');
+    expect(formatReps({ ...rx, low: 5, high: 5 })).toBe('5');
+    expect(formatReps({ ...rx, low: 30, high: 45, unit: 's' })).toBe('30–45 s');
+    expect(formatReps({ ...rx, low: 90, high: 90, unit: 's' })).toBe('90 s');
+    expect(formatReps({ ...rx, low: 600, high: 600, unit: 's' })).toBe('10 min');
+  });
+
+  it('phaseIntensity falls back outside cycle mode', () => {
+    expect(phaseIntensity('menstrual', 'hard')).toBe('light');
+    expect(phaseIntensity('ovulatory', 'light')).toBe('hard');
+    expect(phaseIntensity(null, 'moderate')).toBe('moderate');
+    expect(dropsHighImpact('menstrual')).toBe(true);
+    expect(dropsHighImpact('luteal')).toBe(false);
   });
 });

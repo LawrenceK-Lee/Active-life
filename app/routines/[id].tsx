@@ -18,14 +18,27 @@ import {
   type RoutineInput,
 } from '@/data';
 import { suggestForDate } from '@/domain/training';
-import { startInputFromRoutine, targetRepsLow } from '@/domain/training/session';
+import {
+  DEFAULT_HOLD_SECONDS,
+  startInputFromRoutine,
+  targetRepsLow,
+  targetSecondsFrom,
+} from '@/domain/training/session';
 import { useTheme } from '@/theme';
 import { Button, Card, Input, LoadingScreen, Screen, Text } from '@/ui';
 import { confirmAction } from '@/ui/train/confirm';
+import { useWithWarmup } from '@/ui/train/useStartWorkout';
 
-type Draft = RoutineExerciseInput & { key: number };
+/** `timed`: started with a target time (kept while the field is being edited). */
+type Draft = RoutineExerciseInput & { key: number; timed: boolean };
 
-const NEW_EXERCISE = { targetSets: 3, targetReps: 10, restSeconds: 90 };
+const NEW_EXERCISE = { targetSets: 3, targetReps: 10, restSeconds: 90, targetSeconds: null };
+const NEW_TIMED_EXERCISE = {
+  targetSets: 3,
+  targetReps: null,
+  restSeconds: 60,
+  targetSeconds: DEFAULT_HOLD_SECONDS,
+};
 
 function parseIntOrNull(text: string): number | null {
   const value = parseInt(text, 10);
@@ -127,6 +140,7 @@ export default function RoutineEditorScreen() {
             targetSets: e.sets,
             targetReps: targetRepsLow(e.reps),
             restSeconds: e.restSeconds,
+            targetSeconds: e.targetSeconds ?? targetSecondsFrom(e.reps),
           })),
         }
       : EMPTY;
@@ -145,10 +159,11 @@ function Editor({ id, initial }: { id: string | null; initial: Initial }) {
   const pick = useExercisePick();
   const active = useActiveSession();
   const start = useWorkoutStore((s) => s.start);
+  const withWarmup = useWithWarmup();
 
   const [name, setName] = useState(initial.name);
   const [items, setItems] = useState<Draft[]>(() =>
-    initial.exercises.map((e, i) => ({ ...e, key: i })),
+    initial.exercises.map((e, i) => ({ ...e, key: i, timed: e.targetSeconds !== null })),
   );
   const [saved, setSaved] = useState(false);
   const nextKey = useRef(initial.exercises.length);
@@ -159,10 +174,19 @@ function Editor({ id, initial }: { id: string | null; initial: Initial }) {
   const clearPick = pick.clear;
   useEffect(() => {
     if (picked?.target !== 'routine') return;
-    setItems((list) => [...list, { slug: picked.slug, ...NEW_EXERCISE, key: nextKey.current++ }]);
+    const timed = exercises.get(picked.slug)?.measure === 'time';
+    setItems((list) => [
+      ...list,
+      {
+        slug: picked.slug,
+        ...(timed ? NEW_TIMED_EXERCISE : NEW_EXERCISE),
+        key: nextKey.current++,
+        timed,
+      },
+    ]);
     setSaved(false);
     clearPick();
-  }, [picked, clearPick]);
+  }, [picked, clearPick, exercises]);
 
   const edit = (fn: (list: Draft[]) => Draft[]) => {
     setItems(fn);
@@ -184,7 +208,7 @@ function Editor({ id, initial }: { id: string | null; initial: Initial }) {
     name,
     source,
     dayLabel,
-    exercises: items.map(({ key: _key, ...e }) => e),
+    exercises: items.map(({ key: _key, timed: _timed, ...e }) => e),
   });
 
   const onSave = () =>
@@ -210,9 +234,11 @@ function Editor({ id, initial }: { id: string | null; initial: Initial }) {
     save.mutate(data, {
       onSuccess: (routineId) => {
         start(
-          startInputFromRoutine(
-            { ...data, id: routineId, name: data.name.trim() },
-            todayLocalIso(),
+          withWarmup(
+            startInputFromRoutine(
+              { ...data, id: routineId, name: data.name.trim() },
+              todayLocalIso(),
+            ),
           ),
           auth.user.id,
         );
@@ -245,6 +271,7 @@ function Editor({ id, initial }: { id: string | null; initial: Initial }) {
       {items.length === 0 ? <Text muted>No exercises yet. Add some from the library.</Text> : null}
       {items.map((item, index) => {
         const label = exercises.get(item.slug)?.name ?? item.slug;
+        const timed = item.timed || exercises.get(item.slug)?.measure === 'time';
         return (
           <Card key={item.key} className="gap-2" testID={`routine-item-${index}`}>
             <View className="flex-row items-center">
@@ -276,11 +303,19 @@ function Editor({ id, initial }: { id: string | null; initial: Initial }) {
                 value={item.targetSets}
                 onChange={(v) => update(item.key, { targetSets: v })}
               />
-              <Field
-                label="Reps"
-                value={item.targetReps}
-                onChange={(v) => update(item.key, { targetReps: v })}
-              />
+              {timed ? (
+                <Field
+                  label="Time (s)"
+                  value={item.targetSeconds}
+                  onChange={(v) => update(item.key, { targetSeconds: v })}
+                />
+              ) : (
+                <Field
+                  label="Reps"
+                  value={item.targetReps}
+                  onChange={(v) => update(item.key, { targetReps: v })}
+                />
+              )}
               <Field
                 label="Rest (s)"
                 value={item.restSeconds}

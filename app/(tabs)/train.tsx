@@ -202,7 +202,7 @@ export default function TrainScreen() {
   return (
     <Screen scroll>
       <ResumeBar />
-      {prefs.daysPerWeek === 0 ? (
+      {prefs.daysPerWeek === 0 && !plan.program ? (
         <Card className="gap-3" testID="own-workouts">
           <Text variant="heading">Pick your own workouts</Text>
           <Text variant="caption" muted>
@@ -224,7 +224,14 @@ export default function TrainScreen() {
         </Card>
       ) : (
         <>
-          <Text variant="title">This week</Text>
+          <View className="gap-0.5">
+            <Text variant="title">This week</Text>
+            {plan.program ? (
+              <Text variant="caption" muted testID="week-program">
+                Program: {plan.program.name}
+              </Text>
+            ) : null}
+          </View>
           <TodayCard day={day} plan={plan} today={today} onStart={onStart} />
           <WeekList plan={plan} today={today} done={done.data ?? new Set()} />
         </>
@@ -242,6 +249,16 @@ export default function TrainScreen() {
           {prefsSummary(prefs)} ›
         </Text>
       </Pressable>
+      <ListRow
+        testID="programs-row"
+        title="Programs"
+        subtitle={
+          prefs.activeProgram
+            ? `Following ${prefs.activeProgram.name}`
+            : 'Premade plans for every stage, incl. Pilates'
+        }
+        onPress={() => router.push('/programs')}
+      />
       <ListRow
         title="My routines"
         subtitle="Build and start your own workouts"

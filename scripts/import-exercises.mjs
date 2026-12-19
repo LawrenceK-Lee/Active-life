@@ -27,10 +27,34 @@ const COLUMNS = [
   'image_end',
   'form_cues',
   'common_mistakes',
+  'measure',
 ];
 const UPDATE_COLUMNS = COLUMNS.filter(
   (c) => c !== 'slug' && c !== 'form_cues' && c !== 'common_mistakes',
 );
+
+// How sets are logged: 'time' for holds (a duration), 'reps' for everything else.
+// Static stretches are holds, except these two, which are short repeated lifts.
+const STRETCH_REPS = new Set(['superman', 'lower_back_curl']);
+// Holds outside the stretching category.
+const TIME_SLUGS = new Set([
+  'plank',
+  'side_bridge',
+  'isometric_neck_exercise_-_front_and_back',
+  'isometric_neck_exercise_-_sides',
+  'isometric_chest_squeezes',
+  'plate_pinch',
+  'balance_board',
+  'downward_facing_balance',
+]);
+
+export function measureFor(e, slug) {
+  if (TIME_SLUGS.has(slug)) return 'time';
+  if (e.category === 'stretching' && e.force === 'static' && !STRETCH_REPS.has(slug)) {
+    return 'time';
+  }
+  return 'reps';
+}
 
 function sqlText(value) {
   if (value === null || value === undefined) return 'NULL';
@@ -73,6 +97,7 @@ export function transform(e) {
     image_end: images.length > 1 ? `${slug}/1.jpg` : null,
     form_cues: [],
     common_mistakes: [],
+    measure: measureFor(e, slug),
   };
 }
 
@@ -119,8 +144,9 @@ async function main() {
   fs.mkdirSync(path.dirname(SEED_FILE), { recursive: true });
   fs.writeFileSync(SEED_FILE, sql, 'utf8');
   const images = rows.reduce((n, r) => n + (r.image_start ? 1 : 0) + (r.image_end ? 1 : 0), 0);
+  const timed = rows.filter((r) => r.measure === 'time').length;
   console.log(
-    `Wrote ${rows.length} exercises (${images} image paths) to ${path.relative(ROOT, SEED_FILE)} (${(Buffer.byteLength(sql) / 1024).toFixed(0)} KiB)`,
+    `Wrote ${rows.length} exercises (${images} image paths, ${timed} timed) to ${path.relative(ROOT, SEED_FILE)} (${(Buffer.byteLength(sql) / 1024).toFixed(0)} KiB)`,
   );
 }
 

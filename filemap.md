@@ -102,6 +102,12 @@
 - `src/domain/privacyPolicy.ts` — privacy policy text, single source; generates docs/privacy-policy.md/.html (`UPDATE_PRIVACY_POLICY=1 npx jest privacyPolicy`)
 - `docs/privacy-policy.md`, `docs/privacy-policy.html` — generated policy for store listings (placeholders: developer name, contact email, region, date)
 - `supabase/functions/delete-account/` — Edge Function: verifies JWT, removes the caller's storage files, deletes the auth user (rows cascade)
+- `app/programs/` — premade programs: list (level/Pilates filters) and detail (week, heat maps, Start / Save as routines)
+- `src/domain/training/programs.ts` — 11 premade programs (beginner/intermediate/advanced, Pilates), slugs checked against the seed
+- `src/domain/training/programWeek.ts` — active-program schedule (program's own days, Mon/Wed/Fri spacing, cycling from start week), planWeek
+- `src/domain/training/warmup.ts` — buildWarmup: deterministic 5–8 min warm-up for a workout's muscles and equipment
+- `src/ui/train/WarmupCard.tsx`, `ProgramCard.tsx` — session warm-up runner; program list card
+- `supabase/seed/custom_exercises.json` — our own Pilates + warm-up exercises (source); `scripts/import-custom-exercises.mjs` → `supabase/seed/04_custom_exercises.sql`
 - `src/ui/index.ts` — UI barrel: Screen, Card, Text, Button, Chip, Toggle, Input, CodeEntry, PasswordChecklist
 - `src/ui/CodeEntry.tsx` — 6-digit email code field (sign-up confirmation when "Confirm email" is on)
 - `src/ui/PasswordChecklist.tsx` — live password-rule checklist under the sign-up password field

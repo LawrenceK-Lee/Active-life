@@ -10,7 +10,7 @@ const mockUpdateProfile = jest.fn();
 const mockSetSlot = jest.fn();
 const mockState = {
   uid: 'me',
-  showMacros: false,
+  showMacros: false as boolean | undefined,
   recipe: null as Recipe | null,
 };
 
@@ -97,6 +97,13 @@ describe('RecipeDetailScreen', () => {
     expect(screen.getByText('by @me.cooks · 25 min')).toBeTruthy();
     expect(screen.queryByText('iron mg')).toBeNull();
     expect(screen.queryByTestId('macro-grid')).toBeNull();
+  });
+
+  it('hides macros for a profile without a saved choice (default off)', async () => {
+    mockState.showMacros = undefined;
+    await renderScreen();
+    expect(screen.queryByTestId('macro-grid')).toBeNull();
+    expect(screen.getByTestId('show-macros').props.value).toBe(false);
   });
 
   it('shows kcal, macros, iron and the source when on', async () => {

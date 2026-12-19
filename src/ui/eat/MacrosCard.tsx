@@ -11,8 +11,8 @@ export function MacrosCard() {
   const { data: profile } = useProfile();
   const macrosUpdate = useUpdateProfile();
   const showMacros = macrosUpdate.isPending
-    ? (macrosUpdate.variables?.show_macros ?? profile?.show_macros ?? true)
-    : (profile?.show_macros ?? true);
+    ? (macrosUpdate.variables?.show_macros ?? profile?.show_macros ?? false)
+    : (profile?.show_macros ?? false);
   const error = macrosUpdate.error?.message;
 
   return (

@@ -16,6 +16,8 @@ export interface TodayWorkoutCardProps {
   day: PlannedDay | null;
   /** Today's day_log row, for the finished state. */
   log: DayLogEntry | undefined;
+  /** Name of the active program the day comes from, if any. */
+  programName?: string;
 }
 
 /** "Lower body · Light · ~35 min · 5 exercises". Exported for tests. */
@@ -26,7 +28,7 @@ export function workoutMeta(day: PlannedDay): string {
 }
 
 /** Today's suggested workout (mockup 2): start it, or show it done / a rest day. */
-export function TodayWorkoutCard({ day, log }: TodayWorkoutCardProps) {
+export function TodayWorkoutCard({ day, log, programName }: TodayWorkoutCardProps) {
   const router = useRouter();
   const onStart = useStartWorkout();
 
@@ -64,7 +66,7 @@ export function TodayWorkoutCard({ day, log }: TodayWorkoutCardProps) {
       <View className="flex-row items-center justify-between gap-2">
         <Text variant="heading">Today&apos;s workout</Text>
         <View className="rounded-pill bg-surface-2 px-2.5 py-1">
-          <Text variant="caption">Suggested</Text>
+          <Text variant="caption">{programName ?? 'Suggested'}</Text>
         </View>
       </View>
       <Text variant="caption" muted>

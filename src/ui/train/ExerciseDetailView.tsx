@@ -9,7 +9,7 @@ import { Card } from '../Card';
 import { Text } from '../Text';
 import { BodyHeatMap } from './BodyHeatMap';
 import { ExerciseImage } from './ExerciseImage';
-import { capitalize, equipmentLabel } from './labels';
+import { capitalize, equipmentChipLabel } from './labels';
 
 export const SAFETY_NOTE = 'Use a weight you can control; stop if you feel pain.';
 
@@ -40,39 +40,46 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-/** Exercise detail in SPEC §10 order: images → chips → steps → cues → mistakes → safety → heat map. */
+/**
+ * Exercise detail in SPEC §10 order: images → chips → steps → cues → mistakes → safety → heat map.
+ * Exercises without pictures skip the image row.
+ */
 export function ExerciseDetailView({ exercise }: { exercise: ExerciseDetail }) {
   const [enlarged, setEnlarged] = useState<{ path: string | null; label: string } | null>(null);
   const load = muscleLoad([{ exercise, sets: 1 }]);
   const images = exercise.media.frames;
   const is3d = exercise.media.kind === '3d';
+  // Our own exercises have no pictures: no empty Start/End boxes, just the chips.
+  const hasImages = images.some((img) => img.path !== null);
 
   return (
     <>
       <ScrollView contentContainerClassName="gap-3 px-4 py-4" testID="exercise-detail">
         <Text variant="title">{exercise.name}</Text>
-        <View className="flex-row gap-2">
-          {images.map((img) => (
-            <Pressable
-              key={img.label}
-              className="flex-1 gap-1"
-              onPress={() => setEnlarged(img)}
-              disabled={!img.path}
-              accessibilityRole="button"
-              accessibilityLabel={`${img.label === 'Movement' ? 'Movement' : `${img.label} position`}. Tap to enlarge.`}
-            >
-              <ExerciseImage
-                path={img.path}
-                label={`${exercise.name}, ${is3d ? '3D illustration, ' : ''}${img.label.toLowerCase()}${img.label === 'Movement' ? '' : ' position'}`}
-                className="aspect-square w-full rounded-input"
-                placeholderText="No image"
-              />
-              <Text variant="caption" muted>
-                {img.label}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
+        {hasImages ? (
+          <View className="flex-row gap-2" testID="exercise-images">
+            {images.map((img) => (
+              <Pressable
+                key={img.label}
+                className="flex-1 gap-1"
+                onPress={() => setEnlarged(img)}
+                disabled={!img.path}
+                accessibilityRole="button"
+                accessibilityLabel={`${img.label === 'Movement' ? 'Movement' : `${img.label} position`}. Tap to enlarge.`}
+              >
+                <ExerciseImage
+                  path={img.path}
+                  label={`${exercise.name}, ${is3d ? '3D illustration, ' : ''}${img.label.toLowerCase()}${img.label === 'Movement' ? '' : ' position'}`}
+                  className="aspect-square w-full rounded-input"
+                  placeholderText="No image"
+                />
+                <Text variant="caption" muted>
+                  {img.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
         {exercise.media.credit ? (
           <Text variant="caption" muted>
             {exercise.media.credit}
@@ -85,7 +92,9 @@ export function ExerciseDetailView({ exercise }: { exercise: ExerciseDetail }) {
           {exercise.secondaryMuscles.map((m) => (
             <Tag key={`s-${m}`} label={muscleLabel(m)} />
           ))}
-          {exercise.equipment ? <Tag label={equipmentLabel(exercise.equipment)} /> : null}
+          {exercise.equipment || !hasImages ? (
+            <Tag label={equipmentChipLabel(exercise.equipment, hasImages)} />
+          ) : null}
           <Tag label={capitalize(exercise.level)} />
         </View>
         {exercise.instructions.length > 0 ? (

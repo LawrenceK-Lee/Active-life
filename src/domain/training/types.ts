@@ -19,6 +19,8 @@ export type PlannedExercise = {
   reps: string;
   restSeconds: number;
   note?: string;
+  /** Target hold per set for timed exercises (premade programs), in seconds. */
+  targetSeconds?: number;
 };
 
 export type Intensity = 'light' | 'moderate' | 'hard';
@@ -51,6 +53,8 @@ export type WeekPlan = {
   days: PlannedDay[];
   /** Dates of the week with no planned day, in date order. */
   restDays: string[];
+  /** Set when the days come from a premade program instead of the generator. */
+  program?: { id: string; name: string };
 };
 
 export type EquipmentTier = 'full_gym' | 'dumbbells' | 'bodyweight';

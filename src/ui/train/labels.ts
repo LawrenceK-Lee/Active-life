@@ -1,4 +1,10 @@
-import type { EquipmentTier, Intensity, TrainingLevel } from '@/domain/training';
+import type {
+  EquipmentTier,
+  Intensity,
+  ProgramEquipment,
+  ProgramLevel,
+  TrainingLevel,
+} from '@/domain/training';
 
 export const INTENSITY_LABELS: Record<Intensity, string> = {
   light: 'Light',
@@ -9,6 +15,20 @@ export const INTENSITY_LABELS: Record<Intensity, string> = {
 export const LEVEL_LABELS: Record<TrainingLevel, string> = {
   beginner: 'Beginner',
   intermediate: 'Intermediate',
+};
+
+export const PROGRAM_LEVEL_LABELS: Record<ProgramLevel, string> = {
+  beginner: 'Beginner',
+  intermediate: 'Intermediate',
+  advanced: 'Advanced',
+};
+
+export const PROGRAM_EQUIPMENT_LABELS: Record<ProgramEquipment, string> = {
+  bodyweight: 'Bodyweight',
+  mat: 'Mat',
+  dumbbells: 'Dumbbells',
+  gym: 'Gym',
+  barbell: 'Barbell',
 };
 
 export const EQUIPMENT_TIER_LABELS: Record<EquipmentTier, string> = {
@@ -30,6 +50,7 @@ export const DATASET_EQUIPMENT = [
   'medicine ball',
   'exercise ball',
   'foam roll',
+  'mat',
   'other',
 ] as const;
 
@@ -38,6 +59,18 @@ export function equipmentLabel(value: string | null): string {
   if (!value) return 'None';
   if (value === 'e-z curl bar') return 'E-Z curl bar';
   return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+/**
+ * Equipment chip on the exercise detail. Without pictures (our own exercises) mat work reads
+ * "Mat exercise" and body-only work "No equipment".
+ */
+export function equipmentChipLabel(value: string | null, hasImages: boolean): string {
+  if (!hasImages) {
+    if (value === 'mat') return 'Mat exercise';
+    if (!value || value === 'body only') return 'No equipment';
+  }
+  return equipmentLabel(value);
 }
 
 export function capitalize(value: string): string {

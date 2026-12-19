@@ -34,7 +34,13 @@ function SettingsHeaderButton() {
         accessibilityRole="button"
         accessibilityLabel="Settings"
         hitSlop={8}
-        style={{ minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center', marginRight: 8 }}
+        style={{
+          minHeight: 44,
+          minWidth: 44,
+          alignItems: 'center',
+          justifyContent: 'center',
+          marginRight: 8,
+        }}
       >
         <Ionicons name="settings-outline" size={22} color={colors.text} />
       </Pressable>

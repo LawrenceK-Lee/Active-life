@@ -18,10 +18,15 @@ import { alternativesFor, muscleLoad, type MuscleLoad } from '@/domain/training'
 import {
   elapsedSeconds,
   formatClock,
+  holdSecondsFor,
+  showsWeight,
   loadSets,
   restRemaining,
+  setTimerRemaining,
   summarize,
   targetRepsLow,
+  warmupRemaining,
+  weightOptional,
   type FinishPayload,
 } from '@/domain/training/session';
 import { Button, Card, Screen, Text } from '@/ui';
@@ -31,13 +36,18 @@ import { durationLabel } from '@/ui/train/labels';
 import { RestTimerBar } from '@/ui/train/RestTimerBar';
 import { SessionExerciseCard } from '@/ui/train/SessionExerciseCard';
 import { Sheet } from '@/ui/train/Sheet';
+import { WarmupCard } from '@/ui/train/WarmupCard';
 
-function haptic() {
+function haptic(kind: 'tap' | 'done' = 'tap') {
   if (Platform.OS === 'web') return;
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const Haptics = require('expo-haptics') as typeof import('expo-haptics');
-    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    const done =
+      kind === 'done'
+        ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+        : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    void done.catch(() => {});
   } catch {
     // No haptics available.
   }
@@ -123,9 +133,13 @@ export default function WorkoutSessionScreen() {
   const prefs = useTrainingPrefs();
   const save = useSaveSession();
   const pick = useExercisePick();
-  const now = useNow(1000, !!session);
+  // Tick faster while a countdown runs, so it reaches 0:00 on time.
+  const counting = !!session?.setTimer || session?.warmup?.status === 'running';
+  const now = useNow(counting ? 250 : 1000, !!session);
   const [summary, setSummary] = useState<FinishPayload | null>(null);
   const [swapKey, setSwapKey] = useState<string | null>(null);
+  // `key:slug` of mat/bodyweight exercises whose KG column was revealed with "+ kg".
+  const [weightShown, setWeightShown] = useState<ReadonlySet<string>>(() => new Set());
 
   const slugs = useMemo(() => session?.exercises.map((e) => e.slug) ?? [], [session]);
   const prev = useLastSetsFor(slugs);
@@ -139,6 +153,22 @@ export default function WorkoutSessionScreen() {
     addExercise({ slug: picked.slug });
     clearPick();
   }, [picked, addExercise, clearPick]);
+
+  // Countdowns that reach zero: log the timed set / move to the next warm-up move.
+  const timerDone = !!session?.setTimer && setTimerRemaining(session, now) === 0;
+  const moveDone = session?.warmup?.status === 'running' && warmupRemaining(session, now) === 0;
+  const endSetTimer = store.endSetTimer;
+  const advanceWarmup = store.advanceWarmup;
+  useEffect(() => {
+    if (!timerDone) return;
+    haptic('done');
+    endSetTimer();
+  }, [timerDone, endSetTimer]);
+  useEffect(() => {
+    if (!moveDone) return;
+    haptic('done');
+    advanceWarmup();
+  }, [moveDone, advanceWarmup]);
 
   if (summary) {
     return <Summary payload={summary} exercises={exercises} onDone={() => router.back()} />;
@@ -221,6 +251,15 @@ export default function WorkoutSessionScreen() {
             Couldn&apos;t save: {save.error.message}. Your sets are kept; try again.
           </Text>
         ) : null}
+        {session.warmup ? (
+          <WarmupCard
+            warmup={session.warmup}
+            remainingSeconds={warmupRemaining(session, now)}
+            onStart={store.startWarmup}
+            onSkipMove={store.skipWarmupMove}
+            onSkipWarmup={store.skipWarmup}
+          />
+        ) : null}
         {remaining > 0 ? (
           <RestTimerBar
             remainingSeconds={remaining}
@@ -231,19 +270,46 @@ export default function WorkoutSessionScreen() {
         ) : null}
         {session.exercises.map((exercise) => {
           const prevSets = prev.data?.[exercise.slug];
+          const timed =
+            exercises.get(exercise.slug)?.measure === 'time' || exercise.targetSeconds != null;
+          const holdSeconds = holdSecondsFor(exercise);
+          const showWeight = showsWeight({
+            optional: weightOptional(exercises.get(exercise.slug)),
+            revealed: weightShown.has(`${exercise.key}:${exercise.slug}`),
+            sets: exercise.sets,
+            prev: prevSets,
+          });
+          const timer =
+            session.setTimer?.exerciseKey === exercise.key
+              ? { index: session.setTimer.index, remainingSeconds: setTimerRemaining(session, now) }
+              : null;
           return (
             <SessionExerciseCard
               key={exercise.key}
               exercise={exercise}
               name={nameOf(exercise.slug)}
               prev={prevSets}
+              timed={timed}
+              holdSeconds={holdSeconds}
+              timer={timer}
+              onStartTimer={(index) => {
+                haptic();
+                store.startSetTimer(exercise.key, index);
+              }}
+              onStopTimer={store.endSetTimer}
+              showWeight={showWeight}
+              onShowWeight={() =>
+                setWeightShown((shown) => new Set(shown).add(`${exercise.key}:${exercise.slug}`))
+              }
               onUpdate={(index, patch) => store.updateSet(exercise.key, index, patch)}
               onToggle={(index) => {
                 const p = prevSets?.[index] ?? prevSets?.[prevSets.length - 1];
-                const fallback = {
-                  weightKg: p?.weightKg ?? null,
-                  reps: p?.reps ?? targetRepsLow(exercise.targetReps),
-                };
+                const fallback = timed
+                  ? { durationSeconds: holdSeconds }
+                  : {
+                      weightKg: showWeight ? (p?.weightKg ?? null) : null,
+                      reps: p?.reps ?? targetRepsLow(exercise.targetReps),
+                    };
                 if (!exercise.sets[index]?.completed) haptic();
                 store.toggleComplete(exercise.key, index, fallback);
               }}

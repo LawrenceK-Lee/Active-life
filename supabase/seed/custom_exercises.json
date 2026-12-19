@@ -1,0 +1,754 @@
+[
+  {
+    "slug": "pilates_hundred",
+    "name": "The Hundred",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["shoulders"],
+    "equipment": "mat",
+    "level": "beginner",
+    "force": "static",
+    "measure": "time",
+    "instructions": [
+      "Lie on your back with your knees bent into a tabletop position and your arms long by your sides.",
+      "Breathe out, nod your chin and curl your head and shoulders off the mat.",
+      "Reach your arms forward just above the mat and stretch your legs out to a height you can hold.",
+      "Pump your arms up and down in small, brisk beats: breathe in for five pumps, then out for five.",
+      "Keep going for ten breaths, then hug your knees in and lower your head."
+    ],
+    "form_cues": [
+      "Draw your belly button towards your spine",
+      "Keep your gaze on your thighs",
+      "Pump from the shoulders, not the wrists",
+      "Lower your legs only as far as your back stays down"
+    ],
+    "common_mistakes": [
+      "Arching the lower back off the mat",
+      "Straining the neck instead of curling from the ribs",
+      "Holding the breath between pumps"
+    ]
+  },
+  {
+    "slug": "pilates_roll_up",
+    "name": "Roll-Up",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["hamstrings", "lower back"],
+    "equipment": "mat",
+    "level": "intermediate",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back with your legs long and together and your arms reaching overhead.",
+      "Breathe in and lift your arms towards the ceiling.",
+      "Breathe out and peel your head, shoulders and spine off the mat one segment at a time.",
+      "Reach forward over your legs, keeping your belly drawn in.",
+      "Breathe in to start rolling back, then breathe out as you lower bone by bone to the start."
+    ],
+    "form_cues": [
+      "Move one vertebra at a time",
+      "Keep your legs heavy on the mat",
+      "Scoop the belly as you reach forward",
+      "Bend your knees slightly if your feet lift"
+    ],
+    "common_mistakes": [
+      "Throwing the arms to build momentum",
+      "Lifting the legs as the torso rises",
+      "Rolling down flat instead of through the spine"
+    ]
+  },
+  {
+    "slug": "pilates_single_leg_circles",
+    "name": "Single-Leg Circles",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["quadriceps", "adductors"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back with one leg stretched towards the ceiling and the other long on the mat or bent.",
+      "Press your arms into the mat by your sides to steady your pelvis.",
+      "Draw a small circle with the raised leg: across your body, down, around and back up.",
+      "Do five circles in one direction, then five the other way.",
+      "Switch legs and repeat."
+    ],
+    "form_cues": [
+      "Keep both hips heavy and level",
+      "Make the circles only as big as you can control",
+      "Lead the movement from the hip, not the foot",
+      "Soften the raised knee if the hamstring is tight"
+    ],
+    "common_mistakes": [
+      "Rocking the pelvis from side to side",
+      "Drawing circles too large to control",
+      "Letting the supporting leg lift off the mat"
+    ]
+  },
+  {
+    "slug": "pilates_rolling_like_a_ball",
+    "name": "Rolling Like a Ball",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["lower back"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Sit near the front of your mat, hug your shins and lift your feet so you balance just behind your sit bones.",
+      "Round your spine into a C shape and tuck your chin slightly.",
+      "Breathe in and roll back onto your shoulder blades, keeping the shape.",
+      "Breathe out and roll back up to balance without letting your feet touch down.",
+      "Repeat for the set, keeping the same tight ball shape."
+    ],
+    "form_cues": [
+      "Keep the gap between heels and seat the same",
+      "Roll onto the shoulder blades, never the neck",
+      "Use your belly, not a kick, to return",
+      "Pause briefly at the top to balance"
+    ],
+    "common_mistakes": [
+      "Rolling onto the head or neck",
+      "Opening the ball shape to build momentum",
+      "Landing the feet at the top of each roll"
+    ]
+  },
+  {
+    "slug": "pilates_single_leg_stretch",
+    "name": "Single-Leg Stretch",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["quadriceps"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back, curl your head and shoulders up and draw both knees towards your chest.",
+      "Stretch one leg out at a diagonal while holding the other shin with both hands.",
+      "Switch legs, drawing the straight leg in as the bent leg stretches out.",
+      "Keep alternating with a steady rhythm, breathing out on each switch.",
+      "Count one rep for each leg change."
+    ],
+    "form_cues": [
+      "Hold the curl steady throughout",
+      "Reach the straight leg long, not high",
+      "Keep the lower back pressed into the mat",
+      "Breathe out with every switch"
+    ],
+    "common_mistakes": [
+      "Dropping the head between switches",
+      "Lowering the leg so far the back arches",
+      "Rushing and losing control of the pelvis"
+    ]
+  },
+  {
+    "slug": "pilates_double_leg_stretch",
+    "name": "Double-Leg Stretch",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["shoulders", "quadriceps"],
+    "equipment": "mat",
+    "level": "intermediate",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back, curl your head and shoulders up and hug both knees in.",
+      "Breathe in and reach your arms overhead as you stretch both legs out on a diagonal.",
+      "Hold your curl still at full stretch.",
+      "Breathe out, circle your arms round and draw your knees back in to hug them.",
+      "Repeat for the set."
+    ],
+    "form_cues": [
+      "Stay curled up as your arms go back",
+      "Stretch arms and legs away at the same time",
+      "Keep your ribs knitted down",
+      "Raise the legs higher to protect the back"
+    ],
+    "common_mistakes": [
+      "Dropping the head when the arms reach back",
+      "Arching the back as the legs extend",
+      "Moving arms and legs out of time"
+    ]
+  },
+  {
+    "slug": "pilates_criss_cross",
+    "name": "Criss-Cross",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": [],
+    "equipment": "mat",
+    "level": "intermediate",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back with your hands behind your head and your knees in tabletop.",
+      "Curl your head and shoulders up off the mat.",
+      "Stretch one leg out on a diagonal and rotate your ribs towards the bent knee.",
+      "Switch legs and rotate to the other side, passing through the centre.",
+      "Keep alternating slowly; each turn counts as one rep."
+    ],
+    "form_cues": [
+      "Rotate from the ribs, not the elbows",
+      "Keep the elbows wide",
+      "Hold each twist for a moment",
+      "Keep the pelvis still and level"
+    ],
+    "common_mistakes": [
+      "Pulling on the head with the hands",
+      "Swinging the elbow instead of turning the torso",
+      "Rocking the hips with each twist"
+    ]
+  },
+  {
+    "slug": "pilates_spine_stretch_forward",
+    "name": "Spine Stretch Forward",
+    "category": "pilates",
+    "primary_muscles": ["lower back"],
+    "secondary_muscles": ["hamstrings", "abdominals"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Sit tall with your legs straight and a little wider than your hips, feet flexed.",
+      "Reach your arms forward at shoulder height.",
+      "Breathe out and round forward from the top of your head, as if curling over a ball.",
+      "Breathe in and restack your spine from the base up to sitting tall.",
+      "Repeat for the set."
+    ],
+    "form_cues": [
+      "Sit tall on your sit bones first",
+      "Draw the belly in as you round",
+      "Keep the shoulders away from your ears",
+      "Bend your knees if you cannot sit upright"
+    ],
+    "common_mistakes": [
+      "Collapsing the lower back before you start",
+      "Reaching with the arms instead of rounding the spine",
+      "Letting the legs roll inwards"
+    ]
+  },
+  {
+    "slug": "pilates_saw",
+    "name": "Saw",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["hamstrings", "lower back"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Sit tall with your legs wide and your arms stretched out to the sides at shoulder height.",
+      "Breathe in and turn your torso towards one leg.",
+      "Breathe out and reach the opposite hand past the outside of that foot, rounding forward.",
+      "Breathe in to sit back up, then return to the centre.",
+      "Repeat to the other side; each side counts as one rep."
+    ],
+    "form_cues": [
+      "Keep both sit bones on the mat",
+      "Turn first, then fold",
+      "Reach the back arm long behind you",
+      "Breathe out fully on the reach"
+    ],
+    "common_mistakes": [
+      "Lifting one hip off the mat",
+      "Folding forward without the twist",
+      "Hunching the shoulders up"
+    ]
+  },
+  {
+    "slug": "pilates_swan",
+    "name": "Swan",
+    "category": "pilates",
+    "primary_muscles": ["lower back"],
+    "secondary_muscles": ["glutes", "middle back"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Lie face down with your hands under your shoulders and your legs together.",
+      "Breathe in and lengthen through the crown of your head.",
+      "Press gently through your hands and lift your head, chest and ribs into a long arch.",
+      "Breathe out and lower with control back to the mat.",
+      "Repeat for the set."
+    ],
+    "form_cues": [
+      "Lengthen forward before you lift",
+      "Keep the belly lightly drawn in",
+      "Lift only as high as feels comfortable",
+      "Keep the shoulders down and wide"
+    ],
+    "common_mistakes": [
+      "Pushing up with the arms alone",
+      "Crunching the neck by looking up",
+      "Squeezing the glutes hard and gripping"
+    ]
+  },
+  {
+    "slug": "pilates_swimming",
+    "name": "Swimming",
+    "category": "pilates",
+    "primary_muscles": ["lower back"],
+    "secondary_muscles": ["glutes", "shoulders", "hamstrings"],
+    "equipment": "mat",
+    "level": "intermediate",
+    "measure": "time",
+    "instructions": [
+      "Lie face down with your arms stretched overhead and your legs long.",
+      "Draw your belly in and lift your arms, chest and legs a little off the mat.",
+      "Flutter opposite arm and leg up and down in small, quick beats.",
+      "Breathe in for five beats and out for five, keeping your torso steady.",
+      "Continue for the set time, then rest face down."
+    ],
+    "form_cues": [
+      "Reach long rather than high",
+      "Keep the neck in line with the spine",
+      "Keep the movements small and quick",
+      "Hold the belly in throughout"
+    ],
+    "common_mistakes": [
+      "Lifting the head and straining the neck",
+      "Rocking side to side",
+      "Bending the knees to kick"
+    ]
+  },
+  {
+    "slug": "pilates_side_lying_leg_lifts",
+    "name": "Side-Lying Leg Lifts",
+    "category": "pilates",
+    "primary_muscles": ["abductors"],
+    "secondary_muscles": ["glutes", "abdominals"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your side in a straight line with your head resting on your lower arm.",
+      "Stack your hips and shoulders and bring your legs slightly forward.",
+      "Breathe out and lift your top leg to about hip height, keeping it long.",
+      "Breathe in and lower it with control without resting.",
+      "Complete the set, then turn over for the other leg."
+    ],
+    "form_cues": [
+      "Keep the hips stacked",
+      "Lead with the heel, toes forward",
+      "Lift the waist off the mat",
+      "Lower slowly with control"
+    ],
+    "common_mistakes": [
+      "Rolling the top hip backwards",
+      "Swinging the leg too high",
+      "Sinking into the bottom shoulder"
+    ]
+  },
+  {
+    "slug": "pilates_clamshell",
+    "name": "Clamshell",
+    "category": "pilates",
+    "primary_muscles": ["glutes"],
+    "secondary_muscles": ["abductors"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your side with your knees bent and your heels in line with your seat.",
+      "Rest your head on your lower arm and stack your hips.",
+      "Keeping your heels together, breathe out and open your top knee like a shell.",
+      "Breathe in and close it slowly.",
+      "Complete the set, then repeat on the other side."
+    ],
+    "form_cues": [
+      "Keep your feet touching",
+      "Open only as far as the hips stay still",
+      "Squeeze the side of the seat at the top",
+      "Move slowly both ways"
+    ],
+    "common_mistakes": [
+      "Rolling the pelvis back to open further",
+      "Rushing the reps",
+      "Letting the feet separate"
+    ]
+  },
+  {
+    "slug": "pilates_shoulder_bridge",
+    "name": "Shoulder Bridge (Pelvic Curl)",
+    "category": "pilates",
+    "primary_muscles": ["glutes"],
+    "secondary_muscles": ["hamstrings", "lower back", "abdominals"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back with your knees bent, feet hip-width apart and arms by your sides.",
+      "Breathe out, tilt your pelvis and peel your spine off the mat one bone at a time.",
+      "Stop when your hips, knees and shoulders form a line.",
+      "Breathe in at the top.",
+      "Breathe out and roll down from the top of the spine to the tailbone."
+    ],
+    "form_cues": [
+      "Start each rep with a small pelvic tilt",
+      "Press evenly through both feet",
+      "Keep the knees in line with the hips",
+      "Roll down slowly, bone by bone"
+    ],
+    "common_mistakes": [
+      "Lifting the hips in one block",
+      "Arching the back at the top",
+      "Letting the knees fall apart"
+    ]
+  },
+  {
+    "slug": "pilates_teaser_prep",
+    "name": "Teaser (Prep)",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["quadriceps"],
+    "equipment": "mat",
+    "level": "intermediate",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back with your knees bent and feet flat, arms reaching overhead.",
+      "Straighten one leg at a diagonal, knees level.",
+      "Breathe out and roll up through your spine, reaching your arms towards the raised foot.",
+      "Balance briefly in a V shape, then roll back down with control.",
+      "Complete half the set, then switch legs."
+    ],
+    "form_cues": [
+      "Peel up one segment at a time",
+      "Keep the knees side by side",
+      "Lift the chest at the top",
+      "Lower more slowly than you rise"
+    ],
+    "common_mistakes": [
+      "Jerking up with the arms",
+      "Collapsing the chest at the top",
+      "Dropping down quickly"
+    ]
+  },
+  {
+    "slug": "pilates_leg_pull_front",
+    "name": "Leg Pull Front",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["shoulders", "glutes"],
+    "equipment": "mat",
+    "level": "intermediate",
+    "measure": "reps",
+    "instructions": [
+      "Set up in a high plank with your hands under your shoulders and your body in one line.",
+      "Breathe in and lift one leg a little off the mat, keeping it straight.",
+      "Breathe out and lower it back down.",
+      "Alternate legs, keeping your hips level and still.",
+      "Each lift counts as one rep."
+    ],
+    "form_cues": [
+      "Push the floor away with your hands",
+      "Keep the hips level as the leg lifts",
+      "Reach long through the heels",
+      "Hold the belly in"
+    ],
+    "common_mistakes": [
+      "Sagging the hips towards the floor",
+      "Kicking the leg too high",
+      "Sinking between the shoulder blades"
+    ]
+  },
+  {
+    "slug": "pilates_mermaid",
+    "name": "Mermaid",
+    "category": "pilates",
+    "primary_muscles": ["lats"],
+    "secondary_muscles": ["abdominals", "shoulders"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Sit with your legs folded to one side, or cross-legged if that is more comfortable.",
+      "Rest one hand on the mat beside you and reach the other arm up.",
+      "Breathe out and bend sideways over the supporting hand in a long arc.",
+      "Breathe in to return to sitting tall.",
+      "Complete half the set, then switch sides."
+    ],
+    "form_cues": [
+      "Lift up before you bend over",
+      "Keep both sit bones grounded",
+      "Reach the arm long over the ear",
+      "Breathe into the stretched side"
+    ],
+    "common_mistakes": [
+      "Collapsing into the supporting shoulder",
+      "Leaning forward instead of sideways",
+      "Lifting the far hip off the mat"
+    ]
+  },
+  {
+    "slug": "pilates_bird_dog",
+    "name": "Bird Dog",
+    "category": "pilates",
+    "primary_muscles": ["lower back"],
+    "secondary_muscles": ["glutes", "abdominals", "shoulders"],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Kneel on all fours with your hands under your shoulders and knees under your hips.",
+      "Draw your belly in to keep your back flat.",
+      "Breathe out and reach one arm forward and the opposite leg back until both are level with your torso.",
+      "Hold for a breath, then return to the start with control.",
+      "Alternate sides; each reach counts as one rep."
+    ],
+    "form_cues": [
+      "Keep the back flat like a table",
+      "Reach long rather than high",
+      "Keep the hips square to the floor",
+      "Move slowly and pause at full reach"
+    ],
+    "common_mistakes": [
+      "Arching the back as the leg lifts",
+      "Rotating the hip open",
+      "Rushing between sides"
+    ]
+  },
+  {
+    "slug": "pilates_toe_taps",
+    "name": "Toe Taps",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": [],
+    "equipment": "mat",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Lie on your back with your knees in tabletop, shins parallel to the floor.",
+      "Press your lower back gently into the mat and keep your arms by your sides.",
+      "Breathe out and lower one foot to tap the mat, keeping the knee bent.",
+      "Breathe in and bring it back to tabletop.",
+      "Alternate legs; each tap counts as one rep."
+    ],
+    "form_cues": [
+      "Keep the knee angle the same",
+      "Move from the hip",
+      "Keep the lower back steady",
+      "Tap lightly, do not drop the foot"
+    ],
+    "common_mistakes": [
+      "Arching the back as the foot lowers",
+      "Swinging the legs quickly",
+      "Holding the breath"
+    ]
+  },
+  {
+    "slug": "pilates_plank",
+    "name": "Pilates Plank",
+    "category": "pilates",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["shoulders", "glutes"],
+    "equipment": "mat",
+    "level": "beginner",
+    "force": "static",
+    "measure": "time",
+    "instructions": [
+      "Start on all fours with your hands under your shoulders.",
+      "Step your feet back one at a time into a long line from head to heels.",
+      "Draw your belly in and press the mat away with your hands.",
+      "Hold steady and breathe evenly for the set time.",
+      "Lower your knees to finish, or hold from your knees to make it easier."
+    ],
+    "form_cues": [
+      "Make one straight line from head to heels",
+      "Push the floor away",
+      "Keep breathing throughout the hold",
+      "Drop to your knees before your hips sag"
+    ],
+    "common_mistakes": [
+      "Letting the hips sag or pike up",
+      "Sinking between the shoulder blades",
+      "Holding the breath"
+    ]
+  },
+  {
+    "slug": "leg_swings_front_back",
+    "name": "Leg Swings (Front/Back)",
+    "category": "warmup",
+    "primary_muscles": ["hamstrings"],
+    "secondary_muscles": ["glutes", "quadriceps"],
+    "equipment": "body only",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Stand side-on to a wall or support and rest one hand on it.",
+      "Stand tall on the inside leg with a soft knee.",
+      "Swing the outside leg forward and back like a pendulum, starting small.",
+      "Let the swings grow a little bigger as the hip loosens.",
+      "Switch legs halfway through."
+    ],
+    "form_cues": [
+      "Stay tall through the standing side",
+      "Let the leg swing freely",
+      "Start small and build range",
+      "Keep the movement smooth"
+    ],
+    "common_mistakes": [
+      "Leaning the torso back and forth",
+      "Kicking hard from the start"
+    ]
+  },
+  {
+    "slug": "leg_swings_side",
+    "name": "Leg Swings (Side)",
+    "category": "warmup",
+    "primary_muscles": ["adductors"],
+    "secondary_muscles": ["abductors", "glutes"],
+    "equipment": "body only",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Face a wall or support and rest both hands on it.",
+      "Stand on one leg with a soft knee.",
+      "Swing the other leg across in front of you and then out to the side.",
+      "Keep your hips facing the wall as the swings get bigger.",
+      "Switch legs halfway through."
+    ],
+    "form_cues": [
+      "Keep the hips facing forward",
+      "Swing from the hip joint",
+      "Build the range gradually",
+      "Keep the standing knee soft"
+    ],
+    "common_mistakes": [
+      "Twisting the hips with each swing",
+      "Forcing the range on the first swings"
+    ]
+  },
+  {
+    "slug": "marching_in_place",
+    "name": "Marching in Place",
+    "category": "warmup",
+    "primary_muscles": ["quadriceps"],
+    "secondary_muscles": ["calves", "glutes"],
+    "equipment": "body only",
+    "level": "beginner",
+    "measure": "time",
+    "instructions": [
+      "Stand tall with your feet hip-width apart.",
+      "Lift one knee towards hip height while swinging the opposite arm forward.",
+      "Lower it and repeat on the other side at a steady pace.",
+      "Raise the pace or the knee height gradually to warm up.",
+      "Keep going for the set time."
+    ],
+    "form_cues": [
+      "Stand tall, chest open",
+      "Swing the arms in time with the legs",
+      "Land softly through the whole foot",
+      "Build the pace gradually"
+    ],
+    "common_mistakes": [
+      "Slouching forward",
+      "Stamping the feet down"
+    ]
+  },
+  {
+    "slug": "torso_twists",
+    "name": "Torso Twists",
+    "category": "warmup",
+    "primary_muscles": ["abdominals"],
+    "secondary_muscles": ["lower back"],
+    "equipment": "body only",
+    "level": "beginner",
+    "measure": "time",
+    "instructions": [
+      "Stand with your feet a little wider than your hips and your knees soft.",
+      "Raise your arms to chest height or rest your hands on your chest.",
+      "Turn your upper body to one side, letting your head follow.",
+      "Turn smoothly to the other side, keeping your hips facing forward.",
+      "Keep twisting at an easy rhythm for the set time."
+    ],
+    "form_cues": [
+      "Turn from the ribs, not the hips",
+      "Keep the knees soft",
+      "Let the arms follow the torso",
+      "Grow the range a little each turn"
+    ],
+    "common_mistakes": [
+      "Swinging fast and jerky",
+      "Twisting the knees with the torso"
+    ]
+  },
+  {
+    "slug": "bodyweight_good_morning",
+    "name": "Bodyweight Good Morning",
+    "category": "warmup",
+    "primary_muscles": ["hamstrings"],
+    "secondary_muscles": ["glutes", "lower back"],
+    "equipment": "body only",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Stand with your feet hip-width apart and your hands lightly behind your head or crossed on your chest.",
+      "Soften your knees and brace your belly.",
+      "Push your hips back and hinge forward with a flat back until you feel the hamstrings stretch.",
+      "Drive your hips forward to stand tall again.",
+      "Repeat for the set."
+    ],
+    "form_cues": [
+      "Push the hips back, not down",
+      "Keep the back flat",
+      "Keep the knees slightly bent",
+      "Stand tall and squeeze the glutes at the top"
+    ],
+    "common_mistakes": [
+      "Rounding the back to reach lower",
+      "Bending the knees into a squat",
+      "Pulling on the head with the hands"
+    ]
+  },
+  {
+    "slug": "high_knees",
+    "name": "High Knees",
+    "category": "warmup",
+    "primary_muscles": ["quadriceps"],
+    "secondary_muscles": ["calves", "glutes", "abdominals"],
+    "equipment": "body only",
+    "level": "intermediate",
+    "measure": "time",
+    "instructions": [
+      "Stand tall with your feet hip-width apart.",
+      "Jog on the spot, driving each knee up towards hip height.",
+      "Pump your arms in time with your legs.",
+      "Stay light on the balls of your feet.",
+      "Keep a steady, quick pace for the set time."
+    ],
+    "form_cues": [
+      "Drive the knees up, not the feet back",
+      "Stay on the balls of the feet",
+      "Keep the chest tall",
+      "Pump the arms"
+    ],
+    "common_mistakes": [
+      "Leaning back as the knees rise",
+      "Landing heavily on the heels"
+    ]
+  },
+  {
+    "slug": "wall_slides",
+    "name": "Wall Slides",
+    "category": "warmup",
+    "primary_muscles": ["shoulders"],
+    "secondary_muscles": ["traps", "middle back"],
+    "equipment": "body only",
+    "level": "beginner",
+    "measure": "reps",
+    "instructions": [
+      "Stand with your back against a wall, feet a small step forward and knees soft.",
+      "Bring your arms up into a goalpost shape with the backs of your hands and elbows near the wall.",
+      "Slide your arms up the wall as far as you can while keeping contact.",
+      "Slide them back down to the goalpost shape.",
+      "Repeat slowly for the set."
+    ],
+    "form_cues": [
+      "Keep the lower back gently on the wall",
+      "Keep the ribs down",
+      "Slide only as high as contact allows",
+      "Draw the shoulder blades down as you lower"
+    ],
+    "common_mistakes": [
+      "Arching the back to reach higher",
+      "Shrugging the shoulders up"
+    ]
+  }
+]

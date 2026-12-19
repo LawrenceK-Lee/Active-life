@@ -13,6 +13,7 @@ const BASE: ExerciseDetail = {
   equipment: 'barbell',
   level: 'beginner',
   category: 'strength',
+  measure: 'reps',
   imageStart: 'barbell_squat/0.jpg',
   imageEnd: null,
   media: {
@@ -77,5 +78,41 @@ describe('ExerciseDetailView', () => {
     expect(screen.queryByText('Common mistakes')).toBeNull();
     expect(screen.queryByTestId('form-cues')).toBeNull();
     expect(screen.getByText(SAFETY_NOTE)).toBeTruthy();
+  });
+
+  it('skips the image row for exercises without pictures and names the equipment', async () => {
+    await renderDetail({
+      ...BASE,
+      slug: 'pilates_hundred',
+      name: 'The Hundred',
+      primaryMuscles: ['abdominals'],
+      secondaryMuscles: [],
+      equipment: 'mat',
+      category: 'pilates',
+      measure: 'time',
+      imageStart: null,
+      media: {
+        kind: 'photo',
+        frames: [
+          { label: 'Start', path: null },
+          { label: 'End', path: null },
+        ],
+        credit: null,
+      },
+    });
+    expect(screen.queryByTestId('exercise-images')).toBeNull();
+    expect(screen.queryByText('Start')).toBeNull();
+    expect(screen.queryByText('No image')).toBeNull();
+    expect(screen.getByText('Mat exercise')).toBeTruthy();
+    expect(screen.getByText('Abs')).toBeTruthy();
+  });
+
+  it('calls body-only work without pictures "No equipment"', async () => {
+    await renderDetail({
+      ...BASE,
+      equipment: 'body only',
+      media: { kind: 'photo', frames: [{ label: 'Start', path: null }], credit: null },
+    });
+    expect(screen.getByText('No equipment')).toBeTruthy();
   });
 });

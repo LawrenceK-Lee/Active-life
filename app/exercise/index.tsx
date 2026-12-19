@@ -66,6 +66,7 @@ export default function ExerciseLibraryScreen() {
   const [query, setQuery] = useState('');
   const [muscle, setMuscle] = useState<DatasetMuscle | null>(null);
   const [equipment, setEquipment] = useState<string | null>(null);
+  const [pilates, setPilates] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -73,9 +74,10 @@ export default function ExerciseLibraryScreen() {
       (e) =>
         (!q || e.name.toLowerCase().includes(q)) &&
         (!muscle || e.primaryMuscles.includes(muscle)) &&
-        (!equipment || e.equipment === equipment),
+        (!equipment || e.equipment === equipment) &&
+        (!pilates || e.category === 'pilates'),
     );
-  }, [data, query, muscle, equipment]);
+  }, [data, query, muscle, equipment, pilates]);
 
   if (isPending) return <LoadingScreen />;
 
@@ -113,6 +115,12 @@ export default function ExerciseLibraryScreen() {
         accessibilityLabel="Filter by muscle"
       >
         <Chip label="All muscles" selected={muscle === null} onPress={() => setMuscle(null)} />
+        <Chip
+          label="Pilates"
+          accessibilityLabel="Pilates exercises only"
+          selected={pilates}
+          onPress={() => setPilates((on) => !on)}
+        />
         {DATASET_MUSCLES.map((m) => (
           <Chip
             key={m}

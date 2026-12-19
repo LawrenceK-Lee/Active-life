@@ -2,11 +2,14 @@
 // every action that needs the time carries `now` (epoch ms). Timers are derived from
 // timestamps (`startedAt`, `rest.endsAt`), so they stay right across reloads and backgrounding.
 import type { PlannedDay } from './types';
+import type { WarmupMove } from './warmup';
 
 export type SessionSet = {
   weightKg: number | null;
   reps: number | null;
   completed: boolean;
+  /** Seconds held, for timed (hold) sets; absent for weight × reps sets. */
+  durationSeconds?: number | null;
 };
 
 export type SessionExercise = {
@@ -17,6 +20,8 @@ export type SessionExercise = {
   targetReps: string | null;
   restSeconds: number;
   note?: string;
+  /** Target hold per set for timed exercises (from a routine or program), when known. */
+  targetSeconds?: number | null;
   sets: SessionSet[];
 };
 
@@ -26,6 +31,29 @@ export type RestTimer = {
   /** Full length in seconds (after adjustments), for progress display. */
   totalSeconds: number;
   exerciseKey: string | null;
+};
+
+/** A running countdown for one timed set. */
+export type SetTimer = {
+  exerciseKey: string;
+  index: number;
+  /** Epoch ms. */
+  startedAt: number;
+  /** Epoch ms when the target time is reached. */
+  endsAt: number;
+  totalSeconds: number;
+};
+
+export type WarmupStatus = 'ready' | 'running' | 'done' | 'skipped';
+
+/** The warm-up before the workout. Its moves are never saved as sets. */
+export type WarmupState = {
+  moves: WarmupMove[];
+  status: WarmupStatus;
+  /** Index of the current move while running. */
+  index: number;
+  /** Epoch ms when the current move ends (running only). */
+  moveEndsAt: number | null;
 };
 
 export type SessionSource = 'plan' | 'routine' | 'empty';
@@ -42,6 +70,10 @@ export type ActiveSession = {
   rest: RestTimer | null;
   /** Counter for exercise keys (keeps the reducer free of randomness). */
   nextKey: number;
+  /** Running countdown of a timed set (absent in sessions saved before timed sets). */
+  setTimer?: SetTimer | null;
+  /** Warm-up; absent or null when the workout has none. */
+  warmup?: WarmupState | null;
 };
 
 export type SessionState = ActiveSession | null;
@@ -53,6 +85,8 @@ export type ExerciseTemplate = {
   reps?: string | null;
   restSeconds?: number;
   note?: string;
+  /** Target hold per set, for timed exercises. */
+  targetSeconds?: number | null;
 };
 
 export type StartInput = {
@@ -61,9 +95,15 @@ export type StartInput = {
   date: string;
   routineId?: string | null;
   exercises: readonly ExerciseTemplate[];
+  /** Warm-up moves shown before the workout (not saved as sets). */
+  warmup?: readonly WarmupMove[];
 };
 
-export type SetPatch = { weightKg?: number | null; reps?: number | null };
+export type SetPatch = {
+  weightKg?: number | null;
+  reps?: number | null;
+  durationSeconds?: number | null;
+};
 
 export type SessionAction =
   | { type: 'start'; input: StartInput; now: number }
@@ -84,10 +124,27 @@ export type SessionAction =
   | { type: 'startRest'; seconds: number; now: number; exerciseKey?: string | null }
   | { type: 'adjustRest'; deltaSeconds: number; now: number }
   | { type: 'skipRest' }
+  /** Starts the countdown of a timed set (its target time); un-completes the set if needed. */
+  | { type: 'startSetTimer'; key: string; index: number; now: number }
+  /**
+   * Ends the running countdown: logs the time held (capped at the target) as a completed set
+   * and starts the rest. Less than a second held cancels without logging.
+   */
+  | { type: 'endSetTimer'; now: number }
+  | { type: 'cancelSetTimer' }
+  | { type: 'startWarmup'; now: number }
+  /**
+   * Moves the warm-up on. `skip` ends the current move now; otherwise every move whose time
+   * is up at `now` is passed (each next move starts when the previous one ended).
+   */
+  | { type: 'advanceWarmup'; now: number; skip?: boolean }
+  | { type: 'skipWarmup' }
   | { type: 'discard' };
 
 export const DEFAULT_SETS = 3;
 export const DEFAULT_REST_SECONDS = 90;
+/** Hold time for a timed set with no target. */
+export const DEFAULT_HOLD_SECONDS = 30;
 
 const emptySet = (): SessionSet => ({ weightKg: null, reps: null, completed: false });
 
@@ -101,7 +158,64 @@ function makeExercise(template: ExerciseTemplate, key: string): SessionExercise 
     sets: Array.from({ length: count }, emptySet),
   };
   if (template.note) exercise.note = template.note;
+  const target = template.targetSeconds;
+  if (target !== undefined && target !== null && Number.isFinite(target) && target > 0) {
+    exercise.targetSeconds = Math.round(target);
+  }
   return exercise;
+}
+
+/**
+ * Seconds from a target such as "30–45 s" (30), "45 s" or "10 min" (600); null for rep targets.
+ */
+export function targetSecondsFrom(target: string | null | undefined): number | null {
+  if (!target) return null;
+  const match = /^\s*(\d+)(?:\s*[–-]\s*\d+)?\s*(s|sec|min)\s*$/.exec(target);
+  if (!match) return null;
+  const value = Number(match[1]);
+  return match[2] === 'min' ? value * 60 : value;
+}
+
+/** Countdown length for a timed set of `exercise`: its target seconds, else the target text. */
+export function holdSecondsFor(exercise: Pick<SessionExercise, 'targetSeconds' | 'targetReps'>) {
+  return exercise.targetSeconds ?? targetSecondsFrom(exercise.targetReps) ?? DEFAULT_HOLD_SECONDS;
+}
+
+const UNWEIGHTED_EQUIPMENT = ['mat', 'body only'];
+const UNWEIGHTED_CATEGORIES = ['pilates', 'warmup'];
+
+/**
+ * Mat, bodyweight, Pilates and warm-up exercises log reps only by default; the weight column is
+ * opt-in for them (weighted push-ups etc.). Unknown exercises (`null`) keep it.
+ */
+export function weightOptional(
+  exercise: { equipment: string | null; category: string } | null | undefined,
+): boolean {
+  if (!exercise) return false;
+  return (
+    (exercise.equipment !== null && UNWEIGHTED_EQUIPMENT.includes(exercise.equipment)) ||
+    UNWEIGHTED_CATEGORIES.includes(exercise.category)
+  );
+}
+
+/**
+ * Whether the session card shows the KG column for `exercise`: always for weighted exercises;
+ * for weight-optional ones once revealed, or when this or the previous session logged a weight.
+ */
+export function showsWeight(input: {
+  optional: boolean;
+  revealed: boolean;
+  sets: readonly { weightKg: number | null }[];
+  prev: readonly { weightKg: number | null }[] | undefined;
+}): boolean {
+  if (!input.optional || input.revealed) return true;
+  const weighted = (set: { weightKg: number | null }) => set.weightKg !== null && set.weightKg > 0;
+  return input.sets.some(weighted) || (input.prev ?? []).some(weighted);
+}
+
+function startWarmupState(moves: readonly WarmupMove[] | undefined): WarmupState | null {
+  if (!moves || moves.length === 0) return null;
+  return { moves: [...moves], status: 'ready', index: 0, moveEndsAt: null };
 }
 
 function cleanNumber(value: number | null | undefined): number | null | undefined {
@@ -127,9 +241,28 @@ function patchSet(set: SessionSet, patch: SetPatch): SessionSet {
   const next = { ...set };
   const weight = cleanNumber(patch.weightKg);
   const reps = cleanNumber(patch.reps);
+  const duration = cleanNumber(patch.durationSeconds);
   if (weight !== undefined) next.weightKg = weight;
   if (reps !== undefined) next.reps = reps === null ? null : Math.round(reps);
+  if (duration !== undefined)
+    next.durationSeconds = duration === null ? null : Math.round(duration);
   return next;
+}
+
+/** Clears the set timer when it belongs to `key` (or to every exercise when `key` is null). */
+function clearTimerFor(state: ActiveSession, key: string | null): ActiveSession {
+  if (!state.setTimer) return state;
+  if (key !== null && state.setTimer.exerciseKey !== key) return state;
+  return { ...state, setTimer: null };
+}
+
+function restFor(exercise: SessionExercise, from: number): RestTimer | null {
+  if (exercise.restSeconds <= 0) return null;
+  return {
+    endsAt: from + exercise.restSeconds * 1000,
+    totalSeconds: exercise.restSeconds,
+    exerciseKey: exercise.key,
+  };
 }
 
 export function sessionReducer(state: SessionState, action: SessionAction): SessionState {
@@ -144,6 +277,8 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       exercises: input.exercises.map((template, i) => makeExercise(template, `e${i}`)),
       rest: null,
       nextKey: input.exercises.length,
+      setTimer: null,
+      warmup: startWarmupState(input.warmup),
     };
   }
   if (action.type === 'discard') return null;
@@ -160,25 +295,29 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
       const exercises = state.exercises.filter((exercise) => exercise.key !== action.key);
       if (exercises.length === state.exercises.length) return state;
       const rest = state.rest?.exerciseKey === action.key ? null : state.rest;
-      return { ...state, exercises, rest };
+      return clearTimerFor({ ...state, exercises, rest }, action.key);
     }
-    case 'replaceExercise':
-      return mapExercise(state, action.key, (exercise) => ({
+    case 'replaceExercise': {
+      const next = mapExercise(state, action.key, (exercise) => ({
         ...exercise,
         slug: action.slug,
         sets: exercise.sets.map(emptySet),
       }));
+      return next === state ? state : clearTimerFor(next, action.key);
+    }
     case 'addSet':
       return mapExercise(state, action.key, (exercise) => ({
         ...exercise,
         sets: [...exercise.sets, emptySet()],
       }));
-    case 'removeSet':
-      return mapExercise(state, action.key, (exercise) =>
+    case 'removeSet': {
+      const next = mapExercise(state, action.key, (exercise) =>
         action.index < 0 || action.index >= exercise.sets.length || exercise.sets.length <= 1
           ? exercise
           : { ...exercise, sets: exercise.sets.filter((_, i) => i !== action.index) },
       );
+      return next === state ? state : clearTimerFor(next, action.key);
+    }
     case 'updateSet':
       return mapExercise(state, action.key, (exercise) => ({
         ...exercise,
@@ -195,30 +334,106 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
         nextSet = { ...set, completed: false };
       } else {
         const fallback = action.fallback ?? {};
-        nextSet = {
-          ...patchSet(set, {
-            weightKg: set.weightKg ?? fallback.weightKg ?? null,
-            reps: set.reps ?? fallback.reps ?? null,
-          }),
-          completed: true,
+        const patch: SetPatch = {
+          weightKg: set.weightKg ?? fallback.weightKg ?? null,
+          reps: set.reps ?? fallback.reps ?? null,
         };
+        const duration = set.durationSeconds ?? fallback.durationSeconds;
+        if (duration !== undefined && duration !== null) patch.durationSeconds = duration;
+        nextSet = { ...patchSet(set, patch), completed: true };
       }
-      const next = mapExercise(state, action.key, (e) => ({
+      let next = mapExercise(state, action.key, (e) => ({
         ...e,
         sets: e.sets.map((s, i) => (i === action.index ? nextSet : s)),
       }));
+      // Ticking a set by hand stops its countdown, if one is running.
+      if (next.setTimer?.exerciseKey === action.key && next.setTimer.index === action.index) {
+        next = { ...next, setTimer: null };
+      }
       // Completing a set starts that exercise's rest; un-completing leaves the timer alone.
       if (!set.completed && exercise.restSeconds > 0) {
-        return {
-          ...next,
-          rest: {
-            endsAt: action.now + exercise.restSeconds * 1000,
-            totalSeconds: exercise.restSeconds,
-            exerciseKey: exercise.key,
-          },
-        };
+        return { ...next, rest: restFor(exercise, action.now) };
       }
       return next;
+    }
+    case 'startSetTimer': {
+      const exercise = state.exercises.find((e) => e.key === action.key);
+      const set = exercise?.sets[action.index];
+      if (!exercise || !set) return state;
+      const seconds = holdSecondsFor(exercise);
+      const next = set.completed
+        ? mapExercise(state, action.key, (e) => ({
+            ...e,
+            sets: e.sets.map((s, i) => (i === action.index ? { ...s, completed: false } : s)),
+          }))
+        : state;
+      return {
+        ...next,
+        rest: null,
+        setTimer: {
+          exerciseKey: action.key,
+          index: action.index,
+          startedAt: action.now,
+          endsAt: action.now + seconds * 1000,
+          totalSeconds: seconds,
+        },
+      };
+    }
+    case 'endSetTimer': {
+      const timer = state.setTimer;
+      if (!timer) return state;
+      const exercise = state.exercises.find((e) => e.key === timer.exerciseKey);
+      const set = exercise?.sets[timer.index];
+      const end = Math.min(action.now, timer.endsAt);
+      const held = Math.min(timer.totalSeconds, Math.floor((end - timer.startedAt) / 1000));
+      if (!exercise || !set || held < 1) return { ...state, setTimer: null };
+      const next = mapExercise(state, exercise.key, (e) => ({
+        ...e,
+        sets: e.sets.map((s, i) =>
+          i === timer.index ? { ...s, durationSeconds: held, completed: true } : s,
+        ),
+      }));
+      return { ...next, setTimer: null, rest: restFor(exercise, end) ?? next.rest };
+    }
+    case 'cancelSetTimer':
+      return state.setTimer ? { ...state, setTimer: null } : state;
+    case 'startWarmup': {
+      const warmup = state.warmup;
+      if (!warmup || warmup.moves.length === 0) return state;
+      return {
+        ...state,
+        warmup: {
+          ...warmup,
+          status: 'running',
+          index: 0,
+          moveEndsAt: action.now + warmup.moves[0].seconds * 1000,
+        },
+      };
+    }
+    case 'advanceWarmup': {
+      const warmup = state.warmup;
+      if (!warmup || warmup.status !== 'running' || warmup.moveEndsAt === null) return state;
+      let index = warmup.index;
+      let endsAt = warmup.moveEndsAt;
+      if (action.skip) {
+        index += 1;
+        endsAt = index < warmup.moves.length ? action.now + warmup.moves[index].seconds * 1000 : 0;
+      } else {
+        if (endsAt > action.now) return state;
+        while (index < warmup.moves.length && endsAt <= action.now) {
+          index += 1;
+          if (index < warmup.moves.length) endsAt += warmup.moves[index].seconds * 1000;
+        }
+      }
+      if (index >= warmup.moves.length) {
+        return { ...state, warmup: { ...warmup, status: 'done', index, moveEndsAt: null } };
+      }
+      return { ...state, warmup: { ...warmup, index, moveEndsAt: endsAt } };
+    }
+    case 'skipWarmup': {
+      const warmup = state.warmup;
+      if (!warmup || warmup.status === 'done' || warmup.status === 'skipped') return state;
+      return { ...state, warmup: { ...warmup, status: 'skipped', moveEndsAt: null } };
     }
     case 'startRest': {
       const seconds = Math.round(action.seconds);
@@ -263,6 +478,24 @@ export function restRemaining(state: SessionState, now: number): number {
   return Math.max(0, Math.ceil((state.rest.endsAt - now) / 1000));
 }
 
+/** Whole seconds left on the running set countdown at `now` (0 when none or finished). */
+export function setTimerRemaining(state: SessionState, now: number): number {
+  if (!state?.setTimer) return 0;
+  return Math.max(0, Math.ceil((state.setTimer.endsAt - now) / 1000));
+}
+
+/** Whole seconds left of the current warm-up move (0 unless running). */
+export function warmupRemaining(state: SessionState, now: number): number {
+  const warmup = state?.warmup;
+  if (!warmup || warmup.status !== 'running' || warmup.moveEndsAt === null) return 0;
+  return Math.max(0, Math.ceil((warmup.moveEndsAt - now) / 1000));
+}
+
+/** Total warm-up length in seconds. */
+export function warmupTotalSeconds(moves: readonly WarmupMove[]): number {
+  return moves.reduce((n, move) => n + move.seconds, 0);
+}
+
 /** Whole seconds since the session started (never negative). */
 export function elapsedSeconds(state: SessionState, now: number): number {
   if (!state) return 0;
@@ -289,6 +522,8 @@ export type FinishedSet = {
   setIndex: number;
   weightKg: number | null;
   reps: number | null;
+  /** Seconds held, for timed sets only. */
+  durationSeconds?: number;
   completed: true;
 };
 
@@ -312,13 +547,17 @@ export function buildFinishPayload(state: ActiveSession, now: number): FinishPay
       if (!set.completed) continue;
       const setIndex = nextIndex.get(exercise.slug) ?? 0;
       nextIndex.set(exercise.slug, setIndex + 1);
-      sets.push({
+      const finished: FinishedSet = {
         slug: exercise.slug,
         setIndex,
         weightKg: set.weightKg,
         reps: set.reps,
         completed: true,
-      });
+      };
+      if (set.durationSeconds !== undefined && set.durationSeconds !== null) {
+        finished.durationSeconds = set.durationSeconds;
+      }
+      sets.push(finished);
     }
   }
   return {
@@ -406,6 +645,7 @@ export function startInputFromPlan(day: PlannedDay): StartInput {
     reps: e.reps,
     restSeconds: e.restSeconds,
     ...(e.note ? { note: e.note } : {}),
+    ...(e.targetSeconds ? { targetSeconds: e.targetSeconds } : {}),
   }));
   if (day.finisher?.slug) {
     exercises.push({
@@ -427,6 +667,7 @@ export type RoutineLike = {
     targetSets: number | null;
     targetReps: number | null;
     restSeconds: number | null;
+    targetSeconds?: number | null;
   }[];
 };
 
@@ -436,11 +677,21 @@ export function startInputFromRoutine(routine: RoutineLike, date: string): Start
     title: routine.name,
     date,
     routineId: routine.id,
-    exercises: routine.exercises.map((e) => ({
-      slug: e.slug,
-      sets: e.targetSets ?? DEFAULT_SETS,
-      reps: e.targetReps ? String(e.targetReps) : null,
-      restSeconds: e.restSeconds ?? DEFAULT_REST_SECONDS,
-    })),
+    exercises: routine.exercises.map((e) =>
+      e.targetSeconds
+        ? {
+            slug: e.slug,
+            sets: e.targetSets ?? DEFAULT_SETS,
+            reps: `${e.targetSeconds} s`,
+            restSeconds: e.restSeconds ?? DEFAULT_REST_SECONDS,
+            targetSeconds: e.targetSeconds,
+          }
+        : {
+            slug: e.slug,
+            sets: e.targetSets ?? DEFAULT_SETS,
+            reps: e.targetReps ? String(e.targetReps) : null,
+            restSeconds: e.restSeconds ?? DEFAULT_REST_SECONDS,
+          },
+    ),
   };
 }

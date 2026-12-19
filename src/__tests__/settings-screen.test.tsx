@@ -59,6 +59,18 @@ describe('SettingsScreen', () => {
     expect(mockUpdate).toHaveBeenCalledWith({ show_partner_cycle: false });
   });
 
+  it('shows macros off by default for a new profile', async () => {
+    await render(
+      <ThemeProvider>
+        <SettingsScreen />
+      </ThemeProvider>,
+    );
+    const macros = screen.getByTestId('toggle-show-macros');
+    expect(macros.props.value).toBe(false);
+    await fireEvent(macros, 'valueChange', true);
+    expect(mockUpdate).toHaveBeenCalledWith({ show_macros: true });
+  });
+
   it('links the Partner row to the partner screen with the partner username', async () => {
     mockPartner = { username: 'sam.cooks' };
     await render(

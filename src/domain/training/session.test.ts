@@ -1,4 +1,5 @@
 import {
+  DEFAULT_HOLD_SECONDS,
   buildFinishPayload,
   completedSetCount,
   elapsedSeconds,
@@ -10,7 +11,14 @@ import {
   startInputFromPlan,
   startInputFromRoutine,
   summarize,
+  setTimerRemaining,
   targetRepsLow,
+  targetSecondsFrom,
+  holdSecondsFor,
+  showsWeight,
+  warmupRemaining,
+  weightOptional,
+  warmupTotalSeconds,
   type ActiveSession,
   type SessionAction,
   type SessionState,
@@ -392,5 +400,195 @@ describe('start inputs', () => {
         { slug: 'dips', sets: 3, reps: null, restSeconds: 90 },
       ],
     });
+  });
+});
+
+describe('timed sets', () => {
+  const TIMED: StartInput = {
+    source: 'plan',
+    title: 'Pilates',
+    date: '2026-12-16',
+    exercises: [
+      { slug: 'pilates_plank', sets: 2, reps: '45 s', restSeconds: 30, targetSeconds: 45 },
+      { slug: 'side_bridge', sets: 1, reps: '30–45 s', restSeconds: 0 },
+      { slug: 'plank', sets: 1, reps: null, restSeconds: 60 },
+    ],
+  };
+  const begin = () => run(null, { type: 'start', input: TIMED, now: T0 }) as ActiveSession;
+
+  it('works out the hold length from the target', () => {
+    expect(targetSecondsFrom('30–45 s')).toBe(30);
+    expect(targetSecondsFrom('45 s')).toBe(45);
+    expect(targetSecondsFrom('10 min')).toBe(600);
+    expect(targetSecondsFrom('8–10')).toBeNull();
+    expect(targetSecondsFrom(null)).toBeNull();
+    const s = begin();
+    expect(s.exercises[0].targetSeconds).toBe(45);
+    expect(s.exercises[1].targetSeconds).toBeUndefined();
+    expect(s.exercises.map(holdSecondsFor)).toEqual([45, 30, DEFAULT_HOLD_SECONDS]);
+  });
+
+  it('runs a countdown and logs the full time when it ends', () => {
+    let s = run(begin(), { type: 'startRest', seconds: 60, now: T0 });
+    s = run(s, { type: 'startSetTimer', key: 'e0', index: 0, now: T0 + 1000 });
+    expect(s?.rest).toBeNull();
+    expect(s?.setTimer).toEqual({
+      exerciseKey: 'e0',
+      index: 0,
+      startedAt: T0 + 1000,
+      endsAt: T0 + 46_000,
+      totalSeconds: 45,
+    });
+    expect(setTimerRemaining(s, T0 + 11_000)).toBe(35);
+    // Ended late (e.g. the app was in the background): capped at the target, rest from the end.
+    s = run(s, { type: 'endSetTimer', now: T0 + 100_000 });
+    expect(s?.setTimer).toBeNull();
+    expect(s?.exercises[0].sets[0]).toEqual({
+      weightKg: null,
+      reps: null,
+      durationSeconds: 45,
+      completed: true,
+    });
+    expect(s?.rest).toEqual({ endsAt: T0 + 46_000 + 30_000, totalSeconds: 30, exerciseKey: 'e0' });
+    expect(setTimerRemaining(s, T0)).toBe(0);
+  });
+
+  it('stopping early logs the time held; under a second logs nothing', () => {
+    let s = run(begin(), { type: 'startSetTimer', key: 'e0', index: 1, now: T0 });
+    s = run(s, { type: 'endSetTimer', now: T0 + 20_400 });
+    expect(s?.exercises[0].sets[1]).toMatchObject({ durationSeconds: 20, completed: true });
+    s = run(s, { type: 'startSetTimer', key: 'e0', index: 0, now: T0 });
+    s = run(s, { type: 'endSetTimer', now: T0 + 500 });
+    expect(s?.exercises[0].sets[0].completed).toBe(false);
+    expect(s?.setTimer).toBeNull();
+  });
+
+  it('restarting a done set un-completes it; cancel, remove and swap clear the timer', () => {
+    let s = run(begin(), {
+      type: 'toggleComplete',
+      key: 'e0',
+      index: 0,
+      now: T0,
+      fallback: { durationSeconds: 45 },
+    });
+    expect(s?.exercises[0].sets[0]).toMatchObject({ durationSeconds: 45, completed: true });
+    s = run(s, { type: 'startSetTimer', key: 'e0', index: 0, now: T0 });
+    expect(s?.exercises[0].sets[0].completed).toBe(false);
+    expect(run(s, { type: 'cancelSetTimer' })?.setTimer).toBeNull();
+    expect(run(s, { type: 'removeExercise', key: 'e0' })?.setTimer).toBeNull();
+    expect(run(s, { type: 'replaceExercise', key: 'e0', slug: 'plank' })?.setTimer).toBeNull();
+    expect(run(s, { type: 'removeExercise', key: 'e1' })?.setTimer).not.toBeNull();
+    // Ticking the running set by hand stops the countdown.
+    expect(
+      run(s, {
+        type: 'toggleComplete',
+        key: 'e0',
+        index: 0,
+        now: T0,
+        fallback: { durationSeconds: 45 },
+      })?.setTimer,
+    ).toBeNull();
+  });
+
+  it('saves durations with the finished sets', () => {
+    let s = run(begin(), { type: 'startSetTimer', key: 'e1', index: 0, now: T0 });
+    s = run(s, { type: 'endSetTimer', now: T0 + 60_000 });
+    const payload = buildFinishPayload(s as ActiveSession, T0 + 120_000);
+    expect(payload.sets).toEqual([
+      {
+        slug: 'side_bridge',
+        setIndex: 0,
+        weightKg: null,
+        reps: null,
+        durationSeconds: 30,
+        completed: true,
+      },
+    ]);
+    expect(summarize(payload).setCount).toBe(1);
+  });
+
+  it('routines with a target time start as timed exercises', () => {
+    const input = startInputFromRoutine(
+      {
+        id: 'r1',
+        name: 'Core',
+        exercises: [
+          { slug: 'plank', targetSets: 3, targetReps: null, restSeconds: 45, targetSeconds: 40 },
+        ],
+      },
+      '2026-12-16',
+    );
+    expect(input.exercises).toEqual([
+      { slug: 'plank', sets: 3, reps: '40 s', restSeconds: 45, targetSeconds: 40 },
+    ]);
+  });
+});
+
+describe('warm-up', () => {
+  const MOVES = [
+    { slug: 'marching_in_place', name: 'Marching in Place', seconds: 45, kind: 'cardio' as const },
+    { slug: 'arm_circles', name: 'Arm Circles', seconds: 30, kind: 'mobility' as const },
+    { slug: 'cat_stretch', name: 'Cat Stretch', seconds: 40, kind: 'mobility' as const },
+  ];
+  const begin = () =>
+    run(null, { type: 'start', input: { ...INPUT, warmup: MOVES }, now: T0 }) as ActiveSession;
+
+  it('starts ready and has no warm-up when none is given', () => {
+    expect(begin().warmup).toEqual({ moves: MOVES, status: 'ready', index: 0, moveEndsAt: null });
+    expect(started().warmup).toBeNull();
+    expect(warmupTotalSeconds(MOVES)).toBe(115);
+  });
+
+  it('runs each move in turn from timestamps', () => {
+    let s = run(begin(), { type: 'startWarmup', now: T0 });
+    expect(s?.warmup).toMatchObject({ status: 'running', index: 0, moveEndsAt: T0 + 45_000 });
+    expect(warmupRemaining(s, T0 + 5000)).toBe(40);
+    // Not yet over: nothing changes.
+    expect(run(s, { type: 'advanceWarmup', now: T0 + 44_000 })).toBe(s);
+    s = run(s, { type: 'advanceWarmup', now: T0 + 45_500 });
+    expect(s?.warmup).toMatchObject({ index: 1, moveEndsAt: T0 + 75_000 });
+    // Back from the background after both remaining moves ended.
+    s = run(s, { type: 'advanceWarmup', now: T0 + 200_000 });
+    expect(s?.warmup).toMatchObject({ status: 'done', moveEndsAt: null });
+    expect(warmupRemaining(s, T0 + 200_000)).toBe(0);
+  });
+
+  it('skips a move or the whole warm-up; nothing is saved as a set', () => {
+    let s = run(begin(), { type: 'startWarmup', now: T0 });
+    s = run(s, { type: 'advanceWarmup', now: T0 + 10_000, skip: true });
+    expect(s?.warmup).toMatchObject({ index: 1, moveEndsAt: T0 + 40_000 });
+    s = run(s, { type: 'skipWarmup' });
+    expect(s?.warmup).toMatchObject({ status: 'skipped', moveEndsAt: null });
+    expect(run(s, { type: 'skipWarmup' })).toBe(s);
+    expect(buildFinishPayload(s as ActiveSession, T0 + 60_000).sets).toEqual([]);
+    const skippedAll = run(
+      begin(),
+      { type: 'startWarmup', now: T0 },
+      ...MOVES.map(() => ({ type: 'advanceWarmup' as const, now: T0, skip: true })),
+    );
+    expect(skippedAll?.warmup?.status).toBe('done');
+  });
+});
+
+describe('weight column for mat and bodyweight moves', () => {
+  it('makes weight optional for mat, bodyweight, Pilates and warm-up moves', () => {
+    expect(weightOptional({ equipment: 'mat', category: 'pilates' })).toBe(true);
+    expect(weightOptional({ equipment: 'body only', category: 'strength' })).toBe(true);
+    expect(weightOptional({ equipment: null, category: 'warmup' })).toBe(true);
+    expect(weightOptional({ equipment: null, category: 'pilates' })).toBe(true);
+    expect(weightOptional({ equipment: 'dumbbell', category: 'strength' })).toBe(false);
+    expect(weightOptional({ equipment: null, category: 'strength' })).toBe(false);
+    expect(weightOptional(undefined)).toBe(false);
+  });
+
+  it('shows weight when required, revealed, or logged (above 0) now or last time', () => {
+    const none = [{ weightKg: null }];
+    const base = { optional: true, revealed: false, sets: none, prev: undefined };
+    expect(showsWeight({ ...base, optional: false })).toBe(true);
+    expect(showsWeight(base)).toBe(false);
+    expect(showsWeight({ ...base, revealed: true })).toBe(true);
+    expect(showsWeight({ ...base, prev: [{ weightKg: 0 }] })).toBe(false);
+    expect(showsWeight({ ...base, prev: [{ weightKg: 5 }] })).toBe(true);
+    expect(showsWeight({ ...base, sets: [{ weightKg: null }, { weightKg: 2.5 }] })).toBe(true);
   });
 });

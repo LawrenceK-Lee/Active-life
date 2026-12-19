@@ -72,6 +72,8 @@ function ThemedStack() {
           <Stack.Screen name="exercise/[slug]" options={{ title: 'Exercise' }} />
           <Stack.Screen name="routines/index" options={{ title: 'My routines' }} />
           <Stack.Screen name="routines/[id]" options={{ title: 'Routine' }} />
+          <Stack.Screen name="programs/index" options={{ title: 'Programs' }} />
+          <Stack.Screen name="programs/[id]" options={{ title: 'Program' }} />
           <Stack.Screen name="workout/session" options={{ title: 'Workout' }} />
           <Stack.Screen name="workout/history" options={{ title: 'History' }} />
           <Stack.Screen name="workout/[id]" options={{ title: 'Workout' }} />

@@ -50,6 +50,9 @@ jest.mock('@/data', () => {
     useProfile: () => ({ data: { username: 'lia' } }),
     useSession: () => ({ session: { user: { id: 'u1' } }, loading: false }),
     useActiveSession: () => null,
+    useTrainingPrefs: () => null,
+    useExerciseMap: () => new Map(),
+    usePhaseFor: () => null,
     useWorkoutStore: (sel: (s: { start: jest.Mock }) => unknown) => sel({ start: mockStart }),
     useWeekPlan: () => ({
       plan: { weekStart: '2026-12-14', days: mockPlanDays, restDays: [] },

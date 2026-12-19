@@ -17,7 +17,7 @@ select is(
 select is(
   (select row(cycle_tracking, show_partner_cycle, share_cycle, share_recipes, theme_id, theme_mode, show_macros)::text
    from public.profiles where id = 'aaaaaaaa-0000-0000-0000-000000000001'),
-  row(false, true, false, false, 'sage', 'system', true)::text,
+  row(false, true, false, false, 'sage', 'system', false)::text,
   'profile defaults match the spec'
 );
 

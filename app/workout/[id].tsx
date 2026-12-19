@@ -6,6 +6,7 @@ import { muscleLoad } from '@/domain/training';
 import { Card, LoadingScreen, Screen, Text } from '@/ui';
 import { BodyHeatMap, MuscleLegend } from '@/ui/train/BodyHeatMap';
 import { durationLabel, shortDate } from '@/ui/train/labels';
+import { holdLabel } from '@/ui/train/SessionExerciseCard';
 
 /** Read-only view of a finished session. */
 export default function SessionDetailScreen() {
@@ -52,7 +53,9 @@ export default function SessionDetailScreen() {
                 {i + 1}
               </Text>
               <Text>
-                {s.weightKg !== null ? `${s.weightKg} kg` : '—'} × {s.reps ?? '—'}
+                {s.durationSeconds !== null
+                  ? holdLabel(s.durationSeconds)
+                  : `${s.weightKg !== null ? `${s.weightKg} kg` : '—'} × ${s.reps ?? '—'}`}
               </Text>
             </View>
           ))}

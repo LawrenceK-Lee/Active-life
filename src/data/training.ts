@@ -4,10 +4,12 @@ import { useMemo } from 'react';
 
 import { addDays, toDayNumber } from '@/domain/dates';
 import {
-  generateWeek,
+  planWeek,
+  programById,
   type EquipmentTier,
   type ExerciseLite,
   type Goal,
+  type Program,
   type TrainingLevel,
   type WeekPlan,
 } from '@/domain/training';
@@ -18,7 +20,7 @@ import { useSession } from './auth';
 import { usePhaseForState } from './cyclePhase';
 import { invalidateDayLog } from './dayLog';
 import type { Tables } from './database.types';
-import { useProfile } from './profile';
+import { useProfile, useUpdateProfile } from './profile';
 import { getSupabase } from './supabase';
 import { todayIso } from './today';
 
@@ -42,8 +44,12 @@ export function mondayOf(iso: string): string {
 // Exercises
 // ---------------------------------------------------------------------------
 
+export type ExerciseMeasure = 'reps' | 'time';
+
 export type ExerciseListItem = ExerciseLite & {
   id: string;
+  /** How sets are logged: weight × reps, or a held time. */
+  measure: ExerciseMeasure;
   /** List thumbnail: the 3D illustration's first frame when there is one, else the photo. */
   imageStart: string | null;
 };
@@ -60,7 +66,7 @@ export type ExerciseDetail = ExerciseListItem & {
 };
 
 const LIGHT_COLUMNS =
-  'id, slug, name, primary_muscles, secondary_muscles, equipment, level, category, image_start, illustration_start';
+  'id, slug, name, primary_muscles, secondary_muscles, equipment, level, category, measure, image_start, illustration_start';
 
 type LightRow = Pick<
   Tables<'exercises'>,
@@ -72,6 +78,7 @@ type LightRow = Pick<
   | 'equipment'
   | 'level'
   | 'category'
+  | 'measure'
   | 'image_start'
   | 'illustration_start'
 >;
@@ -86,6 +93,7 @@ function toListItem(row: LightRow): ExerciseListItem {
     equipment: row.equipment,
     level: row.level ?? 'beginner',
     category: row.category ?? '',
+    measure: row.measure === 'time' ? 'time' : 'reps',
     imageStart: thumbnailPath({
       imageStart: row.image_start,
       illustrationStart: row.illustration_start,
@@ -182,6 +190,12 @@ export type TrainingPrefs = {
   level: TrainingLevel;
   equipment: EquipmentTier;
   goal: Goal;
+  /** Warm-up card before each workout (default on). */
+  includeWarmup: boolean;
+  /** The premade program the week follows; null for generated weeks (unknown ids count as none). */
+  activeProgram: Program | null;
+  /** When the active program was started (`YYYY-MM-DD`). */
+  programStartedOn: string | null;
 };
 
 export function useTrainingPrefs(): TrainingPrefs | null {
@@ -198,6 +212,9 @@ export function useTrainingPrefs(): TrainingPrefs | null {
         ? (profile.training_equipment as EquipmentTier)
         : 'full_gym',
       goal: GOALS.includes(profile.goal as Goal) ? (profile.goal as Goal) : 'maintain',
+      includeWarmup: profile.include_warmup ?? true,
+      activeProgram: programById(profile.active_program_id) ?? null,
+      programStartedOn: profile.active_program_started_on ?? null,
     };
   }, [profile]);
 }
@@ -218,7 +235,11 @@ export type WeekPlanState = {
   prefs: TrainingPrefs | null;
 };
 
-/** The generated plan for the week starting `weekStart` (a Monday); stable per user + week. */
+/**
+ * The plan for the week starting `weekStart` (a Monday): the active program's days from the week
+ * it was started, else the generated plan (stable per user + week). Cycle-phase adjustments apply
+ * to both.
+ */
 export function useWeekPlan(weekStart: string): WeekPlanState {
   const { session } = useSession();
   const uid = session?.user.id;
@@ -226,7 +247,9 @@ export function useWeekPlan(weekStart: string): WeekPlanState {
   const { phaseFor, isLoading: phaseLoading } = usePhaseForState();
   const plan = useMemo(() => {
     if (!prefs || !uid || phaseLoading) return null;
-    return generateWeek({
+    return planWeek({
+      program: prefs.activeProgram,
+      startedOn: prefs.programStartedOn,
       weekStart,
       daysPerWeek: prefs.daysPerWeek,
       level: prefs.level,
@@ -257,6 +280,8 @@ export type RoutineExerciseInput = {
   targetSets: number | null;
   targetReps: number | null;
   restSeconds: number | null;
+  /** Target hold per set for timed exercises. */
+  targetSeconds: number | null;
 };
 
 export type Routine = {
@@ -300,7 +325,7 @@ export async function fetchRoutine(id: string): Promise<Routine | null> {
   const { data, error } = await getSupabase()
     .from('routines')
     .select(
-      'id, name, source, day_label, routine_exercises(position, target_sets, target_reps, rest_seconds, exercises(slug))',
+      'id, name, source, day_label, routine_exercises(position, target_sets, target_reps, rest_seconds, target_seconds, exercises(slug))',
     )
     .eq('id', id)
     .maybeSingle();
@@ -320,6 +345,7 @@ export async function fetchRoutine(id: string): Promise<Routine | null> {
               targetSets: row.target_sets,
               targetReps: row.target_reps,
               restSeconds: row.rest_seconds,
+              targetSeconds: row.target_seconds,
             },
           ]
         : [],
@@ -337,6 +363,48 @@ export function useRoutine(id: string | undefined) {
   });
 }
 
+const positiveOrNull = (n: number | null) => (n && n > 0 ? Math.round(n) : null);
+
+/** Creates or updates a routine and replaces its exercise list. Resolves to the routine id. */
+async function saveRoutine(input: RoutineInput): Promise<string> {
+  const supabase = getSupabase();
+  const name = input.name.trim();
+  if (name.length < 1 || name.length > 80)
+    throw new Error('Give the routine a name (1–80 characters).');
+  const ids = await exerciseIdsFor(input.exercises.map((e) => e.slug));
+  const fields = { name, source: input.source, day_label: input.dayLabel };
+  let routineId = input.id;
+  if (routineId) {
+    const { error } = await supabase.from('routines').update(fields).eq('id', routineId);
+    if (error) throw new Error(error.message);
+    const { error: delError } = await supabase
+      .from('routine_exercises')
+      .delete()
+      .eq('routine_id', routineId);
+    if (delError) throw new Error(delError.message);
+  } else {
+    const { data, error } = await supabase.from('routines').insert(fields).select('id').single();
+    if (error) throw new Error(error.message);
+    routineId = data.id;
+  }
+  if (input.exercises.length > 0) {
+    const { error } = await supabase.from('routine_exercises').insert(
+      input.exercises.map((e, position) => ({
+        routine_id: routineId!,
+        exercise_id: ids.get(e.slug)!,
+        position,
+        target_sets: positiveOrNull(e.targetSets),
+        target_reps: positiveOrNull(e.targetReps),
+        rest_seconds:
+          e.restSeconds !== null && e.restSeconds >= 0 ? Math.round(e.restSeconds) : null,
+        target_seconds: positiveOrNull(e.targetSeconds),
+      })),
+    );
+    if (error) throw new Error(error.message);
+  }
+  return routineId!;
+}
+
 /** Creates or updates a routine and replaces its exercise list. Resolves to the routine id. */
 export function useSaveRoutine() {
   const queryClient = useQueryClient();
@@ -345,48 +413,65 @@ export function useSaveRoutine() {
   return useMutation({
     mutationFn: async (input: RoutineInput): Promise<string> => {
       if (!uid) throw new Error('Not signed in.');
-      const supabase = getSupabase();
-      const name = input.name.trim();
-      if (name.length < 1 || name.length > 80)
-        throw new Error('Give the routine a name (1–80 characters).');
-      const ids = await exerciseIdsFor(input.exercises.map((e) => e.slug));
-      const fields = { name, source: input.source, day_label: input.dayLabel };
-      let routineId = input.id;
-      if (routineId) {
-        const { error } = await supabase.from('routines').update(fields).eq('id', routineId);
-        if (error) throw new Error(error.message);
-        const { error: delError } = await supabase
-          .from('routine_exercises')
-          .delete()
-          .eq('routine_id', routineId);
-        if (delError) throw new Error(delError.message);
-      } else {
-        const { data, error } = await supabase
-          .from('routines')
-          .insert(fields)
-          .select('id')
-          .single();
-        if (error) throw new Error(error.message);
-        routineId = data.id;
-      }
-      if (input.exercises.length > 0) {
-        const { error } = await supabase.from('routine_exercises').insert(
-          input.exercises.map((e, position) => ({
-            routine_id: routineId!,
-            exercise_id: ids.get(e.slug)!,
-            position,
-            target_sets: e.targetSets && e.targetSets > 0 ? Math.round(e.targetSets) : null,
-            target_reps: e.targetReps && e.targetReps > 0 ? Math.round(e.targetReps) : null,
-            rest_seconds:
-              e.restSeconds !== null && e.restSeconds >= 0 ? Math.round(e.restSeconds) : null,
-          })),
-        );
-        if (error) throw new Error(error.message);
-      }
-      return routineId!;
+      return saveRoutine(input);
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: routinesKey(uid) }),
   });
+}
+
+/** Routine inputs for each day of a program, named "<Program> · <Day>". */
+export function programRoutines(program: Program): RoutineInput[] {
+  return program.days.map((day) => ({
+    name: `${program.name} · ${day.title}`.slice(0, 80),
+    source: 'suggested',
+    dayLabel: day.title,
+    exercises: day.exercises.map((e) => ({
+      slug: e.slug,
+      targetSets: e.sets,
+      targetReps:
+        e.seconds !== undefined
+          ? null
+          : typeof e.reps === 'number'
+            ? e.reps
+            : (e.reps?.[0] ?? null),
+      restSeconds: e.restSeconds,
+      targetSeconds: e.seconds ?? null,
+    })),
+  }));
+}
+
+/** Copies every day of a program into the user's routines. Resolves to the new routine ids. */
+export function useSaveProgramRoutines() {
+  const queryClient = useQueryClient();
+  const { session } = useSession();
+  const uid = session?.user.id;
+  return useMutation({
+    mutationFn: async (program: Program): Promise<string[]> => {
+      if (!uid) throw new Error('Not signed in.');
+      const ids: string[] = [];
+      for (const input of programRoutines(program)) ids.push(await saveRoutine(input));
+      return ids;
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: routinesKey(uid) }),
+  });
+}
+
+/** Sets (or, with null, stops) the program the weekly plan follows; it starts on `today`. */
+export function useSetActiveProgram() {
+  const update = useUpdateProfile();
+  return {
+    ...update,
+    start: (program: Program, today: string, options?: { onSuccess?: () => void }) =>
+      update.mutate(
+        { active_program_id: program.id, active_program_started_on: today },
+        { onSuccess: options?.onSuccess },
+      ),
+    stop: (options?: { onSuccess?: () => void }) =>
+      update.mutate(
+        { active_program_id: null, active_program_started_on: null },
+        { onSuccess: options?.onSuccess },
+      ),
+  };
 }
 
 export function useDeleteRoutine() {
@@ -438,6 +523,7 @@ export function useSaveSession() {
             set_index: s.setIndex,
             weight_kg: s.weightKg,
             reps: s.reps,
+            duration_seconds: s.durationSeconds ?? null,
             completed: s.completed,
           })),
         );
@@ -504,7 +590,13 @@ export function useSessionHistory() {
 }
 
 export type SessionDetail = SessionHistoryItem & {
-  sets: { slug: string; setIndex: number; weightKg: number | null; reps: number | null }[];
+  sets: {
+    slug: string;
+    setIndex: number;
+    weightKg: number | null;
+    reps: number | null;
+    durationSeconds: number | null;
+  }[];
 };
 
 export function useSessionDetail(id: string | undefined) {
@@ -517,7 +609,7 @@ export function useSessionDetail(id: string | undefined) {
       const { data, error } = await getSupabase()
         .from('workout_sessions')
         .select(
-          'id, date, title, started_at, finished_at, routines(name), workout_sets(set_index, weight_kg, reps, completed, created_at, exercises(slug))',
+          'id, date, title, started_at, finished_at, routines(name), workout_sets(set_index, weight_kg, reps, duration_seconds, completed, created_at, exercises(slug))',
         )
         .eq('id', id!)
         .maybeSingle();
@@ -538,6 +630,7 @@ export function useSessionDetail(id: string | undefined) {
           setIndex: s.set_index,
           weightKg: s.weight_kg,
           reps: s.reps,
+          durationSeconds: s.duration_seconds,
         }));
       return {
         id: data.id,
@@ -577,7 +670,11 @@ export function useFinishedDates(from: string, to: string) {
   });
 }
 
-export type PrevSet = { weightKg: number | null; reps: number | null };
+export type PrevSet = {
+  weightKg: number | null;
+  reps: number | null;
+  durationSeconds?: number | null;
+};
 
 /**
  * For each slug, the completed sets of the most recent finished session that included it,
@@ -594,7 +691,7 @@ export function useLastSetsFor(slugs: readonly string[]) {
       const { data, error } = await getSupabase()
         .from('workout_sets')
         .select(
-          'session_id, set_index, weight_kg, reps, created_at, exercises!inner(slug), workout_sessions!inner(user_id, finished_at)',
+          'session_id, set_index, weight_kg, reps, duration_seconds, created_at, exercises!inner(slug), workout_sessions!inner(user_id, finished_at)',
         )
         .in('exercises.slug', key)
         .eq('workout_sessions.user_id', uid!)
@@ -610,7 +707,10 @@ export function useLastSetsFor(slugs: readonly string[]) {
         if (!latestSession.has(slug)) latestSession.set(slug, row.session_id);
         if (row.session_id !== latestSession.get(slug)) continue;
         const list = rows.get(slug) ?? [];
-        list.push({ index: row.set_index, set: { weightKg: row.weight_kg, reps: row.reps } });
+        list.push({
+          index: row.set_index,
+          set: { weightKg: row.weight_kg, reps: row.reps, durationSeconds: row.duration_seconds },
+        });
         rows.set(slug, list);
       }
       const out: Record<string, PrevSet[]> = {};

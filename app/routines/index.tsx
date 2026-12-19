@@ -12,6 +12,7 @@ import {
 import { startInputFromRoutine } from '@/domain/training/session';
 import { Button, LoadingScreen, Text } from '@/ui';
 import { confirmAction } from '@/ui/train/confirm';
+import { useWithWarmup } from '@/ui/train/useStartWorkout';
 
 export default function RoutinesScreen() {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function RoutinesScreen() {
   const { data, isPending, isError } = useRoutines();
   const active = useActiveSession();
   const start = useWorkoutStore((s) => s.start);
+  const withWarmup = useWithWarmup();
 
   if (isPending) return <LoadingScreen />;
 
@@ -36,7 +38,7 @@ export default function RoutinesScreen() {
     try {
       const routine = await fetchRoutine(id);
       if (!routine) return;
-      start(startInputFromRoutine(routine, todayLocalIso()), auth.user.id);
+      start(withWarmup(startInputFromRoutine(routine, todayLocalIso())), auth.user.id);
       router.push('/workout/session');
     } catch {
       // The list stays; the user can retry.

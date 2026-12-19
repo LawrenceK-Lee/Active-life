@@ -23,6 +23,9 @@ SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \
 - Writes `supabase/seed/02_exercises.sql`: one upsert per 500 rows, sorted by slug, deterministic.
   `on conflict (slug)` updates every column **except** `form_cues` / `common_mistakes`, so the
   form-guide seed is never clobbered.
+- `measure` is `time` for holds (static stretches except `superman` / `lower_back_curl`, plus
+  `plank`, `side_bridge`, isometric holds, balance holds: see `measureFor()` in the script) and
+  `reps` for everything else. Timed sets log `workout_sets.duration_seconds` instead of weight × reps.
 - `slug` is the dataset id **lowercased** (e.g. `3_4_Sit-Up` → `3_4_sit-up`) because
   `exercises.slug` must match `^[a-z0-9][a-z0-9_-]*$`.
 - `image_start` / `image_end` are storage object paths (`<slug>/0.jpg`, `<slug>/1.jpg`) in the
@@ -73,6 +76,31 @@ npx supabase db reset                 # seeds run in name order, so 03 runs afte
   per exercise, sorted by slug, deterministic. Needs no env vars.
 - Edit the JSON, never the generated SQL. Wording rules: short imperative cues, concrete
   mistakes, British spelling, no medical claims.
+
+## Custom exercises (mat Pilates + warm-up moves)
+
+`supabase/seed/custom_exercises.json` holds our own exercises: classical mat Pilates moves
+(`category: "pilates"`, `equipment: "mat"`) and the warm-up moves the dataset lacks
+(`category: "warmup"`, `equipment: "body only"`). Own wording, generic exercise names, no images
+(`image_start` / `image_end` are null, so the app shows no picture row).
+
+```sh
+node scripts/import-custom-exercises.mjs   # regenerate supabase/seed/04_custom_exercises.sql
+npx supabase db query -f supabase/seed/04_custom_exercises.sql   # apply locally without a reset
+```
+
+### `import-custom-exercises.mjs`
+
+- Validates the JSON and exits non-zero on any problem: slug format, unique, and **not** a
+  free-exercise-db slug; `category` pilates/warmup; `equipment` mat / body only / bands; `level`
+  beginner/intermediate/expert; `measure` reps/time; muscles from the dataset vocabulary
+  (`DATASET_MUSCLES` in `src/domain/training/muscles.ts`, imported directly, so Node ≥ 22.18 or
+  ≥ 23.6); 3–8 instruction steps (≤ 35 words), 3–5 `form_cues` and 2–4 `common_mistakes`
+  (≤ 12 words), plain ASCII (en dash allowed), no duplicates.
+- Writes one idempotent upsert (`on conflict (slug) do update … where … is distinct from …`),
+  sorted by slug, deterministic. Unlike 02, it owns `form_cues` / `common_mistakes` for its rows.
+- Same wording rules as the form guides: short imperative cues, concrete mistakes, British
+  spelling, no medical claims. Edit the JSON, never the generated SQL.
 
 ## Foods (CoFID, AFCD, CNF) → `foods_cache`
 

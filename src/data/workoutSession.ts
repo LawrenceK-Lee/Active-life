@@ -39,6 +39,16 @@ export type WorkoutStore = {
   startRest: (seconds: number) => void;
   adjustRest: (deltaSeconds: number) => void;
   skipRest: () => void;
+  /** Starts the countdown of a timed set. */
+  startSetTimer: (key: string, index: number) => void;
+  /** Ends the countdown, logging the time held. */
+  endSetTimer: () => void;
+  cancelSetTimer: () => void;
+  startWarmup: () => void;
+  /** Moves past warm-up moves whose time is up. */
+  advanceWarmup: () => void;
+  skipWarmupMove: () => void;
+  skipWarmup: () => void;
   /** The payload to save; the session stays active until `discard` (so a failed save loses nothing). */
   finish: () => FinishPayload | null;
   discard: () => void;
@@ -102,6 +112,14 @@ export const useWorkoutStore = create<WorkoutStore>()(
         adjustRest: (deltaSeconds) =>
           dispatch({ type: 'adjustRest', deltaSeconds, now: clock.now() }),
         skipRest: () => dispatch({ type: 'skipRest' }),
+        startSetTimer: (key, index) =>
+          dispatch({ type: 'startSetTimer', key, index, now: clock.now() }),
+        endSetTimer: () => dispatch({ type: 'endSetTimer', now: clock.now() }),
+        cancelSetTimer: () => dispatch({ type: 'cancelSetTimer' }),
+        startWarmup: () => dispatch({ type: 'startWarmup', now: clock.now() }),
+        advanceWarmup: () => dispatch({ type: 'advanceWarmup', now: clock.now() }),
+        skipWarmupMove: () => dispatch({ type: 'advanceWarmup', now: clock.now(), skip: true }),
+        skipWarmup: () => dispatch({ type: 'skipWarmup' }),
         finish: () => {
           const session = get().session;
           return session ? buildFinishPayload(session, clock.now()) : null;

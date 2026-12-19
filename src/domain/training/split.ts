@@ -165,6 +165,14 @@ const SPLITS: Record<number, { offsets: number[]; templates: DayTemplate[] }> = 
   },
 };
 
+/**
+ * Weekday offsets (0 = Monday) of the training days for `daysPerWeek` (integer 0–7), e.g.
+ * 3 → [0, 2, 4]. Premade programs use the same days. Out-of-range values give [].
+ */
+export function trainingOffsets(daysPerWeek: number): number[] {
+  return [...(SPLITS[daysPerWeek]?.offsets ?? [])];
+}
+
 const BEGINNER_SLOTS = 5;
 /** Picks are made among the first few least-used candidates, so staples stay likely. */
 const PICK_WINDOW = 3;
@@ -176,7 +184,12 @@ export const PHASE_TIPS: Record<Phase, string> = {
   luteal: 'Steady, moderate effort.',
 };
 
-const RAMP_UP_NOTE = 'Add 2–3 lighter ramp-up sets before your working sets.';
+export const RAMP_UP_NOTE = 'Add 2–3 lighter ramp-up sets before your working sets.';
+
+/** Menstrual days leave out plyometrics and cardio/conditioning (lower intensity). */
+export function dropsHighImpact(phase: Phase | null): boolean {
+  return phase === 'menstrual';
+}
 
 /** mulberry32: tiny seeded PRNG returning floats in [0, 1). */
 function createRng(seed: number): () => number {
@@ -196,7 +209,7 @@ function isMonday(iso: string): boolean {
 }
 
 function isExcludedForPhase(entry: CatalogEntry, phase: Phase | null): boolean {
-  if (phase !== 'menstrual') return false;
+  if (!dropsHighImpact(phase)) return false;
   return (
     entry.pattern === 'conditioning' ||
     entry.category === 'plyometrics' ||
@@ -255,7 +268,13 @@ function pickEntry(
   return chosen;
 }
 
-type Prescription = { sets: number; low: number; high: number; unit: 'reps' | 's'; rest: number };
+export type Prescription = {
+  sets: number;
+  low: number;
+  high: number;
+  unit: 'reps' | 's';
+  rest: number;
+};
 
 /**
  * Compound-pattern lifts get the heavy scheme. Band variants are programmed like accessories:
@@ -283,8 +302,13 @@ function prescribe(entry: CatalogEntry, input: GenerateWeekInput): Prescription 
     : { sets: 3, low: 10, high: 15, unit: 'reps', rest: 90 };
 }
 
-function applyPhase(rx: Prescription, compound: boolean, phase: Phase | null): Prescription {
-  if (phase === 'menstrual') return { ...rx, sets: Math.max(2, rx.sets - 1) };
+/**
+ * Cycle-phase adjustment of one prescription (SPEC §6): menstrual −1 set (never below 2, and
+ * never more than planned), luteal accessories at the lower end of their rep range.
+ * Used by the generated week and by premade programs.
+ */
+export function applyPhase(rx: Prescription, compound: boolean, phase: Phase | null): Prescription {
+  if (phase === 'menstrual') return { ...rx, sets: Math.min(rx.sets, Math.max(2, rx.sets - 1)) };
   if (phase === 'luteal' && rx.unit === 'reps' && !compound) {
     // Accessories at the lower end of their range.
     return { ...rx, high: Math.min(rx.high, rx.low + 2) };
@@ -292,13 +316,17 @@ function applyPhase(rx: Prescription, compound: boolean, phase: Phase | null): P
   return rx;
 }
 
-function formatReps(rx: Prescription): string {
-  const range = `${rx.low}–${rx.high}`;
+/** "8–10", "5", "30–45 s", "45 s" or (whole minutes from 2) "10 min". */
+export function formatReps(rx: Prescription): string {
+  if (rx.unit === 's' && rx.low === rx.high && rx.low >= 120 && rx.low % 60 === 0) {
+    return `${rx.low / 60} min`;
+  }
+  const range = rx.low === rx.high ? String(rx.low) : `${rx.low}–${rx.high}`;
   return rx.unit === 's' ? `${range} s` : range;
 }
 
-function intensityFor(phase: Phase | null, recovery: boolean, input: GenerateWeekInput): Intensity {
-  if (recovery) return 'light';
+/** Day intensity by phase; `fallback` in no-cycle mode (and for a phase-less day). */
+export function phaseIntensity(phase: Phase | null, fallback: Intensity): Intensity {
   switch (phase) {
     case 'menstrual':
       return 'light';
@@ -308,8 +336,16 @@ function intensityFor(phase: Phase | null, recovery: boolean, input: GenerateWee
     case 'luteal':
       return 'moderate';
     default:
-      return input.goal === 'gain' && input.level === 'intermediate' ? 'hard' : 'moderate';
+      return fallback;
   }
+}
+
+function intensityFor(phase: Phase | null, recovery: boolean, input: GenerateWeekInput): Intensity {
+  if (recovery) return 'light';
+  return phaseIntensity(
+    phase,
+    input.goal === 'gain' && input.level === 'intermediate' ? 'hard' : 'moderate',
+  );
 }
 
 function finisherFor(

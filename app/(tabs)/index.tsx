@@ -37,6 +37,7 @@ function WorkoutSection({ today }: { today: string }) {
     <TodayWorkoutCard
       day={suggestForDate(plan, today)}
       log={log.data?.find((e) => e.date === today)}
+      programName={plan.program?.name}
     />
   );
 }

@@ -168,6 +168,7 @@ export type Database = {
           image_start: string | null;
           instructions: string[];
           level: string | null;
+          measure: string;
           mechanic: string | null;
           name: string;
           primary_muscles: string[];
@@ -191,6 +192,7 @@ export type Database = {
           image_start?: string | null;
           instructions?: string[];
           level?: string | null;
+          measure?: string;
           mechanic?: string | null;
           name: string;
           primary_muscles?: string[];
@@ -213,6 +215,7 @@ export type Database = {
           image_start?: string | null;
           instructions?: string[];
           level?: string | null;
+          measure?: string;
           mechanic?: string | null;
           name?: string;
           primary_muscles?: string[];
@@ -384,6 +387,8 @@ export type Database = {
       };
       profiles: {
         Row: {
+          active_program_id: string | null;
+          active_program_started_on: string | null;
           activity_level: string | null;
           birth_year: number | null;
           country: string | null;
@@ -394,6 +399,7 @@ export type Database = {
           goal: string | null;
           height_cm: number | null;
           id: string;
+          include_warmup: boolean;
           onboarded_at: string | null;
           sex: string | null;
           share_cycle: boolean;
@@ -411,6 +417,8 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          active_program_id?: string | null;
+          active_program_started_on?: string | null;
           activity_level?: string | null;
           birth_year?: number | null;
           country?: string | null;
@@ -421,6 +429,7 @@ export type Database = {
           goal?: string | null;
           height_cm?: number | null;
           id: string;
+          include_warmup?: boolean;
           onboarded_at?: string | null;
           sex?: string | null;
           share_cycle?: boolean;
@@ -437,6 +446,8 @@ export type Database = {
           weight_kg?: number | null;
         };
         Update: {
+          active_program_id?: string | null;
+          active_program_started_on?: string | null;
           activity_level?: string | null;
           birth_year?: number | null;
           country?: string | null;
@@ -447,6 +458,7 @@ export type Database = {
           goal?: string | null;
           height_cm?: number | null;
           id?: string;
+          include_warmup?: boolean;
           onboarded_at?: string | null;
           sex?: string | null;
           share_cycle?: boolean;
@@ -576,6 +588,7 @@ export type Database = {
           rest_seconds: number | null;
           routine_id: string;
           target_reps: number | null;
+          target_seconds: number | null;
           target_sets: number | null;
           updated_at: string;
         };
@@ -588,6 +601,7 @@ export type Database = {
           rest_seconds?: number | null;
           routine_id: string;
           target_reps?: number | null;
+          target_seconds?: number | null;
           target_sets?: number | null;
           updated_at?: string;
         };
@@ -599,6 +613,7 @@ export type Database = {
           rest_seconds?: number | null;
           routine_id?: string;
           target_reps?: number | null;
+          target_seconds?: number | null;
           target_sets?: number | null;
           updated_at?: string;
         };
@@ -730,6 +745,7 @@ export type Database = {
         Row: {
           completed: boolean;
           created_at: string;
+          duration_seconds: number | null;
           exercise_id: string;
           id: string;
           reps: number | null;
@@ -742,6 +758,7 @@ export type Database = {
         Insert: {
           completed?: boolean;
           created_at?: string;
+          duration_seconds?: number | null;
           exercise_id: string;
           id?: string;
           reps?: number | null;
@@ -753,6 +770,7 @@ export type Database = {
         Update: {
           completed?: boolean;
           created_at?: string;
+          duration_seconds?: number | null;
           exercise_id?: string;
           id?: string;
           reps?: number | null;
@@ -784,12 +802,12 @@ export type Database = {
         Row: {
           cycle_flow: string | null;
           date: string | null;
-          plan_finalised: boolean | null;
+          plan_finalised: boolean;
           plan_kcal: number | null;
-          total_sets: number | null;
+          total_sets: number;
           user_id: string | null;
-          workout_count: number | null;
-          workout_minutes: number | null;
+          workout_count: number;
+          workout_minutes: number;
         };
         ComputedFields: never;
         Relationships: [];
