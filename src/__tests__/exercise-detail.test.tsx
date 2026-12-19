@@ -4,6 +4,8 @@ import type { ExerciseDetail } from '@/data';
 import { ThemeProvider } from '@/theme';
 import { ExerciseDetailView, SAFETY_NOTE } from '@/ui/train/ExerciseDetailView';
 
+jest.mock('@/data/bodyFigure', () => ({ useBodyFigure: () => 'male' }));
+
 const BASE: ExerciseDetail = {
   id: 'x1',
   slug: 'barbell_squat',

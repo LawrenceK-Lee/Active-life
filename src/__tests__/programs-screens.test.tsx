@@ -19,6 +19,8 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn(), replace: jest.fn() }),
 }));
 
+jest.mock('@/data/bodyFigure', () => ({ useBodyFigure: () => 'male' }));
+
 jest.mock('@/data', () => ({
   todayLocalIso: () => '2026-12-17',
   useTrainingPrefs: () => {

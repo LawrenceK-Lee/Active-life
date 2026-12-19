@@ -109,6 +109,7 @@
 - `src/ui/train/WarmupCard.tsx`, `ProgramCard.tsx` — session warm-up runner; program list card
 - `supabase/seed/custom_exercises.json` — our own Pilates + warm-up exercises (source); `scripts/import-custom-exercises.mjs` → `supabase/seed/04_custom_exercises.sql`
 - `patches/` — patch-package patches applied on install (postinstall). react-native-body-highlighter: no tap handlers unless onBodyPartPress is passed, no `accessible` attr (avoids web console warnings)
+- `src/data/bodyFigure.ts` — useBodyFigure: heat-map figure from profile sex (else female when cycle tracking is on)
 - `src/ui/index.ts` — UI barrel: Screen, Card, Text, Button, Chip, Toggle, Input, CodeEntry, PasswordChecklist
 - `src/ui/CodeEntry.tsx` — 6-digit email code field (sign-up confirmation when "Confirm email" is on)
 - `src/ui/PasswordChecklist.tsx` — live password-rule checklist under the sign-up password field

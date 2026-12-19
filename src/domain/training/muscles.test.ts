@@ -3,6 +3,7 @@ import {
   DATASET_MUSCLES,
   MUSCLE_LABELS,
   MUSCLE_TO_BODY_SLUGS,
+  bodyFigureFor,
   isDatasetMuscle,
 } from './muscles';
 
@@ -34,5 +35,18 @@ describe('muscle mapping', () => {
   it('recognises dataset muscle names', () => {
     expect(isDatasetMuscle('middle back')).toBe(true);
     expect(isDatasetMuscle('deltoids')).toBe(false);
+  });
+});
+
+describe('bodyFigureFor', () => {
+  it('uses the profile sex when set', () => {
+    expect(bodyFigureFor('female', false)).toBe('female');
+    expect(bodyFigureFor('male', true)).toBe('male');
+  });
+  it('falls back to female when cycle tracking is on', () => {
+    expect(bodyFigureFor(null, true)).toBe('female');
+  });
+  it('falls back to male otherwise', () => {
+    expect(bodyFigureFor(null, false)).toBe('male');
   });
 });

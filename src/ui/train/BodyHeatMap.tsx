@@ -1,11 +1,13 @@
 import { View } from 'react-native';
 import Body from 'react-native-body-highlighter';
 
+import { useBodyFigure } from '@/data/bodyFigure';
 import {
   BODY_SLUGS,
   MUSCLE_LABELS,
   isDatasetMuscle,
   toBodyHighlighter,
+  type BodyFigure,
   type DatasetMuscle,
   type MuscleLoad,
 } from '@/domain/training';
@@ -30,14 +32,34 @@ export interface BodyHeatMapProps {
   /** 1 = 200×400 per figure. */
   scale?: number;
   showLabels?: boolean;
+  /** Body figure to draw; defaults to the signed-in user's (`useBodyFigure`). */
+  figure?: BodyFigure;
 }
 
 /** Front + back body figures with the load shaded in the theme accent. */
-export function BodyHeatMap({ load, scale = 0.5, showLabels = true }: BodyHeatMapProps) {
+export function BodyHeatMap({ figure, ...rest }: BodyHeatMapProps) {
+  return figure ? (
+    <HeatMapFigures {...rest} figure={figure} />
+  ) : (
+    <UserHeatMapFigures {...rest} />
+  );
+}
+
+function UserHeatMapFigures(props: Omit<BodyHeatMapProps, 'figure'>) {
+  return <HeatMapFigures {...props} figure={useBodyFigure()} />;
+}
+
+function HeatMapFigures({
+  load,
+  scale = 0.5,
+  showLabels = true,
+  figure: gender,
+}: Omit<BodyHeatMapProps, 'figure'> & { figure: BodyFigure }) {
   const { colors } = useTheme();
   const heat = HEAT_OPACITY.map((a) => withAlpha(colors.accent, a));
   const level = new Map(toBodyHighlighter(load).map((h) => [h.slug, h.intensity]));
   // Every region gets an explicit fill: the library's assets carry their own hard-coded greys.
+  // The female assets use a subset of the male slugs, so BODY_SLUGS covers both figures.
   const data = BODY_SLUGS.map((slug) => {
     const intensity = level.get(slug);
     return { slug, styles: { fill: intensity ? heat[intensity - 1] : colors.surface2 } };
@@ -47,6 +69,7 @@ export function BodyHeatMap({ load, scale = 0.5, showLabels = true }: BodyHeatMa
       <Body
         data={data}
         side={side}
+        gender={gender}
         scale={scale}
         colors={heat}
         defaultFill={colors.surface2}

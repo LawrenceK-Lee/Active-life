@@ -20,3 +20,4 @@ export * from './dayLog';
 export * from './recipeImport';
 export * from './mealLookup';
 export * from './entitlements';
+export * from './bodyFigure';

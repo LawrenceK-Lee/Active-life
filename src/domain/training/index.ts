@@ -22,9 +22,10 @@ export {
   DATASET_MUSCLES,
   MUSCLE_LABELS,
   MUSCLE_TO_BODY_SLUGS,
+  bodyFigureFor,
   isDatasetMuscle,
 } from './muscles';
-export type { BodySlug, DatasetMuscle } from './muscles';
+export type { BodyFigure, BodySlug, DatasetMuscle } from './muscles';
 export type {
   EquipmentTier,
   ExerciseLite,

@@ -106,3 +106,11 @@ export const MUSCLE_LABELS: Record<DatasetMuscle, string> = {
 export function isDatasetMuscle(name: string): name is DatasetMuscle {
   return (DATASET_MUSCLES as readonly string[]).includes(name);
 }
+
+export type BodyFigure = 'female' | 'male';
+
+/** Which body figure the heat map draws: the profile's sex, else female when cycle tracking is on. */
+export function bodyFigureFor(sex: BodyFigure | null, cycleTrackingOn: boolean): BodyFigure {
+  if (sex) return sex;
+  return cycleTrackingOn ? 'female' : 'male';
+}
